@@ -1,6 +1,6 @@
-appId: 'msrgirinlauncher'
-productName: 'Msrgirin Launcher'
-artifactName: 'Msrgirin-Launcher-setup-${version}.${ext}'
+appId: 'createserverlauncher'
+productName: 'Create Launcher'
+artifactName: 'Create-Launcher-Setup-${version}.${ext}'
 
 copyright: 'Copyright © 2018-2022 Daniel Scalzi, Copyright © 2024 sch8402'
 
@@ -8,6 +8,16 @@ asar: true
 compression: 'maximum'
 
 files:
+  - '!**/*.bak'
+  - '!backups/**'
+  - '!patch-*.cjs'
+  - '!test-*.cjs'
+  - '!test-runtime/**'
+  - '!**/*.restore.tmp'
+  - '!**/*.db'
+  - '!**/*.bin'
+  - '!**/.env'
+  - '!**/.env.*'
   - '!apply-*.cjs'
   - '!prepare-*.cjs'
   - '!**/*rollback*/**'
@@ -28,10 +38,10 @@ win:
 
 # Windows Installer Configuration
 nsis:
-  oneClick: false
+  oneClick: true
   perMachine: false
   allowElevation: true
-  allowToChangeInstallationDirectory: true
+  allowToChangeInstallationDirectory: false
 
 # macOS Configuration
 mac:
@@ -40,7 +50,7 @@ mac:
       arch:
         - 'x64'
         - 'arm64'
-  artifactName: 'Msrgirin-Launcher-setup-${version}-${arch}.${ext}'
+  artifactName: 'Create-Launcher-Setup-${version}-${arch}.${ext}'
   category: 'public.app-category.games'
 
 # Linux Configuration
@@ -56,3 +66,9 @@ linux:
 directories:
   buildResources: 'build'
   output: 'dist'
+publish:
+  provider: github
+  owner: sch8402
+  repo: CreateLauncher
+
+

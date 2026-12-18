@@ -7,7 +7,7 @@ const logger = LoggerUtil.getLogger('ConfigManager')
 
 const launcherDir = require('@electron/remote').app.getPath('userData')
 const dataPath = process.platform === 'win32' && process.env.LOCALAPPDATA
-    ? path.join(process.env.LOCALAPPDATA, 'Msrgirin Launcher', 'GameData')
+    ? path.join(process.env.LOCALAPPDATA, 'Create Launcher', 'GameData')
     : path.join(launcherDir, 'GameData')
 
 /**
@@ -119,7 +119,7 @@ function replaceOldWindowsDataDefault(){
         return
     }
 
-    const legacy = path.join(process.env.APPDATA, '.helioslauncher')
+    const legacy = path.join(process.env.APPDATA, '.createserverlauncher')
     if(path.relative(legacy, current) !== ''){
         return
     }
@@ -230,7 +230,7 @@ exports.isFirstLaunch = function(){
  * @returns {string} The name of the folder.
  */
 exports.getTempNativeFolder = function(){
-    return 'WCNatives'
+    return 'CreateLauncherNatives'
 }
 
 // System Settings (Unconfigurable on UI)
@@ -834,3 +834,4 @@ exports.setPlayRecordLink = function(key, encryptedToken){
     }
     exports.save()
 }
+

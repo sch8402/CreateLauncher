@@ -75,7 +75,7 @@ if(!isDev){
                 loggerAutoUpdater.info('New update available', info.version)
                 
                 if(process.platform === 'darwin'){
-                    info.darwindownload = `https://github.com/sch8402/MSRLauncher/releases/download/v${info.version}/Msrgirin.Launcher-setup-${info.version}${process.arch === 'arm64' ? '-arm64' : '-x64'}.dmg`
+                    info.darwindownload = `https://github.com/sch8402/CreateLauncher/releases/download/v${info.version}/Create-Launcher-Setup-${info.version}${process.arch === 'arm64' ? '-arm64' : '-x64'}.dmg`
                     showUpdateUI(info)
                 }
                 
@@ -234,3 +234,4 @@ document.addEventListener('keydown', function (e) {
         window.toggleDevTools()
     }
 })
+

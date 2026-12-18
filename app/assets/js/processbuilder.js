@@ -53,7 +53,7 @@ class ProcessBuilder {
         fs.ensureDirSync(this.gameDir)
         const windows = process.platform === 'win32'
         const tempNativePath = windows
-            ? fs.mkdtempSync(path.join(os.tmpdir(), 'msrgirin-game-'))
+            ? fs.mkdtempSync(path.join(os.tmpdir(), 'create-game-'))
             : path.join(os.tmpdir(), ConfigManager.getTempNativeFolder(), crypto.randomBytes(16).toString('hex'))
         process.throwDeprecation = true
         this.setupLiteLoader()

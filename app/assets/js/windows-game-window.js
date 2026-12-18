@@ -108,7 +108,7 @@ function powershellPath(){
 
 function watchWindowsGameWindow(pid, nativePath, logPath = ''){
     const directory = path.resolve(nativePath)
-    if(path.dirname(directory) !== path.resolve(os.tmpdir()) || !/^msrgirin-game-[a-z0-9]+$/i.test(path.basename(directory))){
+    if(path.dirname(directory) !== path.resolve(os.tmpdir()) || !/^create-game-[a-z0-9]+$/i.test(path.basename(directory))){
         throw new Error('Invalid temporary Minecraft directory.')
     }
     const command = Buffer.from(watchScript, 'utf16le').toString('base64')

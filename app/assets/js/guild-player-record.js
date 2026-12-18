@@ -155,7 +155,7 @@ function createGuildPlayerRecord(root, config, safeStorage, lang){
             state(nextAccount ? 'notConfigured' : 'signIn')
             return
         }
-        const offlineName = account.type === 'offline' ? (account.displayName ?? '') : null
+        const offlineName = account.displayName ?? account.username ?? ''
         // Leave the persisted storage key unchanged for accounts that use a private link.
         const accountKey = (account.type ?? '') + ':' + nextAccount.toLowerCase()
         const privateKey = recordKey(server.id, base, accountKey)

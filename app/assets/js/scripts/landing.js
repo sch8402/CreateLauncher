@@ -144,7 +144,7 @@ async function getEffectiveJavaOptions(server){
 }
 
 const launcherProfile = document.getElementById('launcherProfile')
-launcherProfile.value = localStorage.getItem('msrgirin.launchProfile') === 'fabric' ? 'fabric' : 'vanilla'
+launcherProfile.value = 'fabric'; launcherProfile.disabled = true
 launcherProfile.addEventListener('change', () => localStorage.setItem('msrgirin.launchProfile', launcherProfile.value))
 
 const launcherNotice = document.getElementById('launcherNotice')
@@ -843,7 +843,7 @@ async function runGameLaunch(login, connectAddress){
     // launching the game.
 
     const loggerLaunchSuite = LoggerUtil.getLogger('LaunchSuite')
-    const useFabric = launcherProfile.value === 'fabric'
+    const useFabric = true
 
     appendLaunchRecord('배포 설정 확인')
     setLaunchDetails(Lang.queryJS('landing.dlAsync.loadingServerInfo'))
@@ -951,8 +951,8 @@ async function runGameLaunch(login, connectAddress){
                 const { prepareManagedFabricPack } = require('./assets/js/managed-fabric-pack')
                 await prepareManagedFabricPack(pb.gameDir, serv.rawServer, DistroAPI.remoteAvailable === true)
             } catch(err) {
-                loggerLaunchSuite.error('MSR Fabric pack setup failed.', err)
-                showLaunchFailure('MSR MOD 설치 실패', err.message, launchSelectedProfile)
+                loggerLaunchSuite.error('Create Fabric pack setup failed.', err)
+                showLaunchFailure('Create 모드 설치 실패', err.message, launchSelectedProfile)
                 return
             }
         }
@@ -1384,3 +1384,4 @@ async function loadNews(){
 
     return await promise
 }
+

@@ -28,6 +28,7 @@
             filter: blur(3px) contrast(0.9) brightness(1.0);
         }
     </style>
+    <link rel="stylesheet" href="./assets/css/create-skin.css">
 </head>
 <body bkid="<%=bkid%>">
     <%- include('frame') %>
@@ -41,14 +42,22 @@
         <%- include('landing') %>
     </div>
     <%- include('overlay') %>
+    <%- include('createSkin') %>
     <div id="loadingContainer">
         <div id="loadingContent">
             <div id="loadSpinnerContainer">
-                <img id="loadCenterImage" src="assets/images/LoadingSeal.png">
-                <img id="loadSpinnerImage" class="rotating" src="assets/images/LoadingText.png">
+                <img id="loadCenterImage" class="rotating" src="assets/images/LoadingSeal.png">
+                <img id="loadSpinnerImage" src="assets/images/LoadingText.png">
             </div>
         </div>
     </div>
 
+    <script src="./assets/js/scripts/create-skin.js"></script>
+    <script src="./assets/js/scripts/create-skin-avatar.js"></script>
 </body>
 </html>
+
+
+
+
+

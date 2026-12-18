@@ -3,7 +3,7 @@
         <div class="guild-player-block" id="guildPlayerBlock">
             <div class="guild-brand">
                 <div id="image_seal_container">
-                    <img id="image_seal" src="assets/images/SealCircle.png" alt="만수르 런처 로고">
+                    <img id="image_seal" src="assets/images/SealCircle.png" alt="Create Launcher 로고">
                     <div id="updateAvailableTooltip"><%- lang('landing.updateAvailableTooltip') %></div>
                 </div>
                 <div class="guild-brand-text">
@@ -14,9 +14,11 @@
             <section class="guild-player-record" aria-label="<%= lang('landing.guildPlayRecord') %>">
                 <div id="user_content" class="guild-player-name">
                     <div id="avatarContainer"><img id="guildPlayerFace" src="assets/images/icons/profile.svg" alt="" referrerpolicy="no-referrer"></div>
-                    <div><span class="guild-player-label"><%= lang('landing.guildCharacter') %></span><strong id="user_text"><%= lang('landing.usernamePlaceholder') %></strong></div>
+                    <div class="create-profile-info"><strong id="user_text"><%= lang('landing.usernamePlaceholder') %></strong><span class="create-profile-skin-label">스킨 변경</span></div>
                     <button id="avatarOverlay" type="button"><%= lang('landing.usernameEditButton') %></button>
+                    <button id="createSkinButton" type="button" aria-label="스킨 관리" title="스킨 변경"></button>
                 </div>
+                
                 <dl class="guild-player-times">
                     <div><dt><%= lang('landing.guildPlayedTime') %></dt><dd id="guildPlayedTime">—</dd></div>
                     <div><dt><%= lang('landing.guildLastPlayed') %></dt><dd id="guildLastPlayed">—</dd></div>
@@ -188,3 +190,4 @@
     </div>
     <script src="./assets/js/scripts/landing.js"></script>
 </div>
+

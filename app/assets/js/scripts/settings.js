@@ -646,7 +646,7 @@ function populateAuthAccounts(){
 
         const accHtml = `<div class="settingsAuthAccount" uuid="${acc.uuid}">
             <div class="settingsAuthAccountLeft">
-                <img class="settingsAuthAccountImage" alt="${acc.displayName}" src="https://mc-heads.net/body/${acc.uuid}/60">
+                <img class="settingsAuthAccountImage" alt="${acc.displayName}" src="assets/images/icons/profile.svg" data-create-skin="${acc.displayName}" data-create-skin-type="body">
             </div>
             <div class="settingsAuthAccountRight">
                 <div class="settingsAuthAccountDetails">
@@ -681,6 +681,7 @@ function populateAuthAccounts(){
     settingsCurrentMicrosoftAccounts.innerHTML = microsoftAuthAccountStr
     settingsCurrentMojangAccounts.innerHTML = mojangAuthAccountStr
     settingsCurrentOfflineAccounts.innerHTML = offlineAuthAccountStr
+    require('./assets/js/create-skin-portrait').refresh()
 }
 
 /**
@@ -1441,7 +1442,7 @@ function populateAboutVersionInformation(){
  */
 function populateReleaseNotes(){
     $.ajax({
-        url: 'https://github.com/sch8402/MSRLauncher/releases.atom',
+        url: 'https://github.com/sch8402/CreateLauncher/releases.atom',
         success: (data) => {
             const version = 'v' + remote.app.getVersion()
             const entries = $(data).find('entry')
@@ -1642,3 +1643,4 @@ async function prepareSettings(first = false) {
 
 // Prepare the settings UI on startup.
 //prepareSettings(true)
+

@@ -2,6 +2,7 @@ const fs = require('fs')
 const path = require('path')
 const { createHash } = require('crypto')
 const AdmZip = require('adm-zip')
+const { parseFabricMetadata } = require('./fabric-metadata')
 
 const bundle = path.join(__dirname, '..', 'managed-mods')
 
@@ -33,7 +34,7 @@ function digest(file) {
 function modId(file) {
     const entry = new AdmZip(file).getEntry('fabric.mod.json')
     return entry
-        ? JSON.parse(entry.getData().toString('utf8')).id
+        ? parseFabricMetadata(entry.getData().toString('utf8')).id
         : null
 }
 
@@ -46,13 +47,36 @@ function verify(file, item) {
 }
 
 function recover(mods, backup, plan) {
+    const installed = path.join(path.dirname(backup), 'installed.json')
+
+    if (plan.previousManifest !== undefined &&
+        plan.previousManifest !== null &&
+        typeof plan.previousManifest !== 'string') {
+        throw new Error('Invalid previous manifest.')
+    }
+
+    for (const item of plan.install) {
+        const staged = path.join(backup, 'install-' + item.filename)
+        if (fs.existsSync(staged)) fs.unlinkSync(staged)
+    }
     for (const item of plan.install) {
         const destination = path.join(mods, item.filename)
         if (fs.existsSync(destination)) {
-            if (digest(destination) !== item.sha256) {
+            const actual = digest(destination)
+
+            if (actual === item.sha256) {
+                fs.unlinkSync(destination)
+                continue
+            }
+
+            const original = plan.remove.find(row =>
+                row.filename === item.filename &&
+                row.sha256 === actual
+            )
+
+            if (!original) {
                 throw new Error('Modified MOD during recovery.')
             }
-            fs.unlinkSync(destination)
         }
     }
 
@@ -74,6 +98,21 @@ function recover(mods, backup, plan) {
     }
 }
 
+function restoreInstalledManifest(backup, plan) {
+    if (plan.previousManifest === undefined) return
+
+    const installed = path.join(path.dirname(backup), 'installed.json')
+
+    if (plan.previousManifest === null) {
+        if (fs.existsSync(installed)) fs.unlinkSync(installed)
+    } else {
+        JSON.parse(plan.previousManifest)
+        const temporary = installed + '.restore.tmp'
+        fs.writeFileSync(temporary, plan.previousManifest)
+        fs.renameSync(temporary, installed)
+    }
+}
+
 function checkGameStopped() {
     const { execFileSync } = require('child_process')
     const script = "Get-CimInstance Win32_Process | Where-Object { $_.Name -in @('java.exe','javaw.exe') -and $_.CommandLine -match 'KnotClient|net\\.minecraft\\.client\\.main\\.Main' } | Select-Object -ExpandProperty ProcessId"
@@ -82,8 +121,44 @@ function checkGameStopped() {
     ], { encoding: 'utf8', windowsHide: true }).trim()
 
     if (result) {
-        throw new Error('Close Minecraft before updating MSR MODs.')
+        throw new Error('Close Minecraft before updating Create MODs.')
     }
+}
+
+function readInstalledManifest(file) {
+    if (!fs.existsSync(file)) return []
+
+    const rows = JSON.parse(fs.readFileSync(file, 'utf8'))
+
+    if (!Array.isArray(rows)) {
+        throw new Error('Invalid installed MOD manifest.')
+    }
+
+    for (const row of rows) {
+        if (!row ||
+            typeof row.filename !== 'string' ||
+            path.basename(row.filename) !== row.filename ||
+            !/^[a-zA-Z0-9_.+ -]+\.jar$/i.test(row.filename) ||
+            typeof row.modId !== 'string' ||
+            !/^[a-f0-9]{64}$/i.test(row.sha256)) {
+            throw new Error('Invalid installed MOD record.')
+        }
+    }
+
+    return rows
+}
+
+function saveInstalledManifest(file, pack) {
+    const temporary = file + '.tmp'
+
+    const rows = pack.map(item => ({
+        filename: item.filename,
+        modId: item.modId,
+        sha256: item.sha256
+    }))
+
+    fs.writeFileSync(temporary, JSON.stringify(rows, null, 2))
+    fs.renameSync(temporary, file)
 }
 
 function prepareBundledFabricPack(gameDir) {
@@ -94,6 +169,7 @@ function prepareBundledFabricPack(gameDir) {
     const mods = path.join(gameDir, 'mods')
     const state = path.join(gameDir, '.msr-bundled-pack')
     const pending = path.join(state, 'pending.json')
+    const installedManifest = path.join(state, 'installed.json')
 
     fs.mkdirSync(mods, { recursive: true })
     fs.mkdirSync(state, { recursive: true })
@@ -114,12 +190,22 @@ function prepareBundledFabricPack(gameDir) {
         }
 
         recover(mods, path.join(state, plan.directory), plan)
+        restoreInstalledManifest(path.join(state, plan.directory), plan)
         fs.unlinkSync(pending)
     }
 
     for (const item of pack) {
         verify(path.join(bundle, item.filename), item)
     }
+
+    const previous = readInstalledManifest(installedManifest)
+
+    const previouslyManaged = (row, sha256) =>
+        previous.some(item =>
+            item.filename === row.filename &&
+            item.modId === row.modId &&
+            item.sha256.toUpperCase() === sha256
+        )
 
     const existing = fs.readdirSync(mods)
         .filter(name => name.toLowerCase().endsWith('.jar'))
@@ -145,7 +231,9 @@ function prepareBundledFabricPack(gameDir) {
                 continue
             }
 
-            if (sha256 !== item.sha256 && !legacyHashes.has(sha256)) {
+            if (sha256 !== item.sha256 &&
+                !legacyHashes.has(sha256) &&
+                !previouslyManaged(row, sha256)) {
                 throw new Error('Unrecognized existing MOD: ' + row.filename)
             }
 
@@ -164,7 +252,23 @@ function prepareBundledFabricPack(gameDir) {
         }
     }
 
+    const currentIds = new Set(pack.map(item => item.modId))
+
+    for (const row of existing) {
+        if (currentIds.has(row.modId)) continue
+
+        const sha256 = digest(row.file)
+
+        if (previouslyManaged(row, sha256)) {
+            remove.push({
+                filename: row.filename,
+                sha256
+            })
+        }
+    }
+
     if (!remove.length && !install.length) {
+        saveInstalledManifest(installedManifest, pack)
         return
     }
 
@@ -189,6 +293,9 @@ function prepareBundledFabricPack(gameDir) {
 
     const plan = {
         directory: path.basename(backup),
+        previousManifest: fs.existsSync(installedManifest)
+            ? fs.readFileSync(installedManifest, 'utf8')
+            : null,
         remove,
         install
     }
@@ -201,24 +308,34 @@ function prepareBundledFabricPack(gameDir) {
         }
 
         for (const item of install) {
+            const temporary = path.join(backup, 'install-' + item.filename)
+            const destination = path.join(mods, item.filename)
+
             fs.copyFileSync(
                 path.join(backup, 'new-' + item.filename),
-                path.join(mods, item.filename),
+                temporary,
                 fs.constants.COPYFILE_EXCL
             )
+
+            verify(temporary, item)
+
+            fs.linkSync(temporary, destination)
+            fs.unlinkSync(temporary)
         }
 
         for (const item of pack) {
             verify(path.join(mods, item.filename), item)
         }
+        saveInstalledManifest(installedManifest, pack)
     } catch (error) {
         recover(mods, backup, plan)
+        restoreInstalledManifest(backup, plan)
         fs.unlinkSync(pending)
         throw error
     }
 
     fs.unlinkSync(pending)
-    console.log('MSR bundled Fabric pack installed.')
+    console.log('Create bundled Fabric pack installed.')
 }
 
 module.exports = { prepareBundledFabricPack }

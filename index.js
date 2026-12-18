@@ -19,7 +19,7 @@ LangLoader.setupLanguage()
 
 if(process.platform === 'win32'){
     // Match the AppUserModelID on the installer-created shortcut.
-    app.setAppUserModelId('msrgirinlauncher')
+    app.setAppUserModelId('createserverlauncher')
     if(app.isPackaged && !app.requestSingleInstanceLock()){
         app.exit(0)
     }
@@ -451,3 +451,11 @@ app.on('activate', () => {
         createWindow()
     }
 })
+
+require('./app/assets/js/skin-credentials').registerSkinCredentials();
+
+
+
+require('./app/assets/js/create-namemc')
+    .registerNameMC(() => win)
+

@@ -1,20 +1,188 @@
 [
     {
-        "modId": "msr_hud",
-        "sha256": "8153ACEA37EF4C6DB20E121A4315631220B155D25C855C599889E3629191FDB5",
-        "filename": "msr-hud-0.1.0-dev.2-gui04-hf5.jar",
-        "bytes": 169444
+        "modId": "appleskin",
+        "filename": "appleskin-fabric-mc26.4-3.0.10.jar",
+        "bytes": 180431,
+        "sha256": "373AD15B9A21B6961F637C825139F9E50B2726088B07F75B8A33450DCDFC737C"
     },
     {
-        "modId": "ps4wallet_client",
-        "sha256": "4393C006BC9E3BF1F780D31B4E2C968810EC9E99430C87761D73E48D7D03B844",
-        "filename": "ps4wallet-client-0.1.0-alpha4-guild2-preview7-gui06-rc2.jar",
-        "bytes": 88260
+        "modId": "chat_heads",
+        "filename": "chat_heads-1.3.5-fabric-26.4.jar",
+        "bytes": 99384,
+        "sha256": "04DF2075B67AE87EAC5D2068837B5CFB465004B0A904A2692A7D2DA19D702C48"
+    },
+    {
+        "modId": "create",
+        "filename": "create-beta-fabric-26.4-6.0.10-2.jar",
+        "bytes": 22208528,
+        "sha256": "84FF087C564A1EC9DCD6EA8B978D1B2D959E71E0D89134AA429746E87C388332"
+    },
+    {
+        "modId": "create_server_guide",
+        "filename": "create-server-guide-26.4-1.0.0.jar",
+        "bytes": 28862,
+        "sha256": "3ED605B805BFE2D831E641615B1907AD4BD0C56A91697029CA7F37327D0D1734"
+    },
+    {
+        "modId": "create_skin",
+        "filename": "create-skin-26.4-0.2.1.jar",
+        "bytes": 12496,
+        "sha256": "6DA96879FF9DC2E8A9E31B1D8A5D27A5947315E2C9972EA98845D7B3960648E3"
+    },
+    {
+        "modId": "entityculling",
+        "filename": "entityculling-fabric-1.12.3-mc26.4.jar",
+        "bytes": 1525850,
+        "sha256": "CE40AB8CF4142025E9FCFCB37E3E1F1D6610173C9AD8A2FA12E9CA71467C09B4"
+    },
+    {
+        "modId": "entity_model_features",
+        "filename": "entity_model_features-3.3.16-26.4-fabric.jar",
+        "bytes": 686204,
+        "sha256": "E0CE587A336795343B37076AAE0D7A33CDDF53C1E7C7C5A7E9275796C14448E4"
+    },
+    {
+        "modId": "entity_texture_features",
+        "filename": "entity_texture_features-7.2.10-26.4-fabric.jar",
+        "bytes": 831071,
+        "sha256": "F1FAE459255CCD15248D3906AF18AB8EBC0D87948C34FEFF6CBE3DCA04538CEE"
     },
     {
         "modId": "fabric-api",
-        "sha256": "E8ACACC7836F39237C83C2A664B039647EE36F93822797ACC40CDA44666002EA",
-        "filename": "fabric-api-0.166.2+26.3.jar",
-        "bytes": 1797523
+        "filename": "fabric-api-0.170.0+26.4.1.jar",
+        "bytes": 1846790,
+        "sha256": "649DF19056DA119FEA75615B92EC2D33998C3CEC23C519C0C7C7FEB1A30B9AF1"
+    },
+    {
+        "modId": "fabric-language-kotlin",
+        "filename": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
+        "bytes": 8344584,
+        "sha256": "D26682A52384A51F63D5E052E62D18629C4465EDAA39A6D2D094046A3ADD277B"
+    },
+    {
+        "modId": "ferritecore",
+        "filename": "ferritecore-9.0.0-fabric.jar",
+        "bytes": 72677,
+        "sha256": "213966C72ED967ACC7392BEB28A866FBA301FF56B9976C2E7801C2DB7DE6BF22"
+    },
+    {
+        "modId": "forgeconfigapiport",
+        "filename": "forgeconfigapiport-v26.4.2-mc26.4.x+fabric.jar",
+        "bytes": 608141,
+        "sha256": "B1B7BF7C9D389A3EC567363208EA71E7FFA8911C09E23F5DF8A11429320DBB5C"
+    },
+    {
+        "modId": "immediatelyfast",
+        "filename": "ImmediatelyFast-Fabric-1.18.0+26.4.jar",
+        "bytes": 105392,
+        "sha256": "BDFE21F1D48AF0AE51B2FE07FFD935883062E004009C4FB197193FB3FCFD65DF"
+    },
+    {
+        "modId": "inventoryprofilesnext",
+        "filename": "InventoryProfilesNext-fabric-26.4-2.3.9.jar",
+        "bytes": 1488113,
+        "sha256": "466B830E315E515A7DFA21D62D34A7499E81FFC66E696605E844EF23080E746D"
+    },
+    {
+        "modId": "jade",
+        "filename": "Jade-mc26.4-Fabric-26.4.3.jar",
+        "bytes": 1117821,
+        "sha256": "866BC74AEE52EA897A20A07A0579D71AD1A98F11FD53EA714B9DFB765D8C29CC"
+    },
+    {
+        "modId": "jei",
+        "filename": "jei-26.4-fabric-32.5.0.14.jar",
+        "bytes": 7172555,
+        "sha256": "9F633B0822700146683443721DFF4480F43D75C6466FF172AC8E6C32E611349D"
+    },
+    {
+        "modId": "lambdynlights",
+        "filename": "lambdynamiclights-4.14.1+26.4.jar",
+        "bytes": 1353027,
+        "sha256": "446418933932253B1F79EA3851D8CD3F1391AEB1C8DB5D0DB5D7CBCB35016868"
+    },
+    {
+        "modId": "libipn",
+        "filename": "libIPN-fabric-26.4-6.10.0.jar",
+        "bytes": 649624,
+        "sha256": "BFA6A8D201C4F4454F27A4D18D87FEDE548841E13FD76A2FE226F7BEA4FDEBEC"
+    },
+    {
+        "modId": "lithium",
+        "filename": "lithium-fabric-0.27.1+mc26.4.jar",
+        "bytes": 926695,
+        "sha256": "BACC39D892276EE41D9936F1EB6B192A7C47BB430FF35EEFA1CC6B05D270E927"
+    },
+    {
+        "modId": "lithostitched",
+        "filename": "lithostitched-2.0.8-fabric-26.4.jar",
+        "bytes": 1058603,
+        "sha256": "5BA110BA6C3C47BE8CA5337C066FABDB9C079D3CBF3C952A0CA9DF09D431EB76"
+    },
+    {
+        "modId": "mezz_config",
+        "filename": "mezz_config-26.4-fabric-0.7.5.jar",
+        "bytes": 390536,
+        "sha256": "E1113CFD935858BD5ED81848958ED3F7F856E55A581B74F031E51BFC0994A77E"
+    },
+    {
+        "modId": "modernui",
+        "filename": "ModernUI-Fabric-26.4-3.14.9.4.264-universal.jar",
+        "bytes": 24626558,
+        "sha256": "CD6586BEBE9E376F2E9689731C92877D779E07E0267DFC5DF42AC0CEA14199EB"
+    },
+    {
+        "modId": "modmenu",
+        "filename": "modmenu-22.0.0-rc.2.jar",
+        "bytes": 896917,
+        "sha256": "D00098DEE45E6F7A9546C22BFFAD9640125601BBEB4E995B48D90BF4752246E0"
+    },
+    {
+        "modId": "notenoughanimations",
+        "filename": "notenoughanimations-fabric-1.12.8-mc26.4.jar",
+        "bytes": 1869542,
+        "sha256": "4332D9E658A5C3AF8D3BFA2561D85F2583AAE5CE303F96B8A71AF7E861DE2066"
+    },
+    {
+        "modId": "shulkerboxtooltip",
+        "filename": "shulkerboxtooltip-fabric-5.4.4+26.4.jar",
+        "bytes": 420817,
+        "sha256": "C43B28FAB4BD0F852BF2D57959235CDC8897191A486991AC65F94F4007F571CA"
+    },
+    {
+        "modId": "simplehudenhanced",
+        "filename": "simple-hud-enhanced+26.4-4.7.5-unofficial.2.jar",
+        "bytes": 1168787,
+        "sha256": "D2EE101AB3C4BA0AB17A9043F3A1BCE2A940A998E7AB0874F4EC5DFD6D989EE3"
+    },
+    {
+        "modId": "simplevoiceanimations",
+        "filename": "simplevoiceanimations-fabric-1.3.3+26.4.jar",
+        "bytes": 610099,
+        "sha256": "9BC86445A0094E2641693BC65ACAFA87344ED55F5691758488DC76D76883E503"
+    },
+    {
+        "modId": "skinlayers3d",
+        "filename": "skinlayers3d-fabric-1.12.0-mc26.4.jar",
+        "bytes": 1897375,
+        "sha256": "23B40835521F659826E2754B2F125271BAF2B233E66E5A523F2EDF7DB3A1FC9E"
+    },
+    {
+        "modId": "sound_physics_remastered",
+        "filename": "sound-physics-remastered-fabric-1.5.5+26.4.1.jar",
+        "bytes": 207097,
+        "sha256": "C9D55B7042DACFE66311D18E91CCB5A699F5BE07F3629858B023143499C9324C"
+    },
+    {
+        "modId": "visuality",
+        "filename": "visuality-0.8.0+26.4.jar",
+        "bytes": 77879,
+        "sha256": "1E21B2C91292ECD14857BB223AA0CA18EFC7251C7065535EFD0920AE67E1880C"
+    },
+    {
+        "modId": "voicechat",
+        "filename": "voicechat-fabric-2.6.28+26.4.1.jar",
+        "bytes": 5691089,
+        "sha256": "2FCB7B15313792CE2ADDAB4485D989F27579401CD2AE55178F60BEE3406D56CF"
     }
 ]

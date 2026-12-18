@@ -1,7 +1,7 @@
 # Custom Language File for Launcher Customizer
 
 [ejs.app]
-title = "Msrgirin Launcher"
+title = "Create Launcher"
 
 [ejs.settings]
 sourceGithubLink = "#"
@@ -11,3 +11,4 @@ supportLink = "#"
 welcomeHeader = "만수르서버에 오신것을 환영합니다."
 welcomeDescription = "#"
 welcomeDescCTA = "#"
+

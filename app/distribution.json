@@ -1,23 +1,24 @@
 {
   "version": "1.0.0",
   "rss": "",
-  "announcement": "서버 오픈 일정은 준비되는 대로 안내하겠습니다.",
+  "announcement": "Create 서버에 오신 것을 환영합니다.",
   "servers": [
     {
-      "id": "msrgirin-vanilla-26.3",
-      "name": "만수르 서버",
-      "description": "Minecraft Java 26.3",
+      "id": "create-26.4",
+      "name": "Create Server",
+      "description": "Minecraft 26.4 Fabric Create",
       "icon": "assets/images/SealCircle.png",
       "version": "1.0.0",
-      "address": "",
-      "minecraftVersion": "26.3",
+      "address": "sch8402.iptime.org:25565",
+      "minecraftVersion": "26.4",
       "javaOptions": {
         "suggestedMajor": 25,
         "supported": "25.x"
       },
       "mainServer": true,
       "autoconnect": false,
-      "modules": []
+      "modules": [],
+      "playRecordsUrl": "https://sch8402.duckdns.org/create-api/"
     }
   ]
 }

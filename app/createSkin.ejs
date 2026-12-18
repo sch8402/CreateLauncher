@@ -1,0 +1,59 @@
+<dialog id="createSkinDialog">
+    <header class="cs-header">
+        <h2>스킨 관리</h2>
+        <button id="csClose" type="button" aria-label="닫기">×</button>
+    </header>
+
+    <div class="cs-layout">
+        <section class="cs-preview">
+            <canvas id="csCanvas" width="300" height="360"></canvas>
+
+            <div class="cs-actions">
+                <button id="csIdle" type="button">대기</button>
+                <button id="csWalk" type="button">걷기</button>
+                <button id="csRun" type="button">달리기</button>
+            </div>
+
+            <p>드래그: 회전 · 휠: 확대/축소</p>
+        </section>
+
+        <section class="cs-controls">
+            <label>캐릭터</label>
+            <strong id="csPlayer">—</strong>
+
+            <label>스킨 파일</label>
+            <div id="csDropZone">
+                <input id="csFile" type="file" accept="image/png">
+                <button id="csNameMC" type="button">
+                    NameMC에서 스킨 찾기 ↗
+                </button>
+                <p>PNG 파일을 선택하거나 끌어다 놓으세요.</p>
+                <small>64×64 / 64×32 · 최대 256KiB</small>
+            </div>
+
+            <label for="csModel">캐릭터 체형</label>
+            <select id="csModel">
+                <option value="wide">Steve · WIDE</option>
+                <option value="slim">Alex · SLIM</option>
+            </select>
+
+            <label for="csToken">스킨 관리 토큰</label>
+            <input id="csToken" type="password"
+                autocomplete="off" spellcheck="false">
+
+            <label class="cs-check">
+                <input id="csRemember" type="checkbox" checked>
+                토큰 기억하기
+            </label>
+
+            <div class="cs-actions">
+                <button id="csApply" type="button">스킨 적용</button>
+                <button id="csReset" type="button">초기화</button>
+            </div>
+
+            <p id="csStatus" role="status"></p>
+        </section>
+    </div>
+</dialog>
+
+

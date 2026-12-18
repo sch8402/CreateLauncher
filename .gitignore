@@ -4,3 +4,21 @@
 /target/
 /logs/
 /dist/
+# Local Create modpack payload
+/app/assets/managed-mods/*.jar
+/app/assets/managed-config/
+/prepare-create-pack.cjs
+
+
+# Local test files
+/test-runtime/
+/test-fabric.cjs
+/test-create-pack.cjs
+/launcher-debug.log
+
+
+*.bak
+
+/backups/
+
+/patch-*.cjs

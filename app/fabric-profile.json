@@ -1,8 +1,8 @@
 {
-  "id": "fabric-loader-0.20.1-26.3",
-  "inheritsFrom": "26.3",
-  "releaseTime": "2026-11-28T19:29:04+09:00",
-  "time": "2026-11-28T19:29:04+09:00",
+  "id": "fabric-loader-0.20.1-26.4",
+  "inheritsFrom": "26.4",
+  "releaseTime": "2026-12-19T01:04:13+09:00",
+  "time": "2026-12-19T01:04:13+09:00",
   "type": "release",
   "mainClass": "net.fabricmc.loader.impl.launch.knot.KnotClient",
   "arguments": {

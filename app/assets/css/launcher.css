@@ -4198,3 +4198,18 @@ input:checked + .toggleSwitchSlider:before {
 .rotating {
     animation: rotating 10s linear infinite;
 }
+
+/* Create Launcher loading animation */
+
+#loadCenterImage {
+    z-index: 1;
+    transform-origin: center center;
+    animation: rotating 10s linear infinite;
+}
+
+#loadSpinnerImage {
+    z-index: 2;
+    animation: none !important;
+    transform: none !important;
+}
+
