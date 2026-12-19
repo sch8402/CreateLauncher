@@ -96,6 +96,12 @@
         "sha256": "466B830E315E515A7DFA21D62D34A7499E81FFC66E696605E844EF23080E746D"
     },
     {
+        "modId": "iris",
+        "filename": "iris-fabric-1.12.5+mc26.4.1.jar",
+        "bytes": 3358877,
+        "sha256": "86B1BC1C18D1EA41D2A752A35EC1F1B4BF2FC0F5C957FDA5895BA1FCC247F51D"
+    },
+    {
         "modId": "jade",
         "filename": "Jade-mc26.4-Fabric-26.4.3.jar",
         "bytes": 1117821,
@@ -178,6 +184,12 @@
         "filename": "skinlayers3d-fabric-1.12.0-mc26.4.jar",
         "bytes": 1897375,
         "sha256": "23B40835521F659826E2754B2F125271BAF2B233E66E5A523F2EDF7DB3A1FC9E"
+    },
+    {
+        "modId": "sodium",
+        "filename": "sodium-fabric-0.9.4+mc26.4.jar",
+        "bytes": 2228088,
+        "sha256": "BC0BA7EE823B83B141064D7CC6A6C4AD1C364675CA9004D0BFA39DCB3E1004CE"
     },
     {
         "modId": "sound_physics_remastered",
