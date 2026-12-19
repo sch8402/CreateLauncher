@@ -7,7 +7,7 @@
 
     async function refresh(force = false) {
         const name = document.getElementById('user_text')
-            ?.textContent.trim();
+            ?.dataset.accountName?.trim();
 
         const picture = document.getElementById('guildPlayerFace');
 
@@ -51,7 +51,7 @@
 
             if (currentGeneration === generation &&
                 document.getElementById('user_text')
-                    ?.textContent.trim() === name) {
+                    ?.dataset.accountName?.trim() === name) {
 
                 picture.src = canvas.toDataURL('image/png');
             }

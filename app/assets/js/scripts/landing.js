@@ -306,6 +306,7 @@ document.getElementById('avatarOverlay').onclick = async e => {
 // Bind selected account
 function updateSelectedAccount(authUser){
     const username = authUser?.displayName ?? Lang.queryJS('landing.selectedAccount.noAccountSelected')
+    user_text.dataset.accountName = authUser?.displayName ?? authUser?.username ?? ""
     user_text.textContent = username
     user_text.title = username
     guildPlayerRecord.select(authUser, guildRecordServer)
@@ -1384,4 +1385,3 @@ async function loadNews(){
 
     return await promise
 }
-

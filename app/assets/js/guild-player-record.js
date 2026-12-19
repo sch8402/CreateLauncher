@@ -11,6 +11,8 @@ function createGuildPlayerRecord(root, config, safeStorage, lang){
     const submit = find('#guildRecordSubmit')
     const cancel = find('#guildRecordCancel')
     const picture = find('#guildPlayerFace')
+    const profileName = find('#user_text')
+    const profileEmoji = find('#user_emoji')
     const defaultFace = picture.getAttribute('src')
     const label = (key, values) => lang.queryJS('landing.playRecords.' + key, values)
     const relative = new Intl.RelativeTimeFormat(label('locale'), { numeric: 'always' })
@@ -31,7 +33,31 @@ function createGuildPlayerRecord(root, config, safeStorage, lang){
         submit.disabled = false
     }
 
+    function showNickname(nickname, emoji = 0){
+        if(!profileName) return
+        const original = profileName.dataset.accountName
+        if(!original) return
+
+        profileName.textContent = nickname || original
+        profileName.title = original
+
+        if(profileEmoji){
+            const valid = Number.isInteger(emoji) &&
+                emoji >= 1 && emoji <= 360
+
+            profileEmoji.hidden = !valid
+
+            if(valid){
+                profileEmoji.src =
+                    'assets/images/nickname-emoji/' + emoji + '.png'
+            } else {
+                profileEmoji.removeAttribute('src')
+            }
+        }
+    }
+
     function resetValues(){
+        showNickname(null)
         time.textContent = '—'
         seen.textContent = '—'
         seen.removeAttribute('title')
@@ -52,6 +78,7 @@ function createGuildPlayerRecord(root, config, safeStorage, lang){
     }
 
     function showRecord(record){
+        showNickname(record.nickname, record.emoji)
         const hours = Math.floor(record.playedSeconds / 3600)
         const minutes = Math.floor(record.playedSeconds / 60) % 60
         time.textContent = hours ? label('hoursMinutes', { hours, minutes })

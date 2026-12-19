@@ -18,6 +18,12 @@
         "sha256": "84FF087C564A1EC9DCD6EA8B978D1B2D959E71E0D89134AA429746E87C388332"
     },
     {
+        "modId": "create_nickname",
+        "filename": "create-nickname-26.4-1.1.1.jar",
+        "bytes": 703548,
+        "sha256": "4F35650EB8FB57FB450291226911C406E96FAB8DBC0CB2C90E7ACABEC6CB9485"
+    },
+    {
         "modId": "create_server_guide",
         "filename": "create-server-guide-26.4-1.0.0.jar",
         "bytes": 28862,
@@ -28,6 +34,12 @@
         "filename": "create-skin-26.4-0.2.1.jar",
         "bytes": 12496,
         "sha256": "6DA96879FF9DC2E8A9E31B1D8A5D27A5947315E2C9972EA98845D7B3960648E3"
+    },
+    {
+        "modId": "create_text_outline",
+        "filename": "create-text-outline-26.4-1.0.0.jar",
+        "bytes": 9842,
+        "sha256": "9E07363CE3C4BDC72B02666178FEA6907D4B9A49D0F181A4A4116C97A4D0609E"
     },
     {
         "modId": "entityculling",
@@ -184,5 +196,17 @@
         "filename": "voicechat-fabric-2.6.28+26.4.1.jar",
         "bytes": 5691089,
         "sha256": "2FCB7B15313792CE2ADDAB4485D989F27579401CD2AE55178F60BEE3406D56CF"
+    },
+    {
+        "modId": "xaerominimap",
+        "filename": "xaerominimap-fabric-26.4-26.6.4.jar",
+        "bytes": 2214130,
+        "sha256": "8393DC6F49316A7C23C20240317A6300BBC862FA1810B1139AEECAA45710E585"
+    },
+    {
+        "modId": "xaeroworldmap",
+        "filename": "xaeroworldmap-fabric-26.4-1.47.5.jar",
+        "bytes": 1479621,
+        "sha256": "770EAAA46D997C56E6D6D1D0372940A89E7EDF9550ABFA0F8571213B491E9E58"
     }
 ]

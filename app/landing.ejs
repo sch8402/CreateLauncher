@@ -14,7 +14,7 @@
             <section class="guild-player-record" aria-label="<%= lang('landing.guildPlayRecord') %>">
                 <div id="user_content" class="guild-player-name">
                     <div id="avatarContainer"><img id="guildPlayerFace" src="assets/images/icons/profile.svg" alt="" referrerpolicy="no-referrer"></div>
-                    <div class="create-profile-info"><strong id="user_text"><%= lang('landing.usernamePlaceholder') %></strong><span class="create-profile-skin-label">스킨 변경</span></div>
+                    <div class="create-profile-info"><div class="create-profile-name-row"><strong id="user_text"><%= lang('landing.usernamePlaceholder') %></strong><img id="user_emoji" alt="" hidden></div><span class="create-profile-skin-label">스킨 변경</span></div>
                     <button id="avatarOverlay" type="button"><%= lang('landing.usernameEditButton') %></button>
                     <button id="createSkinButton" type="button" aria-label="스킨 관리" title="스킨 변경"></button>
                 </div>
@@ -190,4 +190,3 @@
     </div>
     <script src="./assets/js/scripts/landing.js"></script>
 </div>
-

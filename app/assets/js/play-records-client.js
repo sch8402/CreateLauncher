@@ -74,7 +74,16 @@ function validateRecord(result){
         typeof result.online !== 'boolean'){
         throw new Error('Invalid play records response.')
     }
-    return result
+    const nickname = result.nickname
+    return {
+        ...result,
+        nickname: typeof nickname === 'string' &&
+            /^[가-힣A-Za-z0-9]{2,8}$/.test(nickname)
+            ? nickname : null,
+        emoji: Number.isInteger(result.emoji) &&
+            result.emoji >= 1 && result.emoji <= 360
+            ? result.emoji : 0
+    }
 }
 
 module.exports = { recordsEndpoint, recordKey, getRecords, getOfflineRecords, linkRecords }

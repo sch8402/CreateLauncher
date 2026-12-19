@@ -355,3 +355,23 @@
     background: #715537;
 }
 
+
+.create-profile-name-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+}
+
+#user_emoji {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+#user_emoji[hidden] {
+    display: none !important;
+}
