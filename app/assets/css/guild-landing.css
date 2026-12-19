@@ -663,3 +663,55 @@ body:has(:is(#landingContainer, #settingsContainer):not([style*="display: none"]
         grid-template-rows: minmax(340px, 1fr) 36px;
     }
 }
+
+/* Launcher update notification */
+
+#launcherUpdatePanel[hidden] {
+    display: none !important;
+}
+
+#launcherUpdatePanel {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 12px;
+    border: 1px solid #ad8951;
+    border-radius: 5px;
+    background: rgba(173, 137, 81, 0.12);
+    color: #503c24;
+}
+
+#launcherUpdateTitle {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+#launcherUpdateMessage {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+#launcherUpdateAction {
+    width: 100%;
+    min-height: 34px;
+    border: 1px solid #896c3e;
+    border-radius: 4px;
+    background: #896c3e;
+    color: #fff5df;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#launcherUpdateAction:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+#launch_button:disabled {
+    opacity: 0.45 !important;
+    filter: grayscale(0.65);
+    cursor: not-allowed !important;
+}

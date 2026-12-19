@@ -42,6 +42,13 @@ let updateCheckTimeout
 let launcherUpdateReady = false
 function showLauncherInstallButton(){
     settingsUpdateButtonStatus(Lang.queryJS('uicore.autoUpdate.installNowButton'), false, () => {
+        if(proc || launcherLaunchInProgress ||
+            gameFileWorkActive || settingsDistributionApply.disabled){
+            return
+        }
+
+        launcherUpdateState = 'installing'
+        renderLauncherUpdateState()
         settingsUpdateButtonStatus(Lang.queryJS('uicore.autoUpdate.installingButton'), true)
         ipcRenderer.send('autoUpdateAction', 'installUpdateNow')
     })
@@ -64,6 +71,10 @@ if(!isDev){
                 clearUpdateCheckTimeout()
                 updateCheckTimeout = setTimeout(() => {
                     loggerAutoUpdater.warn('Update check timed out.')
+                    if(launcherUpdateState === 'checking'){
+                        launcherUpdateState = 'error'
+                        renderLauncherUpdateState()
+                    }
                     showSettingsUpdateCheckFailure()
                 }, 30000)
                 break
@@ -80,6 +91,11 @@ if(!isDev){
                 }
                 
                 populateSettingsUpdateInformation(info)
+                break
+            case 'install-blocked':
+                showLauncherInstallButton()
+                break
+            case 'download-progress':
                 break
             case 'update-downloaded':
                 clearUpdateCheckTimeout()

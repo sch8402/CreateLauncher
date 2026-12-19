@@ -27,6 +27,7 @@ if(process.platform === 'win32'){
 
 // Setup auto updater.
 function initAutoUpdater(event, data) {
+    autoUpdater.autoInstallOnAppQuit = false
 
     if(data){
         autoUpdater.allowPrerelease = true
@@ -44,6 +45,9 @@ function initAutoUpdater(event, data) {
     }
     autoUpdater.on('update-available', (info) => {
         event.sender.send('autoUpdateNotification', 'update-available', info)
+    })
+    autoUpdater.on('download-progress', (info) => {
+        event.sender.send('autoUpdateNotification', 'download-progress', info)
     })
     autoUpdater.on('update-downloaded', (info) => {
         event.sender.send('autoUpdateNotification', 'update-downloaded', info)
@@ -86,7 +90,19 @@ ipcMain.on('autoUpdateAction', (event, arg, data) => {
             }
             break
         case 'installUpdateNow':
-            autoUpdater.quitAndInstall()
+            if(event.sender !== win?.webContents || isDev){
+                break
+            }
+
+            if(minecraftWindowObserver){
+                event.sender.send(
+                    'autoUpdateNotification',
+                    'install-blocked'
+                )
+                break
+            }
+
+            autoUpdater.quitAndInstall(false, true)
             break
         default:
             console.log('Unknown argument', arg)

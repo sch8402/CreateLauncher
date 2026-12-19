@@ -115,7 +115,8 @@ function setDownloadPercentage(percent){
  * @param {boolean} val True to enable, false to disable.
  */
 function setLaunchEnabled(val){
-    document.getElementById('launch_button').disabled = !val
+    launcherPlayAllowed = !!val
+    renderLauncherUpdateState()
 }
 
 async function getEffectiveJavaOptions(server){
@@ -202,9 +203,10 @@ let consecutiveServerStatusFailures = 0
 
 async function launchSelectedProfile(){
     const button = document.getElementById('launch_button')
-    if(button.disabled || proc || gameFileWorkActive || settingsDistributionApply.disabled){
+    if(isLauncherUpdateBlocking() || button.disabled || proc || gameFileWorkActive || settingsDistributionApply.disabled){
         return
     }
+    launcherLaunchInProgress = true
     button.disabled = true
     appendLaunchRecord('실행 요청 · ' + (launcherProfile.value === 'fabric' ? 'Fabric' : '바닐라'), true)
     setLaunchDetails(Lang.queryJS('landing.launch.pleaseWait'))
@@ -251,7 +253,8 @@ async function launchSelectedProfile(){
         loggerLanding.error('Unhandled error in during launch process.', err)
         showLaunchFailure('실행 준비 실패', 'Java 설정 또는 게임 버전 정보를 확인하지 못했습니다. 네트워크 연결과 Java 경로를 확인하세요.', launchSelectedProfile)
     } finally {
-        button.disabled = false
+        launcherLaunchInProgress = false
+        renderLauncherUpdateState()
     }
 }
 document.getElementById('launch_button').addEventListener('click', () => launchSelectedProfile())
