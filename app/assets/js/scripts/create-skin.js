@@ -216,7 +216,7 @@
         }));
 
         el('createSkinButton').addEventListener('click', () => run(async () => {
-            player = el('user_text').textContent.trim();
+            player = el('user_text').dataset.accountName?.trim() || '';
 
             if (!/^[A-Za-z0-9_]{1,16}$/.test(player)) {
                 throw new Error('캐릭터 계정을 먼저 선택하세요.');
