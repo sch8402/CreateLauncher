@@ -215,13 +215,16 @@ async function launchSelectedProfile(){
     try {
         const server = (await DistroAPI.getDistribution()).getServerById(ConfigManager.getSelectedServer())
         setLaunchDetails('서버 상태 확인 중…')
-        const status = await refreshServerStatus(server)
-        if(status.state !== 'online' && !await confirmLocalGameLaunch(status.state)){
+        const singleTest = !remote.app.isPackaged
+        const status = singleTest ? {state:'single'} : await refreshServerStatus(server)
+        if(!singleTest && status.state !== 'online' && !await confirmLocalGameLaunch(status.state)){
             toggleLaunchArea(false)
             return
         }
-        const connectAddress = status.state === 'online' ? { address: server.rawServer.address, port: status.port } : null
-        if(status.state !== 'online'){
+        const connectAddress = remote.app.isPackaged && status.state === 'online' ? { address: server.rawServer.address, port: status.port } : null
+        if(singleTest){
+            appendLaunchRecord('싱글플레이 테스트 · 자동 접속 끔')
+        }else if(status.state !== 'online'){
             const reason = status.state === 'unconfigured' ? '서버 준비 중' : '서버 응답 없음'
             appendLaunchRecord(reason + ' · 서버 접속 없이 실행')
         }
@@ -1405,3 +1408,4 @@ async function loadNews(){
 
     return await promise
 }
+

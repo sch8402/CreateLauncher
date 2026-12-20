@@ -34,7 +34,7 @@ class ProcessBuilder {
         this.modManifest = modManifest
         this.authUser = authUser
         this.authXuid = authXuid
-        this.allowServerConnect = allowServerConnect
+        this.allowServerConnect = allowServerConnect && require("@electron/remote").app.isPackaged
         this.connectPort = connectPort
         this.launcherVersion = launcherVersion
         this.forgeModListFile = path.join(this.gameDir, 'forgeMods.list') // 1.13+
@@ -52,6 +52,83 @@ class ProcessBuilder {
      */
     build(){
         fs.ensureDirSync(this.gameDir)
+        if (this.useFabricProfile) {
+            try {
+                function silenceVoiceSetup(gameDir) {
+                    const folder = path.join(gameDir, 'config', 'simplevoiceanimations')
+                    const file = path.join(folder, 'simplevoiceanimations-client.properties')
+                    fs.mkdirSync(folder, {recursive:true})
+                    const exists = fs.existsSync(file)
+                    const raw = exists ? fs.readFileSync(file, 'latin1') : ''
+                    const nl = raw.includes('\r\n') ? '\r\n' : '\n'
+                    const re = /^[ \t]*set_up(?:[ \t]*[=:]|[ \t]+|$)[^\r\n]*/gm
+                    const next = re.test(raw) ? raw.replace(re,'set_up=true') : raw+(raw && !raw.endsWith('\n') ? nl : '')+'set_up=true'+nl
+                    if (raw===next) return
+                    if (exists) fs.copyFileSync(file,file+'.'+Date.now()+'.bak',fs.constants.COPYFILE_EXCL)
+                    const temp = file+'.'+process.pid+'.tmp'
+                    fs.writeFileSync(temp,next,{encoding:'latin1',flag:'wx'})
+                    fs.renameSync(temp,file)
+                }
+                silenceVoiceSetup(this.gameDir)
+            } catch (err) { console.warn("Voice setup skipped",err.message) }
+        }
+        // CreateLauncher IPN backpack defaults v3
+        if (this.useFabricProfile) {
+            try {
+                function fixWaypoint(gameDir){
+                    const dest=path.join(gameDir,'options.txt')
+                    const exists=fs.existsSync(dest)
+                    const raw=exists?fs.readFileSync(dest,'utf8'):'version:5136\n'
+                    const nl=raw.includes('\r\n')?'\r\n':'\n'
+                    const id='key_gui.xaero_new_waypoint:'
+                    const lines=raw.split(/\r?\n/)
+                    const pos=lines.findIndex(l=>l.startsWith(id))
+                    if(pos>=0 && ![id+'key.keyboard.b',id+'key.keyboard.j'].includes(lines[pos]))return
+                    const used=new Set(lines.filter(l=>l.startsWith('key_')).map(l=>l.split(':')[1]))
+                    const key=['semicolon','apostrophe','backslash','right.bracket','left.bracket','home','end','insert','page.up','page.down'].map(k=>'key.keyboard.'+k).find(k=>!used.has(k)) || 'key.keyboard.unknown'
+                    if(pos<0)lines.splice(lines.length-(lines.at(-1)===''?1:0),0,id+key)
+                    else lines[pos]=id+key
+                    if(exists)fs.copyFileSync(dest,dest+'.'+Date.now()+'.bak',fs.constants.COPYFILE_EXCL)
+                    const tmp=dest+'.'+process.pid+'.tmp'
+                    fs.writeFileSync(tmp,lines.join(nl),{flag:'wx'})
+                    fs.renameSync(tmp,dest)
+                    console.info('Xaero waypoint',key)
+                }
+                fixWaypoint(this.gameDir)
+            } catch(e) { console.warn("Waypoint patch skipped",e.message) }
+        }
+        if (this.useFabricProfile) {
+            try {
+                function applyBackpackDefaults(gameDir) {
+                    const dir = path.join(gameDir, 'config', 'inventoryprofilesnext', 'integrationHints')
+                    const dest = path.join(dir, 'sophisticatedbackpacks.json')
+                    const key = 'net.p3pp3rf1y.sophisticatedbackpacks.client.gui.BackpackScreen'
+                    const exists = fs.existsSync(dest)
+                    const data = exists ? JSON.parse(fs.readFileSync(dest, 'utf8').replace(/^\uFEFF/, '')) : {}
+                    function map(v) {
+                        if (!v || typeof v !== 'object' || Array.isArray(v)) throw Error('Unexpected IPN configuration')
+                        return v
+                    }
+                    const screen = map(map(data)[key] ??= {})
+                    const hints = map(screen.buttonHints ??= {})
+                    const original = JSON.stringify(data)
+                    hints.MOVE_TO_PLAYER ??= {horizontalOffset: 30}
+                    hints.MOVE_TO_CONTAINER ??= {bottom: 2}
+                    for (const id of ['SORT','SORT_COLUMNS','SORT_ROWS','MOVE_TO_PLAYER','MOVE_TO_CONTAINER']) {
+                        const button = map(hints[id] ??= {})
+                        button.hide = true
+                        button.horizontalOffset = 16384
+                    }
+                    if (exists && original === JSON.stringify(data)) return
+                    fs.mkdirSync(dir, {recursive:true})
+                    if (exists) fs.copyFileSync(dest, dest+'.'+Date.now()+'.bak', fs.constants.COPYFILE_EXCL)
+                    const tmp = dest+'.'+process.pid+'.tmp'
+                    fs.writeFileSync(tmp, JSON.stringify(data,null,4)+'\n',{flag:'wx'})
+                    fs.renameSync(tmp,dest)
+                }
+                applyBackpackDefaults(this.gameDir)
+            } catch (err) { console.warn("IPN backpack defaults skipped", err.message) }
+        }
         const windows = process.platform === 'win32'
         const tempNativePath = windows
             ? fs.mkdtempSync(path.join(os.tmpdir(), 'create-game-'))

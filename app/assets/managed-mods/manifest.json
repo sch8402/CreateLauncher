@@ -24,12 +24,6 @@
         "sha256": "E6A385760260C5E99E6F26BBD5A4D7AD9852E5877B370FB3B95762A589517693"
     },
     {
-        "modId": "create_server_guide",
-        "filename": "create-server-guide-26.4-1.0.0.jar",
-        "bytes": 28862,
-        "sha256": "3ED605B805BFE2D831E641615B1907AD4BD0C56A91697029CA7F37327D0D1734"
-    },
-    {
         "modId": "create_skin",
         "filename": "create-skin-26.4-0.2.1.jar",
         "bytes": 12496,
@@ -220,5 +214,53 @@
         "filename": "xaeroworldmap-fabric-26.4-1.47.5.jar",
         "bytes": 1479621,
         "sha256": "770EAAA46D997C56E6D6D1D0372940A89E7EDF9550ABFA0F8571213B491E9E58"
+    },
+    {
+        "filename": "supermartijn642corelib-1.1.29-fabric-mc26.4.jar",
+        "modId": "supermartijn642corelib",
+        "bytes": 720015,
+        "sha256": "717C173168143EFFFE04158B9F259DD58A0CB7C195725C4FBF319AC58E95E1D7"
+    },
+    {
+        "filename": "supermartijn642configlib-1.1.8-fabric-mc26.4.jar",
+        "modId": "supermartijn642configlib",
+        "bytes": 206132,
+        "sha256": "36FC7A6D72F16E9F31DBFE62918F5B32A1799C1D7429246C1BF908249FE5F103"
+    },
+    {
+        "filename": "chunkloaders-1.2.9-fabric-mc26.4.jar",
+        "modId": "chunkloaders",
+        "bytes": 160182,
+        "sha256": "1A63BF8BE0F48CF9E416A5F3CD5AB34A4360B144A95F634909B8B016CFAE9768"
+    },
+    {
+        "filename": "trinkets-4.3.1+26.4.jar",
+        "modId": "trinkets_updated",
+        "bytes": 670056,
+        "sha256": "A2F3AB3572771A4B76B2E34115835C45F9C0BACCB9DFAAC6409D458865B94141"
+    },
+    {
+        "filename": "redfox-elytra-trinket-1.2.1-26.4.jar",
+        "modId": "redfox-elytra-trinket",
+        "bytes": 13896,
+        "sha256": "615CE24628D297A34F965335FF3DBF85B424A568F8560E21362FB2ED25D477A3"
+    },
+    {
+        "modId": "sophisticatedcore",
+        "filename": "sophisticatedcore-1.2.11.1-fabric-26.4.jar",
+        "bytes": 2170375,
+        "sha256": "D6EF1446D5F83E3EDF5FEA793DE34EC46F0429FBF087BF7DC21EE030525368C7"
+    },
+    {
+        "modId": "sophisticatedbackpacks",
+        "filename": "sophisticatedbackpacks-3.24.2.0-fabric-26.4.jar",
+        "bytes": 1099237,
+        "sha256": "C3C0DFD48004477FE99FCC3F17863F820D651577F24895A7770BD5E47FB78EEB"
+    },
+    {
+        "modId": "create_server_guide",
+        "filename": "create-server-guide-26.4-1.1.6.jar",
+        "bytes": 33707,
+        "sha256": "B3330E65048E0A9ECAF0AEF40B3E2E2B2C420E5DA1998BE2C7AFB18AAAFBC04B"
     }
 ]
