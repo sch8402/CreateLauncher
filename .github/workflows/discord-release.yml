@@ -37,6 +37,7 @@ jobs:
 
           payload = {
               "username": "Create Server",
+              "applied_tags": ["1583751229316665355"],
               "thread_name": f"🔔 Create Launcher {version} 업데이트"[:100],
               "allowed_mentions": {"parse": []},
               "embeds": [{
