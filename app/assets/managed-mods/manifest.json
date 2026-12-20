@@ -259,8 +259,14 @@
     },
     {
         "modId": "create_server_guide",
-        "filename": "create-server-guide-26.4-1.1.6.jar",
-        "bytes": 33707,
-        "sha256": "B3330E65048E0A9ECAF0AEF40B3E2E2B2C420E5DA1998BE2C7AFB18AAAFBC04B"
+        "filename": "create-server-guide-26.4-1.1.10.jar",
+        "bytes": 34162,
+        "sha256": "878C5CCA662906794053C701E07DF9AD8045DB2DE1FB502396080BEE66F20462"
+    },
+    {
+        "modId": "create_font_compat",
+        "filename": "Create-Font-Compat-26.4-0.4.0.jar",
+        "bytes": 19615,
+        "sha256": "AC70426D906EDDF7D99744BEC33F01A35EBC1526A12B01E084500BD0941F273C"
     }
 ]
