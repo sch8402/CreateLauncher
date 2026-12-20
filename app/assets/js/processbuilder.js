@@ -25,7 +25,7 @@ const logger = LoggerUtil.getLogger('ProcessBuilder')
  */
 class ProcessBuilder {
 
-    constructor(distroServer, vanillaManifest, modManifest, authUser, launcherVersion, authXuid = null, allowServerConnect = false){
+    constructor(distroServer, vanillaManifest, modManifest, authUser, launcherVersion, authXuid = null, allowServerConnect = false, connectPort = distroServer.port){
         this.useFabricProfile = modManifest?.mainClass === 'net.fabricmc.loader.impl.launch.knot.KnotClient'
         this.gameDir = gameDirectory(ConfigManager.getInstanceDirectory(), distroServer.rawServer.id, this.useFabricProfile)
         this.commonDir = ConfigManager.getCommonDirectory()
@@ -35,6 +35,7 @@ class ProcessBuilder {
         this.authUser = authUser
         this.authXuid = authXuid
         this.allowServerConnect = allowServerConnect
+        this.connectPort = connectPort
         this.launcherVersion = launcherVersion
         this.forgeModListFile = path.join(this.gameDir, 'forgeMods.list') // 1.13+
         this.fmlDir = path.join(this.gameDir, 'forgeModList.json')
@@ -341,12 +342,12 @@ class ProcessBuilder {
         if(this.allowServerConnect && this.server.hostname){
             if(mcVersionAtLeast('1.20', this.server.rawServer.minecraftVersion)){
                 args.push('--quickPlayMultiplayer')
-                args.push(`${this.server.hostname}:${this.server.port}`)
+                args.push(`${this.server.hostname}:${this.connectPort}`)
             } else {
                 args.push('--server')
                 args.push(this.server.hostname)
                 args.push('--port')
-                args.push(this.server.port)
+                args.push(this.connectPort)
             }
         }
     }
@@ -448,7 +449,7 @@ class ProcessBuilder {
                 ? path.join(process.resourcesPath, 'libraries')
                 : path.join(__dirname, '..', '..', '..', 'libraries')
             args.push('-Dfabric.addMods=' + path.join(libraryDir, 'msrgirin-disconnect-exit.jar'))
-            args.push(`-Dmsrgirin.disconnectServer=${this.server.hostname}:${this.server.port}`)
+            args.push(`-Dmsrgirin.disconnectServer=${this.server.hostname}:${this.connectPort}`)
         }
 
         // Main Java Class

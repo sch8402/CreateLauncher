@@ -215,18 +215,18 @@ async function launchSelectedProfile(){
     try {
         const server = (await DistroAPI.getDistribution()).getServerById(ConfigManager.getSelectedServer())
         setLaunchDetails('서버 상태 확인 중…')
-        let status = await refreshServerStatus(server)
-        if(status.state === 'offline'){
-            status = await refreshServerStatus(server)
-        }
+        const status = await refreshServerStatus(server)
         if(status.state !== 'online' && !await confirmLocalGameLaunch(status.state)){
             toggleLaunchArea(false)
             return
         }
-        const connectAddress = status.state === 'online' ? server.rawServer.address : null
+        const connectAddress = status.state === 'online' ? { address: server.rawServer.address, port: status.port } : null
         if(status.state !== 'online'){
             const reason = status.state === 'unconfigured' ? '서버 준비 중' : '서버 응답 없음'
             appendLaunchRecord(reason + ' · 서버 접속 없이 실행')
+        }
+        if(connectAddress?.port === 25566 && Number(server.port) === 25565){
+            appendLaunchRecord('보조 포트 25566으로 접속합니다.')
         }
         const javaOptions = await getEffectiveJavaOptions(server)
         appendLaunchRecord('게임 ' + server.rawServer.minecraftVersion + ' · 필요 Java ' + javaOptions.suggestedMajor)
@@ -414,17 +414,27 @@ const serverStatusTimeoutMs = 6000
 const serverStatusOfflineThreshold = 2
 
 async function probeMinecraftServer(server){
+    const port = Number(server.port)
+    const host = server.hostname.toLowerCase().replace(/\.$/, '')
+    const fallback = port === 25565 && ['sch8402.iptime.org', 'sch8402.duckdns.org'].includes(host)
+    const primary = await probeMinecraftPort(server.hostname, server.port, fallback ? 3000 : serverStatusTimeoutMs)
+    if(primary.state === 'online' || !fallback) return primary
+    return probeMinecraftPort(server.hostname, 25566, serverStatusTimeoutMs)
+}
+
+async function probeMinecraftPort(hostname, port, timeoutMs){
     let timeout
     const startedAt = performance.now()
     try {
         const response = await Promise.race([
-            getServerStatus(-1, server.hostname, server.port),
+            getServerStatus(-1, hostname, port),
             new Promise((_, reject) => {
-                timeout = setTimeout(() => reject(new Error('Server status request timed out.')), serverStatusTimeoutMs)
+                timeout = setTimeout(() => reject(new Error('Server status request timed out.')), timeoutMs)
             })
         ])
         return {
             state: 'online',
+            port,
             players: response.players,
             pingMs: Math.round(performance.now() - startedAt),
             checkedAt: new Date()
@@ -865,7 +875,7 @@ async function runGameLaunch(login, connectAddress){
     }
 
     const serv = distro.getServerById(ConfigManager.getSelectedServer())
-    if(connectAddress && serv.rawServer.address !== connectAddress){
+    if(connectAddress && serv.rawServer.address !== connectAddress.address){
         showLaunchFailure('서버 주소가 변경되었습니다', '새 주소의 서버 상태를 확인한 뒤 다시 접속하세요.', launchSelectedProfile)
         return
     }
@@ -949,7 +959,7 @@ async function runGameLaunch(login, connectAddress){
             }
         }
         loggerLaunchSuite.info(`Sending selected account (${authUser.displayName}) to ProcessBuilder.`)
-        let pb = new ProcessBuilder(serv, versionData, fabricProfile, authUser, remote.app.getVersion(), authXuid, connectAddress != null && serv.rawServer.address === connectAddress)
+        let pb = new ProcessBuilder(serv, versionData, fabricProfile, authUser, remote.app.getVersion(), authXuid, connectAddress != null && serv.rawServer.address === connectAddress.address, connectAddress?.port)
         if(pb.useFabricProfile){
             try {
                 const { prepareManagedFabricPack } = require('./assets/js/managed-fabric-pack')
