@@ -19,9 +19,9 @@
     },
     {
         "modId": "create_nickname",
-        "filename": "create-nickname-26.4-1.1.1.jar",
-        "bytes": 703548,
-        "sha256": "4F35650EB8FB57FB450291226911C406E96FAB8DBC0CB2C90E7ACABEC6CB9485"
+        "filename": "create-nickname-26.4-1.1.2.jar",
+        "bytes": 711070,
+        "sha256": "E6A385760260C5E99E6F26BBD5A4D7AD9852E5877B370FB3B95762A589517693"
     },
     {
         "modId": "create_server_guide",

@@ -735,6 +735,7 @@ function launchWindowsGame(builder, logger){
             if (proc !== client) return
 
             proc = null
+            renderLauncherUpdateState()
             restoreLauncher()
             logger.error('Java process failed to start.', err)
 
@@ -749,6 +750,7 @@ function launchWindowsGame(builder, logger){
             if (proc !== client) return
 
             proc = null
+            renderLauncherUpdateState()
             restoreLauncher()
             toggleLaunchArea(false)
 
@@ -788,6 +790,7 @@ function launchWindowsGame(builder, logger){
     })
     client.once('error', err => {
         proc = null
+        renderLauncherUpdateState()
         logger.error('Java process failed to start.', err)
         showLaunchFailure('Java 실행 실패', '설정의 Java 경로가 유효한지 확인하세요.', launchSelectedProfile)
     })
@@ -797,6 +800,7 @@ function launchWindowsGame(builder, logger){
             return
         }
         proc = null
+        renderLauncherUpdateState()
         appendLaunchRecord('게임 종료 · 코드 ' + (Number.isInteger(code) ? code : '없음'))
         if(!windowConfirmed){
             showLaunchFailure('게임이 시작 중 종료되었습니다', 'Java 설정과 최근 추가한 모드를 확인한 뒤 다시 시도하세요.', launchSelectedProfile)
@@ -835,6 +839,7 @@ async function repairSelectedGameProfile(profile, showStatus){
         showStatus('복구 실패. 네트워크 및 저장 공간을 확인한 뒤 다시 시도하세요.')
     } finally {
         gameFileWorkActive = false
+        renderLauncherUpdateState()
     }
 }
 
@@ -848,6 +853,7 @@ async function dlAsync(login = true, connectAddress = null) {
         return await runGameLaunch(login, connectAddress)
     } finally {
         gameFileWorkActive = false
+        renderLauncherUpdateState()
     }
 }
 
@@ -1050,6 +1056,7 @@ async function runGameLaunch(login, connectAddress){
             client.once('close', (code, signal) => {
                 clearTimeout(startupTimer)
                 proc = null
+                renderLauncherUpdateState()
                 appendLaunchRecord('게임 종료 · 코드 ' + (Number.isInteger(code) ? code : '없음'))
                 if(code !== 0 && signal == null && client.pid != null){
                     showLaunchFailure('게임이 오류로 종료되었습니다', 'Java 설정을 확인하세요. Fabric으로 실행했다면 최근 추가한 모드를 꺼 보고 다시 시도하세요.', launchSelectedProfile)
