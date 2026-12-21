@@ -704,6 +704,33 @@ const GAME_JOINED_REGEX = /\[.+\]: Sound engine started/
 const GAME_LAUNCH_REGEX = /^\[.+\]: (?:MinecraftForge .+ Initialized|ModLauncher .+ starting: .+|Loading Minecraft .+ with Fabric Loader .+)$/
 const MIN_LINGER = 5000
 
+function crashGameDir(){
+    return gameDirectory(ConfigManager.getInstanceDirectory(), ConfigManager.getSelectedServer(), launcherProfile.value === 'fabric')
+}
+
+function showGameFailure(outcome, code){
+    toggleLaunchArea(false)
+    const result = outcome || {info:{reason:'unknown'}, code}
+    try {
+        const help = require('./assets/js/crash-help')
+        appendLaunchRecord('게임 종료 · ' + help.describe(result.info).title)
+        help.show(document, result, launchSelectedProfile, dir =>
+            (!dir || path.resolve(dir) === path.resolve(crashGameDir())) &&
+            !proc && !gameFileWorkActive && !launcherLaunchInProgress && !isLauncherUpdateBlocking() &&
+            !document.getElementById('launch_button').disabled && !settingsDistributionApply.disabled)
+    } catch {
+        showLaunchFailure('게임이 예기치 않게 종료되었습니다', '크래시 기록을 읽지 못했습니다. logs 폴더의 latest.log와 crash-reports 폴더를 확인하세요.', launchSelectedProfile)
+    }
+}
+
+function showPreviousGameFailure(){
+    try {
+        const previous = require('./assets/js/crash-report').reporter().resume(crashGameDir())
+        if(previous && !proc) showGameFailure(previous)
+    } catch { /* the profile may not be configured yet */ }
+}
+
+
 function launchWindowsGame(builder, logger){
     // MSR_WINDOW_LIFECYCLE_V2
     if (!remote.app.isPackaged || ConfigManager.getReopenAfterGame()) {
@@ -743,8 +770,8 @@ function launchWindowsGame(builder, logger){
             logger.error('Java process failed to start.', err)
 
             showLaunchFailure(
-                'Java execution failed',
-                'Check Java settings and try again.',
+                'Java를 시작하지 못했습니다',
+                '런처의 Java 설정에서 실행 파일 경로와 실행 권한을 확인해 주세요.',
                 launchSelectedProfile
             )
         })
@@ -762,12 +789,8 @@ function launchWindowsGame(builder, logger){
                 (Number.isInteger(code) ? code : 'unknown')
             )
 
-            if (!started || code !== 0) {
-                showLaunchFailure(
-                    'Game exited unexpectedly',
-                    'Check Minecraft logs and recent MOD changes.',
-                    launchSelectedProfile
-                )
+            if (!started || code !== 0 || signal || client.crashOutcome) {
+                showGameFailure(client.crashOutcome, code)
             }
         })
 
@@ -805,8 +828,8 @@ function launchWindowsGame(builder, logger){
         proc = null
         renderLauncherUpdateState()
         appendLaunchRecord('게임 종료 · 코드 ' + (Number.isInteger(code) ? code : '없음'))
-        if(!windowConfirmed){
-            showLaunchFailure('게임이 시작 중 종료되었습니다', 'Java 설정과 최근 추가한 모드를 확인한 뒤 다시 시도하세요.', launchSelectedProfile)
+        if(!windowConfirmed || code !== 0 || signal || client.crashOutcome){
+            showGameFailure(client.crashOutcome, code)
         }
     })
 }
@@ -1061,8 +1084,8 @@ async function runGameLaunch(login, connectAddress){
                 proc = null
                 renderLauncherUpdateState()
                 appendLaunchRecord('게임 종료 · 코드 ' + (Number.isInteger(code) ? code : '없음'))
-                if(code !== 0 && signal == null && client.pid != null){
-                    showLaunchFailure('게임이 오류로 종료되었습니다', 'Java 설정을 확인하세요. Fabric으로 실행했다면 최근 추가한 모드를 꺼 보고 다시 시도하세요.', launchSelectedProfile)
+                if(client.pid != null && (code !== 0 || signal || client.crashOutcome)){
+                    showGameFailure(client.crashOutcome, code)
                 } else {
                     toggleLaunchArea(false)
                 }

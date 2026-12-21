@@ -1,0 +1,65 @@
+import json
+import sqlite3
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from flask import Flask
+import crash_reports as cr
+
+
+class CrashTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        cr.CACHE = Path(tmp.name)/"usercache.json"
+        cr.DB = Path(tmp.name)/"test.sqlite"
+        cr.CACHE.write_text('[{"name":"Example"}]', encoding="utf-8")
+        self.data = dict(name="Example",at=int(time.time()*1000),reason="vk_timeout_6s",
+                         stage="gui_before_blur",related=[dict(id="xaeroworldmap",version="1.47.5")],
+                         memory=4096, version="3.1.11")
+
+    def test_closed_payload(self):
+        for extra in [dict(chat="chat"), dict(reason="message"), dict(name="../path"),
+                      dict(memory=True), dict(related=[{"id":"unknown","version":"1"}]),
+                      dict(related=[{"id":"xaeroworldmap","version":"personal info"}]),
+                      dict(stage="sensitive"), dict(version="raw"), dict(at=0)]:
+            self.assertEqual(cr.store({**self.data, **extra}),400)
+        self.assertEqual(cr.store({**self.data, "name":"Unknown"}),403)
+        self.assertFalse(cr.DB.exists())
+
+    def test_admin(self):
+        app=Flask(__name__)
+        app.secret_key="only-for-isolated-test"
+        cr.install_admin(app)
+        client=app.test_client()
+        url="/api/crash-reports"
+        self.assertEqual(client.get(url).status_code,401)
+        with client.session_transaction() as session:
+            session["authenticated"]=True
+        self.assertEqual(client.get(url).json["reports"],[])
+        self.assertEqual(cr.store(self.data),201)
+        self.assertEqual(cr.store(self.data),200)
+        saved=client.get(url).json["reports"]
+        self.assertEqual(len(saved),1)
+        self.assertIn("Vulkan",saved[0]["summary"])
+        self.assertEqual(client.post(url).status_code,405)
+
+    def test_capacity(self):
+        old = cr.LIMIT
+        self.addCleanup(setattr,cr,"LIMIT",old)
+        for i in range(8):
+            self.assertEqual(cr.store({**self.data,"at":self.data["at"]-i}),201)
+        self.assertEqual(cr.store({**self.data,"at":self.data["at"]-9}),429)
+        db=sqlite3.connect(cr.DB)
+        db.execute("UPDATE crashes SET received=0")
+        db.commit()
+        db.close()
+        cr.LIMIT=3
+        self.assertEqual(cr.store({**self.data,"at":self.data["at"]-10}),201)
+        self.assertEqual(len(cr.reports()),3)
+
+
+if __name__ == "__main__":
+    unittest.main()
+

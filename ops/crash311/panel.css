@@ -1,0 +1,18 @@
+#crash-panel .crash-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#crash-panel label{display:flex;align-items:center;gap:8px;color:#b9c9dc}
+#crash-panel input,#crash-panel select{color:#e5e7eb;background:#10151d;border:1px solid #394250;border-radius:7px;padding:10px;max-width:100%}
+#crash-refresh{margin-left:auto}
+#crash-count{color:#68dfa2;font-weight:650}
+#crash-table{min-width:960px;margin:0 0 16px;font-size:14px}
+#crash-table td{white-space:pre-line;overflow-wrap:anywhere}
+#crash-table small{display:block;margin-top:5px}
+#crash-panel .crash-note,#crash-panel small{color:#afbdd0;line-height:1.6}
+#crash-panel .crash-note{margin:18px 0 4px;font-size:13px}
+#crash-panel button:disabled{opacity:.5}
+
+#crash-table tr[hidden]{display:none!important}
+#crash-table .crash-more{background:#121b24;padding:18px;border-left:3px solid #68dfa2;line-height:1.85}
+#crash-table .crash-more strong{display:inline-block;min-width:140px;color:#99b8d7}
+#crash-table .crash-more pre{background:#0b121a;border-radius:6px;padding:12px 16px;max-height:225px;overflow:auto;color:#d3eadc}
+#crash-table button{white-space:nowrap}
+#crash-table button[aria-expanded=true]{color:#68dfa2;border-color:#68dfa2}

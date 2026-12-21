@@ -1,0 +1,19 @@
+<dialog id="crashConsent" aria-labelledby="crashTitle" aria-describedby="crashDetails">
+    <h2 id="crashTitle">오류 자동 보고</h2>
+    <div id="crashDetails">
+        <p>게임이 비정상 종료되면 런처가 이 PC에서 원인을 분석하고 서버 관리자에게 결과를 보냅니다.</p>
+        <div class="crashScope">
+            <strong>보내는 정보</strong>
+            <p>게임 닉네임, 발생 시각, 오류 유형과 발생 단계, 관련 모드와 버전, 런처 버전, 게임 메모리 상한</p>
+            <p>게임 내 화면 종류, Create 서버의 블록 좌표와 차원, GPU 모델과 드라이버 버전, 그래픽 API, 직전 30초 렌더링 지연</p>
+            <p>latest.log에서 직전 30초의 경고·오류 시점과 유형, 횟수만 추립니다. 관리자는 같은 장소의 반복 발생을 확인하고 정제된 기록을 내려받을 수 있습니다.</p>
+            <strong>보고서에 담지 않는 정보</strong>
+            <p>원본 로그, 채팅, PC 이름과 사용자 이름, 개인 파일 경로, IP 주소, 로그인 정보</p>
+        </div>
+        <p>동의하지 않아도 게임을 이용할 수 있습니다. 이 PC의 런처 설정에서 언제든 변경할 수 있습니다.</p>
+    </div>
+    <div class="crashActions">
+        <button type="button" id="crashDecline" autofocus>동의하지 않음</button>
+        <button type="button" id="crashAllow">동의하고 계속</button>
+    </div>
+</dialog>

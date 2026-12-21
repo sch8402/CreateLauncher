@@ -1,0 +1,21 @@
+#gameFailure{box-sizing:border-box;width:min(510px,92vw);max-height:92vh;overflow:auto;margin:auto;padding:23px 26px;border:1px solid #a67d4b;border-radius:8px;color:#362312;background:#fcf0d6;box-shadow:inset 0 0 0 4px #f1ddba,0 18px 70px #0009;text-align:left;-webkit-app-region:no-drag;word-break:keep-all}
+#gameFailure::backdrop{background:#1c120dae;backdrop-filter:blur(3px)}
+#gameFailure [hidden]{display:none!important}
+#gameFailure .failureHeading{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#873826}
+#gameFailure .failureHeading span{display:inline-grid;place-items:center;background:#983d28;color:#fff8de;width:20px;height:20px;border-radius:50%;font-size:15px}
+#gameFailure h2{margin:10px 0 6px;font-size:22px;letter-spacing:-.6px}
+#gameFailure p{margin:0;font-size:13px;line-height:1.55;color:#533b23}
+#gameFailure .failureAdvice{background:#f1dfbc;border-left:3px solid #937044;margin:14px 0;padding:11px 14px;border-radius:3px;font-size:13px}
+#gameFailure .failureAdvice strong{display:block;margin-bottom:4px}
+#gameFailure dl{margin:12px 0;display:grid;grid-template-columns:max-content 1fr;gap:5px 16px;font-size:12px;line-height:1.45}
+#gameFailure dt{color:#70502d}
+#gameFailure dd{margin:0;overflow-wrap:anywhere;word-break:normal}
+#gameFailure #gameFailureStatus{padding-top:10px;border-top:1px solid #caad80;color:#315c45;font-size:12px}
+#gameFailure #gameFailureNotice{font-size:12px;color:#6b5236;margin-top:5px}
+#gameFailure #gameFailureError{color:#912e16;font-weight:700;margin-top:8px}
+#gameFailure .failureActions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px;flex-wrap:wrap}
+#gameFailure button{padding:10px 16px;border:1px solid #aa8559;color:#4a321e;border-radius:5px;background:#f7e9cc;font-size:13px;cursor:pointer;font-weight:600}
+#gameFailure #gameFailureClose{margin-right:auto}
+#gameFailure #gameFailureGL,#gameFailure .failureActions:has(#gameFailureGL[hidden]) #gameFailureRetry{background:#26533e;border-color:#204635;color:#fff9e2}
+#gameFailure button:focus-visible{outline:2px solid #81501b;outline-offset:3px}
+#gameFailure button:hover{filter:brightness(1.07)}

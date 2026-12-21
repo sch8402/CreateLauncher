@@ -157,6 +157,13 @@ class ProcessBuilder {
             args = args.concat(this.constructModList(modObj.fMods))
         }
 
+        if (this.useFabricProfile && this.server.rawServer.id === 'create-26.4') {
+            try {
+                require('./crash-report').reporter().prepare(args, tempNativePath)
+            } catch {
+                logger.warn('Optional crash diagnostics unavailable')
+            }
+        }
         logger.info('Launching Minecraft', this.vanillaManifest.id)
 
         let child
@@ -184,6 +191,12 @@ class ProcessBuilder {
             child.stderr.setEncoding('utf8')
             child.stdout.on('data', data => console.log('[Minecraft]', data.trim()))
             child.stderr.on('data', data => console.error('[Minecraft]', data.trim()))
+        }
+        // Keep crash reporting independent of game startup and launcher visibility.
+        try {
+            require('./crash-report').reporter().watch(child, this, ConfigManager.getMaxRAM(this.server.rawServer.id))
+        } catch {
+            logger.warn('Crash reporting unavailable')
         }
         child.unref()
         child.on('close', (code, signal) => {

@@ -99,6 +99,9 @@ async function showMainUI(data){
         setTimeout(() => {
             $('#loadingContainer').fadeOut(500, () => {
                 $('#loadSpinnerImage').removeClass('rotating')
+                if (typeof showPreviousGameFailure === 'function' && !document.getElementById('crashConsent').open) {
+                    showPreviousGameFailure()
+                }
             })
         }, 250)
         

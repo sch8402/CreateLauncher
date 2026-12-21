@@ -16,6 +16,7 @@ files:
   - '!patch-*.cjs'
   - '!test-*.cjs'
   - '!test-runtime/**'
+  - '!ops/crash311/**'
   - '!**/*.restore.tmp'
   - '!**/*.db'
   - '!**/*.bin'

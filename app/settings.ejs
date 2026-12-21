@@ -266,6 +266,20 @@
             </div>
             <div class="settingsFieldContainer">
                 <div class="settingsFieldLeft">
+                    <span class="settingsFieldTitle">오류 자동 보고</span>
+                    <span class="settingsFieldDesc">게임 내 위치와 그래픽 정보, 정제된 로그를 포함합니다. 끄면 즉시 전송을 중단하고, 켜면 다음 게임 실행부터 적용합니다.</span>
+                    <button id="crashDetailsButton" type="button">전송 항목 보기</button>
+                    <span id="crashSaveMessage" role="status"></span>
+                </div>
+                <div class="settingsFieldRight">
+                    <label class="toggleSwitch">
+                        <input type="checkbox" id="crashToggle" aria-label="오류 자동 보고">
+                        <span class="toggleSwitchSlider"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="settingsFieldContainer">
+                <div class="settingsFieldLeft">
                     <span class="settingsFieldTitle"><%- lang('settings.allowPrereleaseTitle') %></span>
                     <span class="settingsFieldDesc"><%- lang('settings.allowPrereleaseDesc') %></span>
                 </div>

@@ -1,0 +1,14 @@
+#crashConsent{box-sizing:border-box;width:min(460px,90vw);max-height:90vh;overflow:auto;margin:auto;padding:26px;border:1px solid #ae8350;border-radius:6px;color:#382619;background:#fbefd5;box-shadow:0 22px 72px #0008;text-align:left;-webkit-app-region:no-drag}
+#crashConsent::backdrop{background:#1d130fbc}
+#crashConsent h2{margin:0 0 12px;font-size:21px;font-weight:700;letter-spacing:-.5px}
+#crashConsent p{font-size:13px;line-height:1.65;margin:5px 0 14px;color:#553e2a;word-break:keep-all}
+#crashConsent .crashScope{background:#f1e0bb;border-radius:10px;margin:14px 0;padding:14px 16px;font-size:13px}
+#crashConsent .crashScope p:last-child{margin-bottom:0}
+#crashConsent .crashActions{display:flex;gap:10px;margin-top:18px}
+#crashConsent button{flex:1;border:1px solid #ad8856;background:#f6e9ce;color:#48351f;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;padding:12px 6px}
+#crashConsent #crashAllow{background:#285e49;color:#fff8e4;border-color:#285e49}
+#crashConsent button:hover{filter:brightness(1.1)}
+#crashConsent button:focus-visible,#crashDetailsButton:focus-visible{outline:2px solid #9a581e;outline-offset:3px}
+#crashDetailsButton{align-self:flex-start;font:inherit;font-size:12px;text-decoration:underline;border:none;background:none;color:inherit;padding:5px 0;cursor:pointer}
+#crashSaveMessage{font-size:12px}
+
