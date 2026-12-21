@@ -31,9 +31,9 @@
     },
     {
         "modId": "create_font_compat",
-        "filename": "Create-Font-Compat-26.4-0.4.0.jar",
-        "bytes": 19615,
-        "sha256": "AC70426D906EDDF7D99744BEC33F01A35EBC1526A12B01E084500BD0941F273C"
+        "filename": "Create-Font-Compat-26.4-0.6.1.jar",
+        "bytes": 18320,
+        "sha256": "5F0AC22919E5DDA3AFD40E5E79A2490AEFB2520A5DBADCF85756F4EB6FCFB2FA"
     },
     {
         "modId": "create_nickname",
@@ -55,9 +55,9 @@
     },
     {
         "modId": "create_text_outline",
-        "filename": "create-text-outline-26.4-1.0.0.jar",
-        "bytes": 9842,
-        "sha256": "9E07363CE3C4BDC72B02666178FEA6907D4B9A49D0F181A4A4116C97A4D0609E"
+        "filename": "create-text-outline-26.4-1.0.6.jar",
+        "bytes": 10767,
+        "sha256": "C5B50226CB1D7F9E24F3F5A88B61BF84F63F220C22F3272160D5971C040F1ACC"
     },
     {
         "modId": "entityculling",
@@ -274,5 +274,11 @@
         "filename": "xaeroworldmap-fabric-26.4-1.47.5.jar",
         "bytes": 1479621,
         "sha256": "770EAAA46D997C56E6D6D1D0372940A89E7EDF9550ABFA0F8571213B491E9E58"
+    },
+    {
+        "modId": "vanillaraid",
+        "filename": "vanillaraid-0.6.1+26.4.jar",
+        "bytes": 1910231,
+        "sha256": "FD160F6C23CDAA05B13E5ABD64FDE378B8680E507EACEC77D077E599F12AAC36"
     }
 ]
