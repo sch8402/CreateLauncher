@@ -12,16 +12,40 @@
         "sha256": "04DF2075B67AE87EAC5D2068837B5CFB465004B0A904A2692A7D2DA19D702C48"
     },
     {
+        "modId": "chunkloaders",
+        "filename": "chunkloaders-1.2.9-fabric-mc26.4.jar",
+        "bytes": 160182,
+        "sha256": "1A63BF8BE0F48CF9E416A5F3CD5AB34A4360B144A95F634909B8B016CFAE9768"
+    },
+    {
+        "modId": "create_backpack_fix",
+        "filename": "Create-Backpack-Fix-0.1.1.jar",
+        "bytes": 2205,
+        "sha256": "3CEAE50AB583140440CD28DAF150972E52CC151EADCE8E0349E46ACB15989F98"
+    },
+    {
         "modId": "create",
         "filename": "create-beta-fabric-26.4-6.0.10-2.jar",
         "bytes": 22208528,
         "sha256": "84FF087C564A1EC9DCD6EA8B978D1B2D959E71E0D89134AA429746E87C388332"
     },
     {
+        "modId": "create_font_compat",
+        "filename": "Create-Font-Compat-26.4-0.4.0.jar",
+        "bytes": 19615,
+        "sha256": "AC70426D906EDDF7D99744BEC33F01A35EBC1526A12B01E084500BD0941F273C"
+    },
+    {
         "modId": "create_nickname",
         "filename": "create-nickname-26.4-1.1.2.jar",
         "bytes": 711070,
         "sha256": "E6A385760260C5E99E6F26BBD5A4D7AD9852E5877B370FB3B95762A589517693"
+    },
+    {
+        "modId": "create_server_guide",
+        "filename": "create-server-guide-26.4-1.1.11.jar",
+        "bytes": 34966,
+        "sha256": "50487AA143DD6C37E34251C7900DB0674356FB6472A0FEEACBD680DDDAB7B36D"
     },
     {
         "modId": "create_skin",
@@ -156,6 +180,12 @@
         "sha256": "4332D9E658A5C3AF8D3BFA2561D85F2583AAE5CE303F96B8A71AF7E861DE2066"
     },
     {
+        "modId": "redfox-elytra-trinket",
+        "filename": "redfox-elytra-trinket-1.2.1-26.4.jar",
+        "bytes": 13896,
+        "sha256": "615CE24628D297A34F965335FF3DBF85B424A568F8560E21362FB2ED25D477A3"
+    },
+    {
         "modId": "shulkerboxtooltip",
         "filename": "shulkerboxtooltip-fabric-5.4.4+26.4.jar",
         "bytes": 420817,
@@ -186,10 +216,40 @@
         "sha256": "BC0BA7EE823B83B141064D7CC6A6C4AD1C364675CA9004D0BFA39DCB3E1004CE"
     },
     {
+        "modId": "sophisticatedbackpacks",
+        "filename": "sophisticatedbackpacks-3.24.2.0-fabric-26.4.jar",
+        "bytes": 1099237,
+        "sha256": "C3C0DFD48004477FE99FCC3F17863F820D651577F24895A7770BD5E47FB78EEB"
+    },
+    {
+        "modId": "sophisticatedcore",
+        "filename": "sophisticatedcore-1.2.11.2-fabric-26.4.X.jar",
+        "bytes": 2170384,
+        "sha256": "C396DD37C2204224927D3E71AA855365057F1F52FE8ECE74B4F918B696611AF6"
+    },
+    {
         "modId": "sound_physics_remastered",
         "filename": "sound-physics-remastered-fabric-1.5.5+26.4.1.jar",
         "bytes": 207097,
         "sha256": "C9D55B7042DACFE66311D18E91CCB5A699F5BE07F3629858B023143499C9324C"
+    },
+    {
+        "modId": "supermartijn642configlib",
+        "filename": "supermartijn642configlib-1.1.8-fabric-mc26.4.jar",
+        "bytes": 206132,
+        "sha256": "36FC7A6D72F16E9F31DBFE62918F5B32A1799C1D7429246C1BF908249FE5F103"
+    },
+    {
+        "modId": "supermartijn642corelib",
+        "filename": "supermartijn642corelib-1.1.29-fabric-mc26.4.jar",
+        "bytes": 720015,
+        "sha256": "717C173168143EFFFE04158B9F259DD58A0CB7C195725C4FBF319AC58E95E1D7"
+    },
+    {
+        "modId": "trinkets_updated",
+        "filename": "trinkets-4.3.1+26.4.jar",
+        "bytes": 670056,
+        "sha256": "A2F3AB3572771A4B76B2E34115835C45F9C0BACCB9DFAAC6409D458865B94141"
     },
     {
         "modId": "visuality",
@@ -214,59 +274,5 @@
         "filename": "xaeroworldmap-fabric-26.4-1.47.5.jar",
         "bytes": 1479621,
         "sha256": "770EAAA46D997C56E6D6D1D0372940A89E7EDF9550ABFA0F8571213B491E9E58"
-    },
-    {
-        "filename": "supermartijn642corelib-1.1.29-fabric-mc26.4.jar",
-        "modId": "supermartijn642corelib",
-        "bytes": 720015,
-        "sha256": "717C173168143EFFFE04158B9F259DD58A0CB7C195725C4FBF319AC58E95E1D7"
-    },
-    {
-        "filename": "supermartijn642configlib-1.1.8-fabric-mc26.4.jar",
-        "modId": "supermartijn642configlib",
-        "bytes": 206132,
-        "sha256": "36FC7A6D72F16E9F31DBFE62918F5B32A1799C1D7429246C1BF908249FE5F103"
-    },
-    {
-        "filename": "chunkloaders-1.2.9-fabric-mc26.4.jar",
-        "modId": "chunkloaders",
-        "bytes": 160182,
-        "sha256": "1A63BF8BE0F48CF9E416A5F3CD5AB34A4360B144A95F634909B8B016CFAE9768"
-    },
-    {
-        "filename": "trinkets-4.3.1+26.4.jar",
-        "modId": "trinkets_updated",
-        "bytes": 670056,
-        "sha256": "A2F3AB3572771A4B76B2E34115835C45F9C0BACCB9DFAAC6409D458865B94141"
-    },
-    {
-        "filename": "redfox-elytra-trinket-1.2.1-26.4.jar",
-        "modId": "redfox-elytra-trinket",
-        "bytes": 13896,
-        "sha256": "615CE24628D297A34F965335FF3DBF85B424A568F8560E21362FB2ED25D477A3"
-    },
-    {
-        "modId": "sophisticatedcore",
-        "filename": "sophisticatedcore-1.2.11.1-fabric-26.4.jar",
-        "bytes": 2170375,
-        "sha256": "D6EF1446D5F83E3EDF5FEA793DE34EC46F0429FBF087BF7DC21EE030525368C7"
-    },
-    {
-        "modId": "sophisticatedbackpacks",
-        "filename": "sophisticatedbackpacks-3.24.2.0-fabric-26.4.jar",
-        "bytes": 1099237,
-        "sha256": "C3C0DFD48004477FE99FCC3F17863F820D651577F24895A7770BD5E47FB78EEB"
-    },
-    {
-        "modId": "create_server_guide",
-        "filename": "create-server-guide-26.4-1.1.10.jar",
-        "bytes": 34162,
-        "sha256": "878C5CCA662906794053C701E07DF9AD8045DB2DE1FB502396080BEE66F20462"
-    },
-    {
-        "modId": "create_font_compat",
-        "filename": "Create-Font-Compat-26.4-0.4.0.jar",
-        "bytes": 19615,
-        "sha256": "AC70426D906EDDF7D99744BEC33F01A35EBC1526A12B01E084500BD0941F273C"
     }
 ]
