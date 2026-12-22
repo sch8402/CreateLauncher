@@ -19,6 +19,17 @@ class CrashTests(unittest.TestCase):
                          stage="gui_before_blur",related=[dict(id="xaeroworldmap",version="1.47.5")],
                          memory=4096, version="3.1.11")
 
+    def test_chat_face_upgrade(self):
+        for version, mod, mod_version, expected in [
+            ("3.1.11", "chat_heads", "1.3.5", True),
+            ("3.1.11", "create_skin", "0.2.1", True),
+            ("3.1.12", "chat_heads", "1.3.5", False),
+            ("3.1.12", "create_skin", "0.2.2", True),
+            ("3.1.12", "create_skin", "0.2.1", False),
+        ]:
+            data = dict(self.data, version=version, related=[dict(id=mod, version=mod_version)])
+            self.assertEqual(cr.valid(data, data["at"]), expected)
+
     def test_closed_payload(self):
         for extra in [dict(chat="chat"), dict(reason="message"), dict(name="../path"),
                       dict(memory=True), dict(related=[{"id":"unknown","version":"1"}]),

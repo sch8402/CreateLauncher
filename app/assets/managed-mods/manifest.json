@@ -6,12 +6,6 @@
         "sha256": "373AD15B9A21B6961F637C825139F9E50B2726088B07F75B8A33450DCDFC737C"
     },
     {
-        "modId": "chat_heads",
-        "filename": "chat_heads-1.3.5-fabric-26.4.jar",
-        "bytes": 99384,
-        "sha256": "04DF2075B67AE87EAC5D2068837B5CFB465004B0A904A2692A7D2DA19D702C48"
-    },
-    {
         "modId": "chunkloaders",
         "filename": "chunkloaders-1.2.9-fabric-mc26.4.jar",
         "bytes": 160182,
@@ -43,15 +37,15 @@
     },
     {
         "modId": "create_server_guide",
-        "filename": "create-server-guide-26.4-1.1.11.jar",
-        "bytes": 34966,
-        "sha256": "50487AA143DD6C37E34251C7900DB0674356FB6472A0FEEACBD680DDDAB7B36D"
+        "filename": "create-server-guide-26.4-1.1.12.jar",
+        "bytes": 37143,
+        "sha256": "4BBCCF3D5E921BE899965D4B2D332216C8DD439A56DB2DA7A8A8A6955725BE12"
     },
     {
         "modId": "create_skin",
-        "filename": "create-skin-26.4-0.2.1.jar",
-        "bytes": 12496,
-        "sha256": "6DA96879FF9DC2E8A9E31B1D8A5D27A5947315E2C9972EA98845D7B3960648E3"
+        "filename": "create-skin-26.4-0.2.2.jar",
+        "bytes": 14612,
+        "sha256": "FC66BF24E6DBCB2A19099578EE54A0B0F236EB94BDEDCF9A8FBEDA63372954CB"
     },
     {
         "modId": "create_text_outline",
@@ -277,8 +271,8 @@
     },
     {
         "modId": "vanillaraid",
-        "filename": "vanillaraid-0.6.1+26.4.jar",
-        "bytes": 1910231,
-        "sha256": "FD160F6C23CDAA05B13E5ABD64FDE378B8680E507EACEC77D077E599F12AAC36"
+        "filename": "vanillaraid-0.10.1+26.4.hard.16.jar",
+        "bytes": 16897244,
+        "sha256": "66753041CD3F00CC904F2876505743336E9CC783CAD84571A7407FFD9113C92B"
     }
 ]
