@@ -11,8 +11,10 @@ ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "create-api" / "crash-reports.sqlite3"
 CACHE = ROOT / "create-server" / "usercache.json"
 CATALOG = json.loads(Path(__file__).with_name("crash-mods.json").read_text("utf-8"))
-# Keep the preceding launcher compatible during a rolling 3.1.12 upgrade.
-CATALOG_311 = {**CATALOG, "chat_heads": "1.3.5", "create_skin": "0.2.1", "vanillaraid": "0.6.1+26.4", "create_server_guide": "1.1.11"}
+# Preserve the exact diagnostic allowlists of older clients.
+CATALOG_312 = {k: v for k, v in CATALOG.items() if k not in ("create_skin_faces", "create_vulkan_guard")}
+CATALOG_312["create_skin"] = "0.2.2"
+CATALOG_311 = {**CATALOG_312, "chat_heads": "1.3.5", "create_skin": "0.2.1", "vanillaraid": "0.6.1+26.4", "create_server_guide": "1.1.11"}
 REASONS = {
     "vk_timeout_6s": "Vulkan 동기화 대기 6초 초과",
     "gpu_lost": "그래픽 장치 연결 손실",
@@ -84,7 +86,7 @@ def valid(data, now):
     memory = data["memory"]
     if memory is not None and not (type(memory) is int and 1 <= memory <= 262144):
         return False
-    catalog = CATALOG_311 if data["version"] == "3.1.11" else CATALOG
+    catalog = {"3.1.11": CATALOG_311, "3.1.12": CATALOG_312}.get(data["version"], CATALOG)
     items = data["related"]
     return (isinstance(items, list) and len(items) <= 3 and
             all(isinstance(item, dict) and set(item) == {"id", "version"}

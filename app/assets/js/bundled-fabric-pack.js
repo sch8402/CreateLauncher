@@ -7,6 +7,7 @@ const { parseFabricMetadata } = require('./fabric-metadata')
 const bundle = path.join(__dirname, '..', 'managed-mods')
 
 const legacyHashes = new Set([
+    'FC66BF24E6DBCB2A19099578EE54A0B0F236EB94BDEDCF9A8FBEDA63372954CB',
     'F712C1CFF93B5809F01F2DB90A0EAF8A431818376FFF1D8C1E60E8D442DA9765',
     '4D7965B2170FBD5A876A86CF33CD314AAA258DC08B724730D395310823C4F80C',
     '551DCD144E65B79CDE98A83FDB7D711C36AB71089996C1BFBA4D9631D3DD31AE',
@@ -271,7 +272,9 @@ function prepareBundledFabricPack(gameDir) {
         // Retire the exact 3.1.11 bundle even if installed.json was lost.
         const retiredHeads = row.modId === 'chat_heads' &&
             sha256 === '04DF2075B67AE87EAC5D2068837B5CFB465004B0A904A2692A7D2DA19D702C48'
-        if (retiredHeads || previouslyManaged(row, sha256)) {
+        const bundledFaces = row.modId === 'create_skin_faces' &&
+            sha256 === '78E0AE83AC3D6E17451F6C1018ADC65266AC555CD523379494B4C46B42638E5F'
+        if (retiredHeads || bundledFaces || previouslyManaged(row, sha256)) {
             remove.push({
                 filename: row.filename,
                 sha256

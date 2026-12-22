@@ -23,6 +23,10 @@ class CrashTests(unittest.TestCase):
         for version, mod, mod_version, expected in [
             ("3.1.11", "chat_heads", "1.3.5", True),
             ("3.1.11", "create_skin", "0.2.1", True),
+            ("3.1.13", "create_skin", "0.2.3", True),
+            ("3.1.13", "create_skin_faces", "0.2.3", True),
+            ("3.1.13", "create_vulkan_guard", "0.1.1", True),
+            ("3.1.12", "create_vulkan_guard", "0.1.1", False),
             ("3.1.12", "chat_heads", "1.3.5", False),
             ("3.1.12", "create_skin", "0.2.2", True),
             ("3.1.12", "create_skin", "0.2.1", False),
