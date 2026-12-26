@@ -18,7 +18,19 @@ const tips = {
     unknown: ['종료 원인 미확인', '이번 실행 기록에서 종료 원인을 확인하지 못했습니다.', unknown]
 }
 
-function describe(info = {}) {
+const nativeContext = Object.freeze({
+    nv_vk_ui:'화면 UI를 그리던 중',
+    nv_vk_radar:'미니맵 아이콘을 그리던 중',
+    nv_vk_draw:'그래픽 작업 중'
+})
+
+function describe(info = {}, localNative) {
+    if (Object.hasOwn(nativeContext, localNative)) return {
+        title:'Vulkan 그래픽 처리 중 종료',
+        reason:nativeContext[localNative]+' NVIDIA 드라이버에서 메모리 접근 오류가 발생했습니다. 원인은 아직 확인되지 않았습니다.',
+        advice:'게임을 다시 실행하세요. 반복되면 오류 직전 열었던 화면을 기록하고 그래픽 드라이버 버전을 확인해 주세요.',
+        allowGL:false
+    }
     const [title,reason,advice] = tips[info.reason] || tips.unknown
     const d = info.details || {}
     const allowGL = d.backend !== 'opengl' &&
@@ -52,7 +64,7 @@ function show(doc, outcome, retry, canLaunch) {
     const el = suffix => doc.getElementById('gameFailure'+suffix)
     const modal = el('')
     const {info,dir,delivery,source,code} = outcome
-    const tip = describe(info)
+    const tip = describe(info, outcome.localNative)
     const token = Symbol()
     modal.crashToken = token
     el('Title').textContent = tip.title
@@ -71,6 +83,7 @@ function show(doc, outcome, retry, canLaunch) {
     }
     const d = info.details || {}
     fact('그래픽', [d.gpu, d.backend === 'vulkan' ? 'Vulkan' : d.backend === 'opengl' ? 'OpenGL' : '', d.driver && '드라이버 '+d.driver].filter(Boolean).join(' · '))
+    if (Object.hasOwn(nativeContext, outcome.localNative)) fact('발생 지점', 'NVIDIA · Vulkan · 그래픽 자원 연결')
     fact('오류 경로', info.related?.map(m=>m.id+' '+m.version).join(', '))
     fact('확인 기록', source)
     if (Number.isInteger(code)) fact('종료 코드', String(code))

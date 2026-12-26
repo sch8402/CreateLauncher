@@ -304,5 +304,11 @@
         "filename": "create-trade-26.4-0.1.0.jar",
         "bytes": 74631,
         "sha256": "AF4CC1AD501C1C08B118C63B67FEE8DB061C9260376D11F5D9CB3AA7D78FDD44"
+    },
+    {
+        "modId": "create_skin_layers_bridge",
+        "filename": "create-skin-layers-bridge-26.4-0.1.0.jar",
+        "bytes": 8492,
+        "sha256": "3639DAF42E4815648E7EEEFB0BC99BBFA96734780B77E393623920D95A410A41"
     }
 ]

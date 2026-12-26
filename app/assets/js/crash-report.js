@@ -3,6 +3,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const https = require('node:https')
 const { details } = require('./crash-diagnostics')
+const { readLocalNative } = require('./crash-native-local')
 const mods = require('./crash-mods.json')
 const endpoint = 'https://sch8402.duckdns.org/create-api/v1/offline/reports/crash'
 const week = 7 * 86400000
@@ -163,8 +164,16 @@ function createReporter(home, send = upload) {
         const evidence = {}
         let info
         try { info = findCrash(session, abnormal, evidence) } catch { /* unreadable or incomplete */ }
-        if (!info && !abnormal) return null
+        // Keep the local JVM finding entirely outside the consent-controlled payload.
+        // The detached resume path has no exit code. A fresh PID-matched fatal file is required.
+        const localNative = (abnormal || code === undefined) &&
+            (!info || info.reason === 'native' || info.reason === 'unknown') ? readLocalNative(session) : undefined
+        if (!info && !abnormal && !localNative) return null
         const result = {info:info || {reason:'unknown'}, dir:session.dir, source:evidence.source, code}
+        if (localNative) {
+            result.localNative = localNative
+            result.source = 'Java 오류 기록 · 이 PC에서만 분석'
+        }
         if (!info || !permitted) return result
         const memory = Number.isInteger(session.memory) && session.memory > 0 && session.memory <= 262144
             ? session.memory : null

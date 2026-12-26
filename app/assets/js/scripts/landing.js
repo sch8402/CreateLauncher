@@ -713,7 +713,7 @@ function showGameFailure(outcome, code){
     const result = outcome || {info:{reason:'unknown'}, code}
     try {
         const help = require('./assets/js/crash-help')
-        appendLaunchRecord('게임 종료 · ' + help.describe(result.info).title)
+        appendLaunchRecord('게임 종료 · ' + help.describe(result.info, result.localNative).title)
         help.show(document, result, launchSelectedProfile, dir =>
             (!dir || path.resolve(dir) === path.resolve(crashGameDir())) &&
             !proc && !gameFileWorkActive && !launcherLaunchInProgress && !isLauncherUpdateBlocking() &&
