@@ -8,6 +8,8 @@ asar: true
 compression: 'maximum'
 
 files:
+  - '!app/assets/managed-config/config/jei/world{,/**}'
+  - '!app/assets/managed-config/config/inventoryprofilesnext/*/villager-trading-config-v2.json'
   - '!**/*.bak'
   - '!backups/**'
   - '!F9-*/**'

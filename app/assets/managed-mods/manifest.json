@@ -31,15 +31,15 @@
     },
     {
         "modId": "create_nickname",
-        "filename": "create-nickname-26.4-1.1.2.jar",
-        "bytes": 711070,
-        "sha256": "E6A385760260C5E99E6F26BBD5A4D7AD9852E5877B370FB3B95762A589517693"
+        "filename": "create-nickname-26.4-1.2.0.jar",
+        "bytes": 763331,
+        "sha256": "9A1CB6566A36E5DB03DC988413B7F5546986E9F320274EB7FEFCC80A4779D558"
     },
     {
         "modId": "create_server_guide",
-        "filename": "create-server-guide-26.4-1.1.12.jar",
-        "bytes": 37143,
-        "sha256": "4BBCCF3D5E921BE899965D4B2D332216C8DD439A56DB2DA7A8A8A6955725BE12"
+        "filename": "create-server-guide-26.4-1.1.14.jar",
+        "bytes": 43305,
+        "sha256": "8DC324AE73A144D95DAC96F788C2B79C5F412BB281CF090D9664D8B58FF74160"
     },
     {
         "modId": "create_skin",
@@ -280,5 +280,29 @@
         "filename": "xaeroworldmap-fabric-26.4-1.47.5.jar",
         "bytes": 1479621,
         "sha256": "770EAAA46D997C56E6D6D1D0372940A89E7EDF9550ABFA0F8571213B491E9E58"
+    },
+    {
+        "modId": "create_lantern",
+        "filename": "create-lantern-26.4-0.1.0.jar",
+        "bytes": 13996,
+        "sha256": "6BC731C881963D65594D0998CC10A8A9BCC2837E42DB64E8B1BC566FF7866D81"
+    },
+    {
+        "modId": "create_map",
+        "filename": "create-map-26.4-0.1.0.jar",
+        "bytes": 43748,
+        "sha256": "B669BCB94543B5D87A7C60786E3489BD9CC8DB071360A8DBA23B3A5DFA201E06"
+    },
+    {
+        "modId": "create_recall",
+        "filename": "create-recall-26.4-0.1.0.jar",
+        "bytes": 29311,
+        "sha256": "3CEB6A0A8ED63B61ACB6146DB48856147D26B3CCF2D33B9C9A789C32F0FD6B3E"
+    },
+    {
+        "modId": "create_trade",
+        "filename": "create-trade-26.4-0.1.0.jar",
+        "bytes": 74631,
+        "sha256": "AF4CC1AD501C1C08B118C63B67FEE8DB061C9260376D11F5D9CB3AA7D78FDD44"
     }
 ]

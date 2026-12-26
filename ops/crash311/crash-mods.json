@@ -4,8 +4,8 @@
   "create_backpack_fix": "0.1.1",
   "create": "6.0.10-2",
   "create_font_compat": "0.6.1",
-  "create_nickname": "1.1.2",
-  "create_server_guide": "1.1.12",
+  "create_nickname": "1.2.0",
+  "create_server_guide": "1.1.14",
   "create_skin": "0.2.3",
   "create_skin_faces": "0.2.3",
   "create_vulkan_guard": "0.1.1",
@@ -46,5 +46,9 @@
   "voicechat": "2.6.28+26.4.1",
   "xaerominimap": "26.6.4",
   "xaeroworldmap": "1.47.5",
-  "vanillaraid": "0.10.1+26.4.hard.16"
+  "vanillaraid": "0.10.1+26.4.hard.16",
+  "create_lantern": "0.1.0",
+  "create_map": "0.1.0",
+  "create_recall": "0.1.0",
+  "create_trade": "0.1.0"
 }

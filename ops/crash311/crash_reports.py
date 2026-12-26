@@ -12,7 +12,9 @@ DB = ROOT / "create-api" / "crash-reports.sqlite3"
 CACHE = ROOT / "create-server" / "usercache.json"
 CATALOG = json.loads(Path(__file__).with_name("crash-mods.json").read_text("utf-8"))
 # Preserve the exact diagnostic allowlists of older clients.
-CATALOG_312 = {k: v for k, v in CATALOG.items() if k not in ("create_skin_faces", "create_vulkan_guard")}
+CATALOG_313 = {k: v for k, v in CATALOG.items() if k not in ("create_map", "create_trade", "create_recall", "create_lantern")}
+CATALOG_313.update(create_nickname="1.1.2", create_server_guide="1.1.12")
+CATALOG_312 = {k: v for k, v in CATALOG_313.items() if k not in ("create_skin_faces", "create_vulkan_guard")}
 CATALOG_312["create_skin"] = "0.2.2"
 CATALOG_311 = {**CATALOG_312, "chat_heads": "1.3.5", "create_skin": "0.2.1", "vanillaraid": "0.6.1+26.4", "create_server_guide": "1.1.11"}
 REASONS = {
@@ -86,7 +88,7 @@ def valid(data, now):
     memory = data["memory"]
     if memory is not None and not (type(memory) is int and 1 <= memory <= 262144):
         return False
-    catalog = {"3.1.11": CATALOG_311, "3.1.12": CATALOG_312}.get(data["version"], CATALOG)
+    catalog = {"3.1.11": CATALOG_311, "3.1.12": CATALOG_312, "3.1.13": CATALOG_313}.get(data["version"], CATALOG)
     items = data["related"]
     return (isinstance(items, list) and len(items) <= 3 and
             all(isinstance(item, dict) and set(item) == {"id", "version"}
