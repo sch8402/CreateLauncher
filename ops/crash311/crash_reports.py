@@ -1,4 +1,4 @@
-"""Create 3.1.11. Shared by the existing public write API and OTP-protected admin."""
+"""Validate consented diagnostics from supported Create Launcher versions."""
 import json
 import re
 import sqlite3
@@ -12,7 +12,10 @@ DB = ROOT / "create-api" / "crash-reports.sqlite3"
 CACHE = ROOT / "create-server" / "usercache.json"
 CATALOG = json.loads(Path(__file__).with_name("crash-mods.json").read_text("utf-8"))
 # Preserve the exact diagnostic allowlists of older clients.
-CATALOG_313 = {k: v for k, v in CATALOG.items() if k not in ("create_map", "create_trade", "create_recall", "create_lantern")}
+CATALOG_315 = {k: v for k, v in CATALOG.items()
+               if k not in ("vanillareforge", "wildevents", "create_join_client", "create_companion", "create_skin_layers_bridge")}
+CATALOG_315.update(vanillaraid="0.10.1+26.4.hard.16", create_trade="0.1.0", create_server_guide="1.1.14")
+CATALOG_313 = {k: v for k, v in CATALOG_315.items() if k not in ("create_map", "create_trade", "create_recall", "create_lantern")}
 CATALOG_313.update(create_nickname="1.1.2", create_server_guide="1.1.12")
 CATALOG_312 = {k: v for k, v in CATALOG_313.items() if k not in ("create_skin_faces", "create_vulkan_guard")}
 CATALOG_312["create_skin"] = "0.2.2"
@@ -88,7 +91,8 @@ def valid(data, now):
     memory = data["memory"]
     if memory is not None and not (type(memory) is int and 1 <= memory <= 262144):
         return False
-    catalog = {"3.1.11": CATALOG_311, "3.1.12": CATALOG_312, "3.1.13": CATALOG_313}.get(data["version"], CATALOG)
+    catalog = {"3.1.11": CATALOG_311, "3.1.12": CATALOG_312, "3.1.13": CATALOG_313,
+               "3.1.16": CATALOG}.get(data["version"], CATALOG_315)
     items = data["related"]
     return (isinstance(items, list) and len(items) <= 3 and
             all(isinstance(item, dict) and set(item) == {"id", "version"}
@@ -178,4 +182,3 @@ def install_admin(app):
             return jsonify(reports=reports())
         except (OSError, ValueError, KeyError, sqlite3.Error):
             return jsonify(error="크래시 기록을 읽을 수 없습니다."), 503
-

@@ -1,13 +1,34 @@
 name: Build
 
-on: workflow_dispatch
+on:
+  push:
+    branches: [develop, master, 'release/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  release:
-    runs-on: ${{ matrix.os }}
+  diagnostics:
+    name: Vulkan crash diagnostics
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      # These checks use only Node built-ins and tracked test fixtures.
+      - run: npm run test:vulkan
 
-    permissions:
-      contents: write
+  release:
+    if: github.event_name == 'workflow_dispatch'
+    needs: diagnostics
+    runs-on: ${{ matrix.os }}
 
     strategy:
       matrix:
@@ -15,15 +36,18 @@ jobs:
 
     steps:
       - name: Check out Git repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
       - name: Set up Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version-file: .nvmrc
+          package-manager-cache: false
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v6
         with:
           python-version: 3.x
 
@@ -31,8 +55,6 @@ jobs:
         run: npm ci
         shell: bash
 
-      - name: Build
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check diagnostics and build
         run: npm run dist -- --publish never
         shell: bash

@@ -78,23 +78,31 @@ If you want to export the console output, simply right click anywhere on the con
 
 ## Development
 
-This section details the setup of a basic developmentment environment.
+Use the same Node.js major version for local development and GitHub Actions.
 
 ### Getting Started
 
 **System Requirements**
 
-* [Node.js][nodejs] v22 or later
+* [Node.js][nodejs] 24.x (see `.nvmrc`)
 
 ---
 
 **Clone and Install Dependencies**
 
 ```console
-> git clone https://github.com/dscalzi/HeliosLauncher.git
-> cd HeliosLauncher
-> npm install
+> git clone https://github.com/sch8402/CreateLauncher.git
+> cd CreateLauncher
+> npm ci
 ```
+
+---
+
+**Check Vulkan crash diagnostics**
+
+Run `npm test` or `npm run test:vulkan` from the repository root. The four suites use synthetic crash data, temporary files and mock delivery. They need no installed game, GPU or npm dependencies.
+
+Pull requests and pushes to `develop`, `master` or `release/**` run diagnostics only. The manual Build workflow requires passing diagnostics before it builds for Windows, macOS and Linux with publishing disabled. The npm build commands below also run the checks locally and stop before packaging on failure.
 
 ---
 

@@ -6,6 +6,14 @@ const { parseFabricMetadata } = require('./fabric-metadata')
 
 const bundle = path.join(__dirname, '..', 'managed-mods')
 
+// Exact 3.1.15 builds and the local map preview. Back them up before replacement.
+const previousPayloads = new Map([
+    ['create_companion', '3803AB0695C13D52D8547D1536D6C8047A44A3C1CD6A6B5B3B28E17B0E5059F8'],
+    ['create_server_guide', '8DC324AE73A144D95DAC96F788C2B79C5F412BB281CF090D9664D8B58FF74160'],
+    ['create_trade', 'AF4CC1AD501C1C08B118C63B67FEE8DB061C9260376D11F5D9CB3AA7D78FDD44'],
+    ['vanillaraid', '66753041CD3F00CC904F2876505743336E9CC783CAD84571A7407FFD9113C92B'],
+])
+
 const legacyHashes = new Set([
     'E6A385760260C5E99E6F26BBD5A4D7AD9852E5877B370FB3B95762A589517693',
     '4BBCCF3D5E921BE899965D4B2D332216C8DD439A56DB2DA7A8A8A6955725BE12',
@@ -246,6 +254,7 @@ function prepareBundledFabricPack(gameDir) {
 
             if (sha256 !== item.sha256 &&
                 !legacyHashes.has(sha256) &&
+                previousPayloads.get(row.modId) !== sha256 &&
                 !previouslyManaged(row, sha256)) {
                 throw new Error('Unrecognized existing MOD: ' + row.filename)
             }

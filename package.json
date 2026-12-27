@@ -1,6 +1,6 @@
 {
   "name": "createserverlauncher",
-  "version": "3.1.15",
+  "version": "3.1.16",
   "productName": "Create Launcher",
   "description": "Create Minecraft Server Launcher",
   "author": "Daniel Scalzi (https://github.com/dscalzi/), sch8402 (https://github.com/sch8402)",
@@ -13,14 +13,16 @@
   "main": "index.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder build",
+    "test": "npm run test:vulkan",
+    "test:vulkan": "node ops/crash311/run-tests.cjs",
+    "dist": "npm test && electron-builder build",
     "dist:win": "npm run dist -- -w",
     "dist:mac": "npm run dist -- -m",
     "dist:linux": "npm run dist -- -l",
     "lint": "eslint --config .eslintrc.json ."
   },
   "engines": {
-    "node": ">=22"
+    "node": "24.x"
   },
   "dependencies": {
     "@electron/remote": "^2.1.2",

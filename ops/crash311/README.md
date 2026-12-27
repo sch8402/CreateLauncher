@@ -19,7 +19,14 @@
 
 ## 테스트
 
-런처 저장소 루트에서 node ops/crash311/test_client.cjs를 실행한다. Flask가 설치된 테스트 환경에서 python3 -B ops/crash311/test_server.py를 실행한다. 두 테스트 모두 임시 데이터만 쓴다. 모드 변경 시 런처와 서버의 crash-mods.json을 함께 갱신하고 일치 여부를 확인한다.
+런처 저장소 루트에서 Node.js 24로 `npm test` 또는 `npm run test:vulkan`을 실행한다. 실제 게임과 GPU 없이 모의 오류 파일과 임시 폴더를 쓴다. 오류 보고 전송도 모의 처리한다.
+
+- `test_native.cjs`는 JVM 오류 파일의 실행 구분, Vulkan 오류 화면, 전송 동의와 그래픽 설정 보존을 확인한다.
+- `test_diagnostics.cjs`는 직전 30초 경계, 위치와 프레임 정보, 개인정보 제외를 확인한다.
+- `test_client.cjs`는 동의 여부에 따른 보고와 종료 후 재처리를 확인한다.
+- `test_help.cjs`는 오류 안내, 전송 결과와 OpenGL 전환 요청 처리를 확인한다.
+
+실행한 Node.js 버전, `.nvmrc`, 두 패키지 파일의 버전 조건이 서로 다르거나 검사 하나가 실패하면 `npm run dist` 및 각 운영체제용 빌드가 중단된다. 서버 검사는 Flask가 설치된 테스트 환경에서 `python3 -B ops/crash311/test_server.py`로 별도 실행한다. 모드 변경 시 런처와 서버의 crash-mods.json을 함께 갱신하고 일치 여부를 확인한다.
 
 ## 확장 진단
 

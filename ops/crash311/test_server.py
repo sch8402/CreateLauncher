@@ -50,6 +50,34 @@ class CrashTests(unittest.TestCase):
             data = dict(self.data, version=version, related=[dict(id=mod, version=mod_version)])
             self.assertEqual(cr.valid(data, data["at"]), expected)
 
+    def test_release_316(self):
+        for mod, version in {
+            "create_server_guide": "1.1.16",
+            "create_trade": "0.2.0",
+            "create_join_client": "0.1.2-cache",
+            "create_companion": "0.1.1",
+            "create_skin_layers_bridge": "0.1.0",
+            "vanillaraid": "0.10.6+26.4.hard.21.jei.1.scroll.3",
+            "vanillareforge": "1.0.0-alpha.7+26.4",
+            "wildevents": "0.1.0-alpha.6+26.4.return.2",
+        }.items():
+            with self.subTest(mod=mod):
+                sample = dict(self.data, version="3.1.16", related=[dict(id=mod, version=version)])
+                self.assertTrue(cr.valid(sample, sample["at"]))
+                for old in ("3.1.11","3.1.12","3.1.13","3.1.14","3.1.15"):
+                    self.assertFalse(cr.valid(dict(sample, version=old), sample["at"]))
+                sample["related"][0]["version"] += "-unknown"
+                self.assertFalse(cr.valid(sample, sample["at"]))
+        for v in ("3.1.14","3.1.15"):
+            old = dict(self.data, version=v, related=[
+                dict(id="create_trade", version="0.1.0"),
+                dict(id="vanillaraid", version="0.10.1+26.4.hard.16"),
+                dict(id="create_server_guide",version="1.1.14")])
+            self.assertTrue(cr.valid(old,old["at"]))
+            self.assertFalse(cr.valid(dict(old,version="3.1.16"),old["at"]))
+        server_only = dict(self.data, version="3.1.16", related=[dict(id="craftguide_ko",version="1.1.6")])
+        self.assertFalse(cr.valid(server_only,server_only["at"]))
+
     def test_closed_payload(self):
         for extra in [dict(chat="chat"), dict(reason="message"), dict(name="../path"),
                       dict(memory=True), dict(related=[{"id":"unknown","version":"1"}]),
@@ -93,4 +121,3 @@ class CrashTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

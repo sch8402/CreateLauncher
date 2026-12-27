@@ -24,10 +24,34 @@
         "sha256": "3CEAE50AB583140440CD28DAF150972E52CC151EADCE8E0349E46ACB15989F98"
     },
     {
+        "modId": "create_companion",
+        "filename": "create-companion-26.4-0.1.1.jar",
+        "bytes": 28305,
+        "sha256": "C0FA0E42EDE10E63AF37DD1E8EFF027306CF83E7F76206415F9F7D512E8FCB67"
+    },
+    {
         "modId": "create_font_compat",
         "filename": "Create-Font-Compat-26.4-0.6.1.jar",
         "bytes": 18320,
         "sha256": "5F0AC22919E5DDA3AFD40E5E79A2490AEFB2520A5DBADCF85756F4EB6FCFB2FA"
+    },
+    {
+        "modId": "create_join_client",
+        "filename": "create-join-client-26.4-0.1.2-cache.jar",
+        "bytes": 31533,
+        "sha256": "6CF69B631FFE7234C406AA8E0DDDA2024C3C1F2E4E57340D08F7B7B7CAB7F292"
+    },
+    {
+        "modId": "create_lantern",
+        "filename": "create-lantern-26.4-0.1.0.jar",
+        "bytes": 13996,
+        "sha256": "6BC731C881963D65594D0998CC10A8A9BCC2837E42DB64E8B1BC566FF7866D81"
+    },
+    {
+        "modId": "create_map",
+        "filename": "create-map-26.4-0.1.0.jar",
+        "bytes": 43748,
+        "sha256": "B669BCB94543B5D87A7C60786E3489BD9CC8DB071360A8DBA23B3A5DFA201E06"
     },
     {
         "modId": "create_nickname",
@@ -36,10 +60,16 @@
         "sha256": "9A1CB6566A36E5DB03DC988413B7F5546986E9F320274EB7FEFCC80A4779D558"
     },
     {
+        "modId": "create_recall",
+        "filename": "create-recall-26.4-0.1.0.jar",
+        "bytes": 29311,
+        "sha256": "3CEB6A0A8ED63B61ACB6146DB48856147D26B3CCF2D33B9C9A789C32F0FD6B3E"
+    },
+    {
         "modId": "create_server_guide",
-        "filename": "create-server-guide-26.4-1.1.14.jar",
-        "bytes": 43305,
-        "sha256": "8DC324AE73A144D95DAC96F788C2B79C5F412BB281CF090D9664D8B58FF74160"
+        "filename": "create-server-guide-26.4-1.1.16.jar",
+        "bytes": 49136,
+        "sha256": "F61E30DE32CFAD700B8552B9308B2F8391F3B577A963CFE20AA7B53152C5F086"
     },
     {
         "modId": "create_skin",
@@ -48,10 +78,22 @@
         "sha256": "0A58E2462132021A244BFB1BF5198B0489E1875BCE0C93135FED3A3CA0DF34F5"
     },
     {
+        "modId": "create_skin_layers_bridge",
+        "filename": "create-skin-layers-bridge-26.4-0.1.0.jar",
+        "bytes": 8492,
+        "sha256": "3639DAF42E4815648E7EEEFB0BC99BBFA96734780B77E393623920D95A410A41"
+    },
+    {
         "modId": "create_text_outline",
         "filename": "create-text-outline-26.4-1.0.6.jar",
         "bytes": 10767,
         "sha256": "C5B50226CB1D7F9E24F3F5A88B61BF84F63F220C22F3272160D5971C040F1ACC"
+    },
+    {
+        "modId": "create_trade",
+        "filename": "create-trade-26.4-0.2.0.jar",
+        "bytes": 77139,
+        "sha256": "8F8AE14DF6841FE29D049FF178E968CB009ACC4138833B6CA2B25B98B96A4DCA"
     },
     {
         "modId": "create_vulkan_guard",
@@ -253,9 +295,15 @@
     },
     {
         "modId": "vanillaraid",
-        "filename": "vanillaraid-0.10.1+26.4.hard.16.jar",
-        "bytes": 16897244,
-        "sha256": "66753041CD3F00CC904F2876505743336E9CC783CAD84571A7407FFD9113C92B"
+        "filename": "vanillaraid-0.10.6+26.4.hard.21.jei.1.scroll.3.jar",
+        "bytes": 17061022,
+        "sha256": "D44A149731D25F718E504226C95A83986BD6C293110124EAF13C9DC1EC3C6C3D"
+    },
+    {
+        "modId": "vanillareforge",
+        "filename": "vanillareforge-1.0.0-alpha.7+26.4.jar",
+        "bytes": 144597,
+        "sha256": "F0D7A67C9A309940E0D1DA8C885BAB3666481A1D98701929D6F85141AC7A552E"
     },
     {
         "modId": "visuality",
@@ -270,6 +318,12 @@
         "sha256": "2FCB7B15313792CE2ADDAB4485D989F27579401CD2AE55178F60BEE3406D56CF"
     },
     {
+        "modId": "wildevents",
+        "filename": "WildEvents-26.4-0.1.0-alpha.6-return.2.jar",
+        "bytes": 8343518,
+        "sha256": "EEF0C4014C723F5F5F6564E4FA491AF5BC75171EF219E3E2DDF8DB4FD70D5BBB"
+    },
+    {
         "modId": "xaerominimap",
         "filename": "xaerominimap-fabric-26.4-26.6.4.jar",
         "bytes": 2214130,
@@ -280,35 +334,5 @@
         "filename": "xaeroworldmap-fabric-26.4-1.47.5.jar",
         "bytes": 1479621,
         "sha256": "770EAAA46D997C56E6D6D1D0372940A89E7EDF9550ABFA0F8571213B491E9E58"
-    },
-    {
-        "modId": "create_lantern",
-        "filename": "create-lantern-26.4-0.1.0.jar",
-        "bytes": 13996,
-        "sha256": "6BC731C881963D65594D0998CC10A8A9BCC2837E42DB64E8B1BC566FF7866D81"
-    },
-    {
-        "modId": "create_map",
-        "filename": "create-map-26.4-0.1.0.jar",
-        "bytes": 43748,
-        "sha256": "B669BCB94543B5D87A7C60786E3489BD9CC8DB071360A8DBA23B3A5DFA201E06"
-    },
-    {
-        "modId": "create_recall",
-        "filename": "create-recall-26.4-0.1.0.jar",
-        "bytes": 29311,
-        "sha256": "3CEB6A0A8ED63B61ACB6146DB48856147D26B3CCF2D33B9C9A789C32F0FD6B3E"
-    },
-    {
-        "modId": "create_trade",
-        "filename": "create-trade-26.4-0.1.0.jar",
-        "bytes": 74631,
-        "sha256": "AF4CC1AD501C1C08B118C63B67FEE8DB061C9260376D11F5D9CB3AA7D78FDD44"
-    },
-    {
-        "modId": "create_skin_layers_bridge",
-        "filename": "create-skin-layers-bridge-26.4-0.1.0.jar",
-        "bytes": 8492,
-        "sha256": "3639DAF42E4815648E7EEEFB0BC99BBFA96734780B77E393623920D95A410A41"
     }
 ]
