@@ -5,9 +5,11 @@ const fs                    = require('fs-extra')
 const { LoggerUtil }        = require('helios-core')
 const { getMojangOS, isLibraryCompatible, mcVersionAtLeast }  = require('helios-core/common')
 const { Type }              = require('helios-distribution-types')
+const { gameEnvironment }   = require('./reshade')
 const os                    = require('os')
 const path                  = require('path')
 
+const { machineArguments } = require('./machine-gate')
 const ConfigManager            = require('./configmanager')
 const { gameDirectory, fabricLibraries } = require('./launchprofiles')
 const { AZURE_CLIENT_ID }      = require('./ipcconstants')
@@ -151,6 +153,7 @@ class ProcessBuilder {
         
         const uberModArr = modObj.fMods.concat(modObj.lMods)
         let args = this.constructJVMArguments(uberModArr, tempNativePath)
+        args = machineArguments(args, this.server.rawServer.id, this.useFabricProfile, ConfigManager.getMachineAcceleration())
 
         if(this.modManifest && mcVersionAtLeast('1.13', this.server.rawServer.minecraftVersion)){
             //args = args.concat(this.constructModArguments(modObj.fMods))
@@ -173,6 +176,7 @@ class ProcessBuilder {
             const logFile = fs.openSync(path.join(logsDir, 'launcher-startup.log'), 'w', 0o600)
             try {
                 child = child_process.spawn(ConfigManager.getJavaExecutable(this.server.rawServer.id), args, {
+                    env: gameEnvironment(this.server.rawServer.id, this.useFabricProfile),
                     cwd: this.gameDir,
                     detached: true,
                     windowsHide: true,

@@ -87,6 +87,7 @@ const DEFAULT_CONFIG = {
             resWidth: 1280,
             resHeight: 720,
             fullscreen: false,
+            machineAcceleration: true,
             autoConnect: true
         },
         launcher: {
@@ -759,6 +760,14 @@ exports.getFullscreen = function(def = false){
  */
 exports.setFullscreen = function(fullscreen){
     config.settings.game.fullscreen = fullscreen
+}
+
+exports.getMachineAcceleration = function(def = false){
+    return def || config.settings.game.machineAcceleration === true
+}
+
+exports.setMachineAcceleration = function(enabled){
+    config.settings.game.machineAcceleration = enabled === true
 }
 
 /**

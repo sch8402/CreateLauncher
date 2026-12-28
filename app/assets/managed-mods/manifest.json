@@ -12,16 +12,16 @@
         "sha256": "1A63BF8BE0F48CF9E416A5F3CD5AB34A4360B144A95F634909B8B016CFAE9768"
     },
     {
-        "modId": "create",
-        "filename": "create-beta-fabric-26.4-6.0.10-2.jar",
-        "bytes": 22208528,
-        "sha256": "84FF087C564A1EC9DCD6EA8B978D1B2D959E71E0D89134AA429746E87C388332"
-    },
-    {
         "modId": "create_backpack_fix",
         "filename": "Create-Backpack-Fix-0.1.1.jar",
         "bytes": 2205,
         "sha256": "3CEAE50AB583140440CD28DAF150972E52CC151EADCE8E0349E46ACB15989F98"
+    },
+    {
+        "modId": "create",
+        "filename": "create-beta-fabric-26.4-6.0.10-2.jar",
+        "bytes": 22208528,
+        "sha256": "84FF087C564A1EC9DCD6EA8B978D1B2D959E71E0D89134AA429746E87C388332"
     },
     {
         "modId": "create_companion",
@@ -30,10 +30,22 @@
         "sha256": "C0FA0E42EDE10E63AF37DD1E8EFF027306CF83E7F76206415F9F7D512E8FCB67"
     },
     {
+        "modId": "create_flywheel_vulkan",
+        "filename": "create-flywheel-vulkan-26.4-0.3.0.jar",
+        "bytes": 60798,
+        "sha256": "71749E57282B4F61CA521F59F40E3C410C214CF52081664376EC8B4F26F2EEA2"
+    },
+    {
         "modId": "create_font_compat",
         "filename": "Create-Font-Compat-26.4-0.6.1.jar",
         "bytes": 18320,
         "sha256": "5F0AC22919E5DDA3AFD40E5E79A2490AEFB2520A5DBADCF85756F4EB6FCFB2FA"
+    },
+    {
+        "modId": "create_food_compat",
+        "filename": "create-food-compat-26.4-0.1.0.jar",
+        "bytes": 4254,
+        "sha256": "01DCCBB9A50DD4ADAF8293D668FFCF458A83DF3A452DFA1643E818D6868DF065"
     },
     {
         "modId": "create_join_client",
@@ -55,9 +67,9 @@
     },
     {
         "modId": "create_nickname",
-        "filename": "create-nickname-26.4-1.2.0.jar",
-        "bytes": 763331,
-        "sha256": "9A1CB6566A36E5DB03DC988413B7F5546986E9F320274EB7FEFCC80A4779D558"
+        "filename": "create-nickname-26.4-1.2.1.jar",
+        "bytes": 763013,
+        "sha256": "9E8F219C4C48A6360D3753C424736BF42B061DB67492992301549743B1242A8D"
     },
     {
         "modId": "create_recall",
@@ -67,9 +79,9 @@
     },
     {
         "modId": "create_server_guide",
-        "filename": "create-server-guide-26.4-1.1.17.jar",
-        "bytes": 52998,
-        "sha256": "AED9E71A9E271FFC50EB5EA5DA680B756B015D4DE92B6CF012F76038DA1CEE72"
+        "filename": "create-server-guide-26.4-1.1.18.jar",
+        "bytes": 63341,
+        "sha256": "2120A0F1C0080EA7F830D4DFE652F92DD813CFC6F53ABD3C51BA07BAFA1E5F6A"
     },
     {
         "modId": "create_skin",
@@ -301,9 +313,9 @@
     },
     {
         "modId": "vanillareforge",
-        "filename": "vanillareforge-1.0.0-alpha.8+26.4.jar",
-        "bytes": 144580,
-        "sha256": "714E2C31A093D5B387495394C14915B15E4797AF9578E6F6D74362E54757ECE5"
+        "filename": "vanillareforge-1.0.0-alpha.10+26.4.jar",
+        "bytes": 147685,
+        "sha256": "5FCB6E70C1BB4AD3FA12F8B38F77C1CC856DCB82418B7A7FB485285CA7E60969"
     },
     {
         "modId": "visuality",

@@ -16,7 +16,7 @@ assert.equal(require('../../package-lock.json').packages[''].engines.node, major
     'package-lock.json must agree with .nvmrc')
 
 // Run each suite in its own process. An absent suite must also stop packaging.
-for (const suite of ['test_native.cjs', 'test_diagnostics.cjs', 'test_client.cjs', 'test_help.cjs']) {
+for (const suite of ['test_native.cjs', 'test_diagnostics.cjs', 'test_client.cjs', 'test_help.cjs', 'test_reshade.cjs', 'test_machines.cjs']) {
     console.log(`[Node ${process.version}] ${suite}`)
     const { error, status } = spawnSync(process.execPath, [path.join(__dirname, suite)], {
         cwd: root, stdio: 'inherit'

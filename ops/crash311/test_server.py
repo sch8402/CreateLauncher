@@ -1,5 +1,6 @@
 import json
 import sqlite3
+from contextlib import closing
 import tempfile
 import time
 import unittest
@@ -50,10 +51,24 @@ class CrashTests(unittest.TestCase):
             data = dict(self.data, version=version, related=[dict(id=mod, version=mod_version)])
             self.assertEqual(cr.valid(data, data["at"]), expected)
 
+    def test_release_318(self):
+        self.assertEqual(set(cr.CATALOG)-set(cr.CATALOG_317), {'create_food_compat','create_flywheel_vulkan'})
+        self.assertEqual({k for k,v in cr.CATALOG_317.items() if cr.CATALOG[k]!=v}, {'create_server_guide','create_nickname','vanillareforge'})
+        for v in ('3.1.11','3.1.12','3.1.13','3.1.14','3.1.15','3.1.16','3.1.17','3.1.18'):
+            for mod,ver in [('create_flywheel_vulkan','0.3.0'),('create_server_guide','1.1.18'),('create_food_compat','0.1.0'),('create_nickname','1.2.1'),('vanillareforge','1.0.0-alpha.10+26.4')]:
+                sample = dict(self.data, version=v, related=[dict(id=mod,version=ver)])
+                self.assertEqual(cr.valid(sample, sample['at']), v=='3.1.18')
+        pair = [dict(id='create_food_compat', version='0.1.0'),dict(id='create_server_guide',version='1.1.18')]
+        ok = dict(self.data, version='3.1.18', related=pair)
+        self.assertEqual(cr.store(ok), 201)
+        self.assertEqual(cr.store(dict(ok, chat='private')), 400)
+        for invalid in [('create_flywheel_vulkan','0.3.0-dev'),('create_server_guide','1.1.17'),('create_food_compat','0.1.0-lab'),('lab_food_probe','0.1.0-test')]:
+            self.assertFalse(cr.valid(dict(ok,related=[dict(id=invalid[0],version=invalid[1])]), ok['at']))
+
     def test_release_317(self):
         # Both real client lists must work together during a rolling launcher update.
-        self.assertEqual(set(cr.CATALOG), set(cr.CATALOG_316))
-        self.assertEqual({k for k,v in cr.CATALOG.items() if cr.CATALOG_316[k]!=v},
+        self.assertEqual(set(cr.CATALOG_317), set(cr.CATALOG_316))
+        self.assertEqual({k for k,v in cr.CATALOG_317.items() if cr.CATALOG_316[k]!=v},
                          {'create_server_guide','vanillareforge'})
         self.assertNotIn('craftguide_ko',cr.CATALOG)
         for v,guide,forge,other in [('3.1.17','1.1.17','1.0.0-alpha.8+26.4','3.1.16'),
@@ -65,7 +80,7 @@ class CrashTests(unittest.TestCase):
             self.assertEqual(cr.store(dict(sample,version=other)),400)
             self.assertEqual(cr.store(dict(sample,chat='private')),400)
             self.assertEqual(cr.store(dict(sample,related=[dict(id='craftguide_ko',version='1.1.7')])),400)
-        with sqlite3.connect(cr.DB) as db:
+        with closing(sqlite3.connect(cr.DB)) as db:
             rows=[json.loads(b) for (b,) in db.execute("SELECT body FROM crashes")]
         self.assertEqual({r['version'] for r in rows},{'3.1.16','3.1.17'})
         self.assertTrue(all(len(r['related'])==2 for r in rows))

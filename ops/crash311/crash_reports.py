@@ -12,7 +12,9 @@ DB = ROOT / "create-api" / "crash-reports.sqlite3"
 CACHE = ROOT / "create-server" / "usercache.json"
 CATALOG = json.loads(Path(__file__).with_name("crash-mods.json").read_text("utf-8"))
 # Preserve the exact diagnostic allowlists of older clients.
-CATALOG_316 = {**CATALOG, "vanillareforge": "1.0.0-alpha.7+26.4", "create_server_guide": "1.1.16"}
+CATALOG_317 = {k: v for k, v in CATALOG.items() if k not in ("create_food_compat", "create_flywheel_vulkan")}
+CATALOG_317.update(create_server_guide="1.1.17",create_nickname="1.2.0",vanillareforge="1.0.0-alpha.8+26.4")
+CATALOG_316 = {**CATALOG_317, "vanillareforge": "1.0.0-alpha.7+26.4", "create_server_guide": "1.1.16"}
 CATALOG_315 = {k: v for k, v in CATALOG_316.items()
                if k not in ("vanillareforge", "wildevents", "create_join_client", "create_companion", "create_skin_layers_bridge")}
 CATALOG_315.update(vanillaraid="0.10.1+26.4.hard.16", create_trade="0.1.0", create_server_guide="1.1.14")
@@ -93,7 +95,7 @@ def valid(data, now):
     if memory is not None and not (type(memory) is int and 1 <= memory <= 262144):
         return False
     catalog = {"3.1.11": CATALOG_311, "3.1.12": CATALOG_312, "3.1.13": CATALOG_313,
-               "3.1.16": CATALOG_316, "3.1.17": CATALOG}.get(data["version"], CATALOG_315)
+               "3.1.16": CATALOG_316, "3.1.17": CATALOG_317, "3.1.18": CATALOG}.get(data["version"], CATALOG_315)
     items = data["related"]
     return (isinstance(items, list) and len(items) <= 3 and
             all(isinstance(item, dict) and set(item) == {"id", "version"}
