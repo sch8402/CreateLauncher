@@ -1,6 +1,6 @@
 const fs = require('fs-extra')
 const path = require('path')
-const { prepareBundledFabricPack } = require('./bundled-fabric-pack')
+const { prepareBundledFabricPack, checkGameStopped } = require('./bundled-fabric-pack')
 
 function approvedPack() {
     return null
@@ -11,7 +11,10 @@ async function prepareManagedFabricPack(gameDir, server) {
         throw new Error('Invalid Create server profile.')
     }
 
-    prepareBundledFabricPack(gameDir)
+    // A partial download cannot change the existing working set or start a JVM.
+    const preloaded = await require('./punchy').preload(gameDir)
+    checkGameStopped()
+    const installed = await prepareBundledFabricPack(gameDir, preloaded)
 
     const source = path.join(__dirname, '..', 'managed-config')
 
@@ -19,6 +22,8 @@ async function prepareManagedFabricPack(gameDir, server) {
         overwrite: false,
         errorOnExist: false
     })
+
+    await require('./visual-packs').preparePacks(gameDir, installed, checkGameStopped, preloaded)
 
     const font = path.join(gameDir, 'fonts', 'galmuri11.ttf')
     const config = path.join(gameDir, 'config', 'ModernUI', 'client.toml')

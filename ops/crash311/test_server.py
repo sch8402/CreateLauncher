@@ -51,9 +51,37 @@ class CrashTests(unittest.TestCase):
             data = dict(self.data, version=version, related=[dict(id=mod, version=mod_version)])
             self.assertEqual(cr.valid(data, data["at"]), expected)
 
+    def test_animations_319(self):
+        pair = [dict(id='punchy', version='3.2d'), dict(id='fwa', version='1.3.19')]
+        for version, mods, expected in [('3.1.19', pair, True), ('3.1.18', pair[:1], False),
+                                        ('3.1.18', pair[1:], False), ('3.1.17', pair, False),
+                                        ('3.1.19', [dict(id='punchy', version='3.2c')], False),
+                                        ('3.1.19', [dict(id='fwa', version='1.3.18')], False)]:
+            sample = dict(self.data, version=version, related=mods)
+            self.assertEqual(cr.valid(sample, sample['at']), expected)
+
+    def test_visual_effects_319(self):
+        for mod in ('subtle_effects', 'fzzy_config', 'respackopts', 'libjf'):
+            for version, mod_version, expected in [('3.1.19', cr.CATALOG[mod], True),
+                                                   ('3.1.19', '0.0.0', False),
+                                                   ('3.1.18', cr.CATALOG[mod], False)]:
+                sample = dict(self.data, version=version, related=[dict(id=mod, version=mod_version)])
+                self.assertEqual(cr.valid(sample, sample['at']), expected)
+        self.assertNotIn('drigo', cr.CATALOG)
+        self.assertNotIn('punched_backpacks', cr.CATALOG)
+
+    def test_content_319(self):
+        for mid in ('create_companion','create_server_guide','wildevents','vanillaraid','vanillareforge'):
+            old, current = cr.CATALOG_318[mid], cr.CATALOG[mid]
+            self.assertNotEqual(old,current)
+            for version,v,ok in [('3.1.18',old,True),('3.1.19',current,True),('3.1.18',current,False),('3.1.19',old,False)]:
+                sample=dict(self.data,version=version,related=[dict(id=mid,version=v)])
+                self.assertEqual(cr.valid(sample,sample['at']),ok,(version,mid,v))
+        self.assertNotIn('craftguide_ko',cr.CATALOG)
+
     def test_release_318(self):
-        self.assertEqual(set(cr.CATALOG)-set(cr.CATALOG_317), {'create_food_compat','create_flywheel_vulkan'})
-        self.assertEqual({k for k,v in cr.CATALOG_317.items() if cr.CATALOG[k]!=v}, {'create_server_guide','create_nickname','vanillareforge'})
+        self.assertEqual(set(cr.CATALOG_318)-set(cr.CATALOG_317), {'create_food_compat','create_flywheel_vulkan'})
+        self.assertEqual({k for k,v in cr.CATALOG_317.items() if cr.CATALOG_318[k]!=v}, {'create_server_guide','create_nickname','vanillareforge'})
         for v in ('3.1.11','3.1.12','3.1.13','3.1.14','3.1.15','3.1.16','3.1.17','3.1.18'):
             for mod,ver in [('create_flywheel_vulkan','0.3.0'),('create_server_guide','1.1.18'),('create_food_compat','0.1.0'),('create_nickname','1.2.1'),('vanillareforge','1.0.0-alpha.10+26.4')]:
                 sample = dict(self.data, version=v, related=[dict(id=mod,version=ver)])

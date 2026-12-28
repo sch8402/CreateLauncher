@@ -1,0 +1,89 @@
+{
+  "mods": [
+    {
+      "modId": "subtle_effects",
+      "version": "1.15.3",
+      "filename": "SubtleEffects-fabric-26.4-1.15.3.jar",
+      "bytes": 3545631,
+      "sha256": "325CF0CA402CF8F8C8FDC75C38B7900E21D700A511FF70F58613B1F726CACE9E",
+      "sha512": "15c7d28382f3f42c64c297bf6f52c84996fe618540471a0f90a2009fd0aae82a420d7c53e347cfc13e63dceaba2878f8828234097079d4d5bfa98c63eb777766",
+      "source": "https://cdn.modrinth.com/data/4q8UOK1d/versions/1TVQjuEK/SubtleEffects-fabric-26.4-1.15.3.jar",
+      "page": "https://modrinth.com/mod/subtle-effects",
+      "author": "MincraftEinstein",
+      "requires": [
+        "fzzy_config"
+      ]
+    },
+    {
+      "modId": "fzzy_config",
+      "version": "0.7.7+26.4",
+      "filename": "fzzy_config-0.7.7+26.4.jar",
+      "bytes": 2377950,
+      "sha256": "C11E6374404A0BF852F8F01005D73151B50422AE6345C064D65B8D0E82CC9D09",
+      "sha512": "e4a0ca02fd66e6d6dd7b3ca518616fb3cf1bb2853d1d05b0d5af54ba05e90ea026947bb85da9017b2e078943ce0a39e2cf2574d48a7a2348f14d46f39ab6f0ef",
+      "source": "https://cdn.modrinth.com/data/hYykXjDp/versions/y3gu5Fw4/fzzy_config-0.7.7%2B26.4.jar",
+      "page": "https://modrinth.com/mod/fzzy-config",
+      "author": "fzzyhmstrs",
+      "requires": []
+    },
+    {
+      "modId": "respackopts",
+      "version": "26.4.0",
+      "filename": "respackopts-26.4.0.jar",
+      "bytes": 964275,
+      "sha256": "315AA79F8BF2056E4E6B79B5859F586973497ABE7CB350ED4DF83BB8C7405314",
+      "sha512": "429854621a88bb12d96f3f5ce16359a98ef5e3db5c60daada10187512a5ffe45d3bc99fead9435776818c3399a5ce92233327fe7c3693db92748f6885bf2ab39",
+      "source": "https://cdn.modrinth.com/data/TiF5QWZY/versions/abmr5ZOu/respackopts-26.4.0.jar",
+      "page": "https://modrinth.com/mod/respackopts",
+      "author": "JFronny",
+      "requires": [
+        "libjf"
+      ]
+    },
+    {
+      "modId": "libjf",
+      "version": "26.4.1",
+      "filename": "libjf-26.4.1.jar",
+      "bytes": 1747447,
+      "sha256": "9CE9958CABE67382BB371ADEA0F2DD178E7DFFE5532C426FC209DE3453080B6D",
+      "sha512": "b51c4d238fba68029a7555a73b25cbe2cd4e244e0dfe0ff4f770bda603e77955b1bfa9f0429181ab21147dce292b6877d4091b6fa1f1df3e0c5807f9e3319bb5",
+      "source": "https://cdn.modrinth.com/data/WKwQAwke/versions/ARljqOgf/libjf-26.4.1.jar",
+      "page": "https://modrinth.com/mod/libjf",
+      "author": "JFronny",
+      "requires": []
+    }
+  ],
+  "resourcePacks": [
+    {
+      "packId": "drigo",
+      "version": "1.1.0",
+      "filename": "Drigo 3D Lantern's x Punchy.zip",
+      "bytes": 5841542,
+      "sha256": "779AF72745F9124FB91219FC0E03866CC1E8497B5457B5772F432B8B279487DB",
+      "sha512": "b8b9db7bf5d4bbdc9223f5e93dd73d61c0eca30b2b509e656dd2b57a2b7f42505c3cb1da7cf84d2935fd5affb786f2de85254c17cad9fe6ad883109e7bfd1791",
+      "source": "https://cdn.modrinth.com/data/X4S78Ho4/versions/QOcINZ2E/Drigo%203D%20Lantern%27s%20x%20Punchy.zip",
+      "page": "https://modrinth.com/resourcepack/drigo-3d-lanterns-x-punchy",
+      "author": "Drigo",
+      "requires": [
+        "punchy"
+      ]
+    },
+    {
+      "packId": "punched_backpacks",
+      "version": "3.1",
+      "filename": "Punched Backpacks.zip",
+      "bytes": 53719,
+      "sha256": "B262126DFA415A8D58DC2D6579B847ECD0469D09B90569AED3554986A35A8651",
+      "sha512": "62cdae5f9643ba6f7c51bc8f1f3f79859e0e8f36e9dbaed210ff9b3c1bea08a28cff0b7e98eabf809c8fc98c7d1104408284b7b02c47b3d171b6086ed6d104a9",
+      "source": "https://cdn.modrinth.com/data/iiYyIJ4U/versions/dBwTk37u/Punched%20Backpacks.zip",
+      "page": "https://modrinth.com/resourcepack/punched-backpacks",
+      "author": "Mattelo01",
+      "requires": [
+        "punchy",
+        "respackopts",
+        "libjf",
+        "sophisticatedbackpacks"
+      ]
+    }
+  ]
+}

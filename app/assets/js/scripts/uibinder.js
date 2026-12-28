@@ -65,6 +65,15 @@ async function showMainUI(data){
 
     await prepareSettings(true)
     updateSelectedServer(data.getServerById(ConfigManager.getSelectedServer()))
+    // Fetch only verified, missing content while the player logs in. PLAY waits on
+    // the same in-flight requests and always rechecks the selected directory.
+    if (ConfigManager.getSelectedServer() === 'create-26.4') {
+        const profile = require('./assets/js/launchprofiles')
+        const target = profile.gameDirectory(ConfigManager.getInstanceDirectory(), 'create-26.4', true)
+        void require('./assets/js/punchy').preload(target).catch(() => {
+            console.warn('[Create] Some downloads need another attempt on PLAY.')
+        })
+    }
     refreshServerStatus()
     updateLauncherNotice(data)
     setTimeout(() => {

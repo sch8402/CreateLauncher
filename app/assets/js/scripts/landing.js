@@ -552,9 +552,9 @@ setInterval(() => {
  * @param {string} title The overlay title.
  * @param {string} desc The overlay description.
  */
-function showLaunchFailure(title, desc, retry = null){
+function showLaunchFailure(title, desc, retry = null, retryLabel = '다시 시도'){
     appendLaunchRecord('실패 · ' + title.replace(/<[^>]*>/g, ''))
-    setOverlayContent(title, desc, retry ? '다시 시도' : Lang.queryJS('landing.launch.okay'), '닫기')
+    setOverlayContent(title, desc, retry ? retryLabel : Lang.queryJS('landing.launch.okay'), '닫기')
     setDismissHandler(null)
     setOverlayHandler(retry ? () => {
         toggleOverlay(false)
@@ -562,6 +562,24 @@ function showLaunchFailure(title, desc, retry = null){
     } : null)
     toggleOverlay(true, retry != null)
     toggleLaunchArea(false)
+}
+
+function showCreateFileFailure(err) {
+    const message = {
+        download: '필요한 파일을 전부 받지 못했습니다. 인터넷 연결과 저장 공간을 확인한 뒤 다시 받아 주세요.',
+        settings: '게임 설정을 읽을 수 없거나 파일이 바뀌었습니다. 설정을 확인한 뒤 다시 시도해 주세요.',
+        conflict: '기존 파일과 충돌합니다. 아래 파일을 다른 폴더에 보관한 뒤 다시 시도해 주세요.',
+        bundle: '런처에 포함된 파일을 확인하지 못했습니다. 공식 설치 파일로 런처를 복구해 주세요.'
+    }
+    const listed = Array.isArray(err.files) && err.files.length
+    const open = /Close Minecraft/.test(String(err.message))
+    const reason = message[err.reason] || (open ? '실행 중인 마인크래프트를 닫은 뒤 다시 시도해 주세요.' :
+        '필수 파일을 준비할 수 없습니다. 파일 사용 여부와 저장 공간을 확인한 뒤 다시 시도해 주세요.')
+    const escape = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    const block = listed ? '<div style="text-align:left;max-height:150px;overflow:auto;overflow-wrap:anywhere;margin-top:10px">' +
+        err.files.map(s => '• ' + escape(s)).join('<br>') + '</div>' : ''
+    showLaunchFailure('게임 파일 준비가 필요합니다', reason + block, launchSelectedProfile,
+        err.reason === 'download' ? '다시 받기' : '다시 시도')
 }
 
 /* System (Java) Scan */
@@ -994,11 +1012,12 @@ async function runGameLaunch(login, connectAddress){
         let pb = new ProcessBuilder(serv, versionData, fabricProfile, authUser, remote.app.getVersion(), authXuid, connectAddress != null && serv.rawServer.address === connectAddress.address, connectAddress?.port)
         if(pb.useFabricProfile){
             try {
+                setLaunchDetails('모드와 리소스팩 확인 중…')
                 const { prepareManagedFabricPack } = require('./assets/js/managed-fabric-pack')
                 await prepareManagedFabricPack(pb.gameDir, serv.rawServer, DistroAPI.remoteAvailable === true)
             } catch(err) {
                 loggerLaunchSuite.error('Create Fabric pack setup failed.', err)
-                showLaunchFailure('Create 모드 설치 실패', err.message, launchSelectedProfile)
+                showCreateFileFailure(err)
                 return
             }
         }

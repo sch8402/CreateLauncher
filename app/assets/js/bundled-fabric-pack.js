@@ -15,6 +15,11 @@ const previousPayloads = new Map([
 ])
 
 const legacyHashes = new Set([
+    'C0FA0E42EDE10E63AF37DD1E8EFF027306CF83E7F76206415F9F7D512E8FCB67', // 3.1.18 create_companion
+    '2120A0F1C0080EA7F830D4DFE652F92DD813CFC6F53ABD3C51BA07BAFA1E5F6A', // 3.1.18 create_server_guide
+    'D44A149731D25F718E504226C95A83986BD6C293110124EAF13C9DC1EC3C6C3D', // 3.1.18 vanillaraid
+    '5FCB6E70C1BB4AD3FA12F8B38F77C1CC856DCB82418B7A7FB485285CA7E60969', // 3.1.18 vanillareforge
+    'EEF0C4014C723F5F5F6564E4FA491AF5BC75171EF219E3E2DDF8DB4FD70D5BBB', // 3.1.18 wildevents
     '9A1CB6566A36E5DB03DC988413B7F5546986E9F320274EB7FEFCC80A4779D558', // 3.1.17 create_nickname
     'AED9E71A9E271FFC50EB5EA5DA680B756B015D4DE92B6CF012F76038DA1CEE72', // 3.1.17 create_server_guide
     '714E2C31A093D5B387495394C14915B15E4797AF9578E6F6D74362E54757ECE5', // 3.1.17 vanillareforge
@@ -188,7 +193,7 @@ function saveInstalledManifest(file, pack) {
     fs.renameSync(temporary, file)
 }
 
-function prepareBundledFabricPack(gameDir) {
+function prepareBundledFabricPack(gameDir, preloaded) {
     const pack = JSON.parse(fs.readFileSync(
         path.join(bundle, 'manifest.json'), 'utf8'
     ))
@@ -196,7 +201,6 @@ function prepareBundledFabricPack(gameDir) {
     const mods = path.join(gameDir, 'mods')
     const state = path.join(gameDir, '.msr-bundled-pack')
     const pending = path.join(state, 'pending.json')
-    const installedManifest = path.join(state, 'installed.json')
 
     fs.mkdirSync(mods, { recursive: true })
     fs.mkdirSync(state, { recursive: true })
@@ -221,10 +225,24 @@ function prepareBundledFabricPack(gameDir) {
         fs.unlinkSync(pending)
     }
 
+    const remote = pack.filter(item => item.source)
     for (const item of pack) {
-        verify(path.join(bundle, item.filename), item)
+        if (!item.source) verify(path.join(bundle, item.filename), item)
     }
+    if (!remote.length) return installPack(mods, state, pack)
+    const { resolveMods } = require('./punchy')
+    return resolveMods(pack, mods, preloaded).then(data => {
+        installPack(mods, state, pack, data)
+        return new Set(pack.map(row => row.modId))
+    })
+}
 
+function installPack(mods, state, requested, downloads) {
+    const pending = path.join(state, 'pending.json')
+    const installedManifest = path.join(state, 'installed.json')
+    const pack = requested
+    const unavailable = pack.filter(row => row.source && !downloads?.has(row.modId))
+    if (unavailable.length) throw require('./punchy').required(unavailable.map(row => row.filename))
     const previous = readInstalledManifest(installedManifest)
 
     const previouslyManaged = (row, sha256) =>
@@ -238,7 +256,21 @@ function prepareBundledFabricPack(gameDir) {
         .filter(name => name.toLowerCase().endsWith('.jar'))
         .map(filename => {
             const file = path.join(mods, filename)
-            return { filename, modId: modId(file), file }
+            const expected = pack.find(r => r.filename === filename)
+            const tracked = expected && previous.some(r => r.filename === filename && r.modId === expected.modId)
+            let id
+            try { id = modId(file) } catch (err) {
+                if (!tracked || !fs.lstatSync(file).isFile()) throw require('./punchy').required([filename], 'conflict')
+            }
+            // A damaged known JAR is backed up in the same transaction as the replacement.
+            if (tracked && !id) return { filename, modId: expected.modId, file, repair: true }
+            if (id && tracked && id === expected.modId && !previouslyManaged({filename,modId:id},digest(file))) {
+                const zip = new AdmZip(file)
+                let broken = false
+                try { broken = !zip.test() } catch { broken = true }
+                if (broken) return { filename, modId: id, file, repair: true }
+            }
+            return { filename, modId: id, file }
         })
 
     const remove = []
@@ -258,11 +290,11 @@ function prepareBundledFabricPack(gameDir) {
                 continue
             }
 
-            if (sha256 !== item.sha256 &&
+            if (!row.repair && sha256 !== item.sha256 &&
                 !legacyHashes.has(sha256) &&
                 previousPayloads.get(row.modId) !== sha256 &&
                 !previouslyManaged(row, sha256)) {
-                throw new Error('Unrecognized existing MOD: ' + row.filename)
+                throw require('./punchy').required([row.filename], 'conflict')
             }
 
             remove.push({ filename: row.filename, sha256 })
@@ -273,14 +305,14 @@ function prepareBundledFabricPack(gameDir) {
 
             if (fs.existsSync(destination) &&
                 !remove.some(row => row.filename === item.filename)) {
-                throw new Error('MOD filename conflict.')
+                throw require('./punchy').required([item.filename], 'conflict')
             }
 
             install.push(item)
         }
     }
 
-    const currentIds = new Set(pack.map(item => item.modId))
+    const currentIds = new Set(requested.map(item => item.modId))
 
     for (const row of existing) {
         if (currentIds.has(row.modId)) continue
@@ -320,7 +352,11 @@ function prepareBundledFabricPack(gameDir) {
 
     for (const item of install) {
         const staged = path.join(backup, 'new-' + item.filename)
-        fs.copyFileSync(path.join(bundle, item.filename), staged)
+        if (item.source) {
+            fs.writeFileSync(staged, downloads.get(item.modId), { flag: 'wx' })
+        } else {
+            fs.copyFileSync(path.join(bundle, item.filename), staged)
+        }
         verify(staged, item)
     }
 
@@ -371,4 +407,4 @@ function prepareBundledFabricPack(gameDir) {
     console.log('Create bundled Fabric pack installed.')
 }
 
-module.exports = { prepareBundledFabricPack }
+module.exports = { prepareBundledFabricPack, checkGameStopped }
