@@ -50,6 +50,26 @@ class CrashTests(unittest.TestCase):
             data = dict(self.data, version=version, related=[dict(id=mod, version=mod_version)])
             self.assertEqual(cr.valid(data, data["at"]), expected)
 
+    def test_release_317(self):
+        # Both real client lists must work together during a rolling launcher update.
+        self.assertEqual(set(cr.CATALOG), set(cr.CATALOG_316))
+        self.assertEqual({k for k,v in cr.CATALOG.items() if cr.CATALOG_316[k]!=v},
+                         {'create_server_guide','vanillareforge'})
+        self.assertNotIn('craftguide_ko',cr.CATALOG)
+        for v,guide,forge,other in [('3.1.17','1.1.17','1.0.0-alpha.8+26.4','3.1.16'),
+                                    ('3.1.16','1.1.16','1.0.0-alpha.7+26.4','3.1.17')]:
+            self.data['at']+=1
+            mods=[dict(id='create_server_guide',version=guide),dict(id='vanillareforge',version=forge)]
+            sample=dict(self.data,version=v,related=mods)
+            self.assertEqual(cr.store(sample),201)
+            self.assertEqual(cr.store(dict(sample,version=other)),400)
+            self.assertEqual(cr.store(dict(sample,chat='private')),400)
+            self.assertEqual(cr.store(dict(sample,related=[dict(id='craftguide_ko',version='1.1.7')])),400)
+        with sqlite3.connect(cr.DB) as db:
+            rows=[json.loads(b) for (b,) in db.execute("SELECT body FROM crashes")]
+        self.assertEqual({r['version'] for r in rows},{'3.1.16','3.1.17'})
+        self.assertTrue(all(len(r['related'])==2 for r in rows))
+
     def test_release_316(self):
         for mod, version in {
             "create_server_guide": "1.1.16",

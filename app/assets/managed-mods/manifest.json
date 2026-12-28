@@ -67,9 +67,9 @@
     },
     {
         "modId": "create_server_guide",
-        "filename": "create-server-guide-26.4-1.1.16.jar",
-        "bytes": 49136,
-        "sha256": "F61E30DE32CFAD700B8552B9308B2F8391F3B577A963CFE20AA7B53152C5F086"
+        "filename": "create-server-guide-26.4-1.1.17.jar",
+        "bytes": 52998,
+        "sha256": "AED9E71A9E271FFC50EB5EA5DA680B756B015D4DE92B6CF012F76038DA1CEE72"
     },
     {
         "modId": "create_skin",
@@ -301,9 +301,9 @@
     },
     {
         "modId": "vanillareforge",
-        "filename": "vanillareforge-1.0.0-alpha.7+26.4.jar",
-        "bytes": 144597,
-        "sha256": "F0D7A67C9A309940E0D1DA8C885BAB3666481A1D98701929D6F85141AC7A552E"
+        "filename": "vanillareforge-1.0.0-alpha.8+26.4.jar",
+        "bytes": 144580,
+        "sha256": "714E2C31A093D5B387495394C14915B15E4797AF9578E6F6D74362E54757ECE5"
     },
     {
         "modId": "visuality",

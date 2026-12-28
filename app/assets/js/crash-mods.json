@@ -5,7 +5,7 @@
   "create": "6.0.10-2",
   "create_font_compat": "0.6.1",
   "create_nickname": "1.2.0",
-  "create_server_guide": "1.1.16",
+  "create_server_guide": "1.1.17",
   "create_skin": "0.2.3",
   "create_skin_faces": "0.2.3",
   "create_vulkan_guard": "0.1.1",
@@ -54,6 +54,6 @@
   "create_companion": "0.1.1",
   "create_join_client": "0.1.2-cache",
   "create_skin_layers_bridge": "0.1.0",
-  "vanillareforge": "1.0.0-alpha.7+26.4",
+  "vanillareforge": "1.0.0-alpha.8+26.4",
   "wildevents": "0.1.0-alpha.6+26.4.return.2"
 }
