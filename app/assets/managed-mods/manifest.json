@@ -12,16 +12,16 @@
         "sha256": "1A63BF8BE0F48CF9E416A5F3CD5AB34A4360B144A95F634909B8B016CFAE9768"
     },
     {
-        "modId": "create_backpack_fix",
-        "filename": "Create-Backpack-Fix-0.1.1.jar",
-        "bytes": 2205,
-        "sha256": "3CEAE50AB583140440CD28DAF150972E52CC151EADCE8E0349E46ACB15989F98"
-    },
-    {
         "modId": "create",
         "filename": "create-beta-fabric-26.4-6.0.10-2.jar",
         "bytes": 22208528,
         "sha256": "84FF087C564A1EC9DCD6EA8B978D1B2D959E71E0D89134AA429746E87C388332"
+    },
+    {
+        "modId": "create_backpack_fix",
+        "filename": "Create-Backpack-Fix-0.1.1.jar",
+        "bytes": 2205,
+        "sha256": "3CEAE50AB583140440CD28DAF150972E52CC151EADCE8E0349E46ACB15989F98"
     },
     {
         "modId": "create_companion",
@@ -79,9 +79,9 @@
     },
     {
         "modId": "create_server_guide",
-        "filename": "create-server-guide-26.4-1.1.19.jar",
-        "bytes": 64873,
-        "sha256": "8346845DB4D2FA580D7A26FD959C29C883BD765795A5B3303F81BCE745E6C1D4"
+        "filename": "create-server-guide-26.4-1.1.20.jar",
+        "bytes": 64521,
+        "sha256": "E6D47F7875D1B40DFC89B3235E14CEBA014EE6561BF32FA014BFB85D06B60DEF"
     },
     {
         "modId": "create_skin",
@@ -156,6 +156,24 @@
         "sha256": "B1B7BF7C9D389A3EC567363208EA71E7FFA8911C09E23F5DF8A11429320DBB5C"
     },
     {
+        "modId": "fwa",
+        "filename": "fwa+26.4-1.3.19.jar",
+        "bytes": 227594,
+        "sha256": "2156B325B3411A673E2F287B96AECBDC5FB0E772B1B0AAA7BF3CA3E4D0314D86"
+    },
+    {
+        "modId": "fzzy_config",
+        "version": "0.7.7+26.4",
+        "filename": "fzzy_config-0.7.7+26.4.jar",
+        "bytes": 2377950,
+        "sha256": "C11E6374404A0BF852F8F01005D73151B50422AE6345C064D65B8D0E82CC9D09",
+        "sha512": "e4a0ca02fd66e6d6dd7b3ca518616fb3cf1bb2853d1d05b0d5af54ba05e90ea026947bb85da9017b2e078943ce0a39e2cf2574d48a7a2348f14d46f39ab6f0ef",
+        "source": "https://cdn.modrinth.com/data/hYykXjDp/versions/y3gu5Fw4/fzzy_config-0.7.7%2B26.4.jar",
+        "page": "https://modrinth.com/mod/fzzy-config",
+        "author": "fzzyhmstrs",
+        "requires": []
+    },
+    {
         "modId": "immediatelyfast",
         "filename": "ImmediatelyFast-Fabric-1.18.0+26.4.jar",
         "bytes": 105392,
@@ -198,6 +216,18 @@
         "sha256": "BFA6A8D201C4F4454F27A4D18D87FEDE548841E13FD76A2FE226F7BEA4FDEBEC"
     },
     {
+        "modId": "libjf",
+        "version": "26.4.1",
+        "filename": "libjf-26.4.1.jar",
+        "bytes": 1747447,
+        "sha256": "9CE9958CABE67382BB371ADEA0F2DD178E7DFFE5532C426FC209DE3453080B6D",
+        "sha512": "b51c4d238fba68029a7555a73b25cbe2cd4e244e0dfe0ff4f770bda603e77955b1bfa9f0429181ab21147dce292b6877d4091b6fa1f1df3e0c5807f9e3319bb5",
+        "source": "https://cdn.modrinth.com/data/WKwQAwke/versions/ARljqOgf/libjf-26.4.1.jar",
+        "page": "https://modrinth.com/mod/libjf",
+        "author": "JFronny",
+        "requires": []
+    },
+    {
         "modId": "lithium",
         "filename": "lithium-fabric-0.27.1+mc26.4.jar",
         "bytes": 926695,
@@ -238,6 +268,20 @@
         "filename": "redfox-elytra-trinket-1.2.1-26.4.jar",
         "bytes": 13896,
         "sha256": "615CE24628D297A34F965335FF3DBF85B424A568F8560E21362FB2ED25D477A3"
+    },
+    {
+        "modId": "respackopts",
+        "version": "26.4.0",
+        "filename": "respackopts-26.4.0.jar",
+        "bytes": 964275,
+        "sha256": "315AA79F8BF2056E4E6B79B5859F586973497ABE7CB350ED4DF83BB8C7405314",
+        "sha512": "429854621a88bb12d96f3f5ce16359a98ef5e3db5c60daada10187512a5ffe45d3bc99fead9435776818c3399a5ce92233327fe7c3693db92748f6885bf2ab39",
+        "source": "https://cdn.modrinth.com/data/TiF5QWZY/versions/abmr5ZOu/respackopts-26.4.0.jar",
+        "page": "https://modrinth.com/mod/respackopts",
+        "author": "JFronny",
+        "requires": [
+            "libjf"
+        ]
     },
     {
         "modId": "shulkerboxtooltip",
@@ -286,6 +330,20 @@
         "filename": "sound-physics-remastered-fabric-1.5.5+26.4.1.jar",
         "bytes": 207097,
         "sha256": "C9D55B7042DACFE66311D18E91CCB5A699F5BE07F3629858B023143499C9324C"
+    },
+    {
+        "modId": "subtle_effects",
+        "version": "1.15.3",
+        "filename": "SubtleEffects-fabric-26.4-1.15.3.jar",
+        "bytes": 3545631,
+        "sha256": "325CF0CA402CF8F8C8FDC75C38B7900E21D700A511FF70F58613B1F726CACE9E",
+        "sha512": "15c7d28382f3f42c64c297bf6f52c84996fe618540471a0f90a2009fd0aae82a420d7c53e347cfc13e63dceaba2878f8828234097079d4d5bfa98c63eb777766",
+        "source": "https://cdn.modrinth.com/data/4q8UOK1d/versions/1TVQjuEK/SubtleEffects-fabric-26.4-1.15.3.jar",
+        "page": "https://modrinth.com/mod/subtle-effects",
+        "author": "MincraftEinstein",
+        "requires": [
+            "fzzy_config"
+        ]
     },
     {
         "modId": "supermartijn642configlib",
@@ -346,72 +404,5 @@
         "filename": "xaeroworldmap-fabric-26.4-1.47.5.jar",
         "bytes": 1479621,
         "sha256": "770EAAA46D997C56E6D6D1D0372940A89E7EDF9550ABFA0F8571213B491E9E58"
-    },
-    {
-        "modId": "fwa",
-        "filename": "fwa+26.4-1.3.19.jar",
-        "bytes": 227594,
-        "sha256": "2156B325B3411A673E2F287B96AECBDC5FB0E772B1B0AAA7BF3CA3E4D0314D86"
-    },
-    {
-        "modId": "punchy",
-        "filename": "punchy-3.2d-fabric-26.4-26.4.1.jar",
-        "bytes": 4536086,
-        "sha256": "70D7B040A0C1AF2A0A99EF9F66A024536EE78F3C12C16152031D098304C2C7E3",
-        "version": "3.2d",
-        "source": "https://cdn.modrinth.com/data/8aoMKplv/versions/oVHq59ki/punchy-3.2d-fabric-26.4-26.4.1.jar",
-        "sha512": "65c3b4257a9d89141a474ba06fe3f03d33a3fbd6348d6d1943c04972e12e47282c4e369e9901b411ce7d0d15b97daa64e1a3cfbe7b01037ec8bafc513dd2550f"
-    },
-    {
-        "modId": "subtle_effects",
-        "version": "1.15.3",
-        "filename": "SubtleEffects-fabric-26.4-1.15.3.jar",
-        "bytes": 3545631,
-        "sha256": "325CF0CA402CF8F8C8FDC75C38B7900E21D700A511FF70F58613B1F726CACE9E",
-        "sha512": "15c7d28382f3f42c64c297bf6f52c84996fe618540471a0f90a2009fd0aae82a420d7c53e347cfc13e63dceaba2878f8828234097079d4d5bfa98c63eb777766",
-        "source": "https://cdn.modrinth.com/data/4q8UOK1d/versions/1TVQjuEK/SubtleEffects-fabric-26.4-1.15.3.jar",
-        "page": "https://modrinth.com/mod/subtle-effects",
-        "author": "MincraftEinstein",
-        "requires": [
-            "fzzy_config"
-        ]
-    },
-    {
-        "modId": "fzzy_config",
-        "version": "0.7.7+26.4",
-        "filename": "fzzy_config-0.7.7+26.4.jar",
-        "bytes": 2377950,
-        "sha256": "C11E6374404A0BF852F8F01005D73151B50422AE6345C064D65B8D0E82CC9D09",
-        "sha512": "e4a0ca02fd66e6d6dd7b3ca518616fb3cf1bb2853d1d05b0d5af54ba05e90ea026947bb85da9017b2e078943ce0a39e2cf2574d48a7a2348f14d46f39ab6f0ef",
-        "source": "https://cdn.modrinth.com/data/hYykXjDp/versions/y3gu5Fw4/fzzy_config-0.7.7%2B26.4.jar",
-        "page": "https://modrinth.com/mod/fzzy-config",
-        "author": "fzzyhmstrs",
-        "requires": []
-    },
-    {
-        "modId": "respackopts",
-        "version": "26.4.0",
-        "filename": "respackopts-26.4.0.jar",
-        "bytes": 964275,
-        "sha256": "315AA79F8BF2056E4E6B79B5859F586973497ABE7CB350ED4DF83BB8C7405314",
-        "sha512": "429854621a88bb12d96f3f5ce16359a98ef5e3db5c60daada10187512a5ffe45d3bc99fead9435776818c3399a5ce92233327fe7c3693db92748f6885bf2ab39",
-        "source": "https://cdn.modrinth.com/data/TiF5QWZY/versions/abmr5ZOu/respackopts-26.4.0.jar",
-        "page": "https://modrinth.com/mod/respackopts",
-        "author": "JFronny",
-        "requires": [
-            "libjf"
-        ]
-    },
-    {
-        "modId": "libjf",
-        "version": "26.4.1",
-        "filename": "libjf-26.4.1.jar",
-        "bytes": 1747447,
-        "sha256": "9CE9958CABE67382BB371ADEA0F2DD178E7DFFE5532C426FC209DE3453080B6D",
-        "sha512": "b51c4d238fba68029a7555a73b25cbe2cd4e244e0dfe0ff4f770bda603e77955b1bfa9f0429181ab21147dce292b6877d4091b6fa1f1df3e0c5807f9e3319bb5",
-        "source": "https://cdn.modrinth.com/data/WKwQAwke/versions/ARljqOgf/libjf-26.4.1.jar",
-        "page": "https://modrinth.com/mod/libjf",
-        "author": "JFronny",
-        "requires": []
     }
 ]

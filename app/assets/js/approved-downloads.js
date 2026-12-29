@@ -5,9 +5,8 @@ const fs = require('node:fs')
 const path = require('node:path')
 const https = require('node:https')
 const { createHash, randomUUID } = require('node:crypto')
-const punchy = require('./punchy.json')
-const { mods, resourcePacks } = require('./visuals.json')
-const pins = new Map([punchy, ...mods].map(spec => [spec.modId, spec]))
+const { mods } = require('./visuals.json')
+const pins = new Map(mods.map(spec => [spec.modId, spec]))
 
 function matches(data, pin) {
     return data.length === pin.bytes &&
@@ -18,7 +17,7 @@ function matches(data, pin) {
 function download(pin) {
     return new Promise((resolve, reject) => {
         const req = https.get(pin.source, {
-            headers: { 'User-Agent': 'CreateLauncher/3.1.19 (https://github.com/sch8402/CreateLauncher)' }
+            headers: { 'User-Agent': 'CreateLauncher/3.1.20 (https://github.com/sch8402/CreateLauncher)' }
         }, res => {
             res.once('error', fail)
             res.once('aborted', () => fail(new Error('Interrupted transfer')))
@@ -121,7 +120,7 @@ async function fetchFiles(gameDir, specs) {
     const pending = specs.map(pin => {
         const key = path.resolve(cache, pin.sha256)
         if (!active.has(key)) {
-            const dir = path.join(gameDir, pin.packId ? 'resourcepacks' : 'mods')
+            const dir = path.join(gameDir, 'mods')
             const task = obtain(pin, dir, cache).finally(() => active.delete(key))
             active.set(key, task)
         }
@@ -130,11 +129,11 @@ async function fetchFiles(gameDir, specs) {
     const all = await Promise.allSettled(pending)
     const missing = specs.filter((p, i) => all[i].status === 'rejected' || !matches(all[i].value, p))
     if (missing.length) throw required(missing.map(p => p.filename))
-    return new Map(specs.map((p, i) => [p.modId || p.packId, all[i].value]))
+    return new Map(specs.map((p, i) => [p.modId, all[i].value]))
 }
 
 function preload(gameDir) {
-    return fetchFiles(gameDir, [...pins.values(), ...resourcePacks])
+    return fetchFiles(gameDir, [...pins.values()])
 }
 
 async function resolveMods(requested, dir, preloaded) {
@@ -154,4 +153,5 @@ async function resolveMods(requested, dir, preloaded) {
     return resolved
 }
 
-module.exports = { resolveMods, localCopy, preload, fetchFiles, required, resourcePacks, matches }
+module.exports = { resolveMods, localCopy, preload, fetchFiles, required, matches }
+

@@ -51,6 +51,18 @@ class CrashTests(unittest.TestCase):
             data = dict(self.data, version=version, related=[dict(id=mod, version=mod_version)])
             self.assertEqual(cr.valid(data, data["at"]), expected)
 
+    def test_release_320(self):
+        self.assertNotIn('punchy', cr.CATALOG)
+        self.assertNotIn('craftguide_ko', cr.CATALOG)
+        for mod in ('fwa','subtle_effects','respackopts','libjf','fzzy_config','create_lantern'):
+            self.assertEqual(cr.CATALOG[mod], cr.CATALOG_319[mod])
+        for catalog, version in ((cr.CATALOG,'3.1.20'),(cr.CATALOG_319,'3.1.19')):
+            for key in ('create_server_guide','punchy','create_frames','fwa','subtle_effects'):
+                for old in [cr.CATALOG_319, cr.CATALOG]:
+                    if key not in old: continue
+                    sample=dict(self.data,version=version,related=[dict(id=key,version=old[key])])
+                    self.assertEqual(cr.valid(sample,sample['at']),catalog.get(key)==old[key],(version,key))
+        
     def test_animations_319(self):
         pair = [dict(id='punchy', version='3.2d'), dict(id='fwa', version='1.3.19')]
         for version, mods, expected in [('3.1.19', pair, True), ('3.1.18', pair[:1], False),
@@ -62,9 +74,9 @@ class CrashTests(unittest.TestCase):
 
     def test_visual_effects_319(self):
         for mod in ('subtle_effects', 'fzzy_config', 'respackopts', 'libjf'):
-            for version, mod_version, expected in [('3.1.19', cr.CATALOG[mod], True),
+            for version, mod_version, expected in [('3.1.19', cr.CATALOG_319[mod], True),
                                                    ('3.1.19', '0.0.0', False),
-                                                   ('3.1.18', cr.CATALOG[mod], False)]:
+                                                   ('3.1.18', cr.CATALOG_319[mod], False)]:
                 sample = dict(self.data, version=version, related=[dict(id=mod, version=mod_version)])
                 self.assertEqual(cr.valid(sample, sample['at']), expected)
         self.assertNotIn('drigo', cr.CATALOG)
@@ -72,7 +84,7 @@ class CrashTests(unittest.TestCase):
 
     def test_content_319(self):
         for mid in ('create_companion','create_server_guide','wildevents','vanillaraid','vanillareforge'):
-            old, current = cr.CATALOG_318[mid], cr.CATALOG[mid]
+            old, current = cr.CATALOG_318[mid], cr.CATALOG_319[mid]
             self.assertNotEqual(old,current)
             for version,v,ok in [('3.1.18',old,True),('3.1.19',current,True),('3.1.18',current,False),('3.1.19',old,False)]:
                 sample=dict(self.data,version=version,related=[dict(id=mid,version=v)])

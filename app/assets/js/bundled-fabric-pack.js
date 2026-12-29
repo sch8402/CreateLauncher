@@ -4,6 +4,7 @@ const { createHash } = require('crypto')
 const AdmZip = require('adm-zip')
 const { parseFabricMetadata } = require('./fabric-metadata')
 
+const legacy = require('./retire-319')
 const bundle = path.join(__dirname, '..', 'managed-mods')
 
 // Exact 3.1.15 builds and the local map preview. Back them up before replacement.
@@ -15,6 +16,7 @@ const previousPayloads = new Map([
 ])
 
 const legacyHashes = new Set([
+    '8346845DB4D2FA580D7A26FD959C29C883BD765795A5B3303F81BCE745E6C1D4', // 3.1.19 create_server_guide
     'C0FA0E42EDE10E63AF37DD1E8EFF027306CF83E7F76206415F9F7D512E8FCB67', // 3.1.18 create_companion
     '2120A0F1C0080EA7F830D4DFE652F92DD813CFC6F53ABD3C51BA07BAFA1E5F6A', // 3.1.18 create_server_guide
     'D44A149731D25F718E504226C95A83986BD6C293110124EAF13C9DC1EC3C6C3D', // 3.1.18 vanillaraid
@@ -230,7 +232,7 @@ function prepareBundledFabricPack(gameDir, preloaded) {
         if (!item.source) verify(path.join(bundle, item.filename), item)
     }
     if (!remote.length) return installPack(mods, state, pack)
-    const { resolveMods } = require('./punchy')
+    const { resolveMods } = require('./approved-downloads')
     return resolveMods(pack, mods, preloaded).then(data => {
         installPack(mods, state, pack, data)
         return new Set(pack.map(row => row.modId))
@@ -242,8 +244,9 @@ function installPack(mods, state, requested, downloads) {
     const installedManifest = path.join(state, 'installed.json')
     const pack = requested
     const unavailable = pack.filter(row => row.source && !downloads?.has(row.modId))
-    if (unavailable.length) throw require('./punchy').required(unavailable.map(row => row.filename))
+    if (unavailable.length) throw require('./approved-downloads').required(unavailable.map(row => row.filename))
     const previous = readInstalledManifest(installedManifest)
+    const proof = legacy.remember(state, previous)
 
     const previouslyManaged = (row, sha256) =>
         previous.some(item =>
@@ -260,7 +263,7 @@ function installPack(mods, state, requested, downloads) {
             const tracked = expected && previous.some(r => r.filename === filename && r.modId === expected.modId)
             let id
             try { id = modId(file) } catch (err) {
-                if (!tracked || !fs.lstatSync(file).isFile()) throw require('./punchy').required([filename], 'conflict')
+                if (!tracked || !fs.lstatSync(file).isFile()) throw require('./approved-downloads').required([filename], 'conflict')
             }
             // A damaged known JAR is backed up in the same transaction as the replacement.
             if (tracked && !id) return { filename, modId: expected.modId, file, repair: true }
@@ -294,7 +297,7 @@ function installPack(mods, state, requested, downloads) {
                 !legacyHashes.has(sha256) &&
                 previousPayloads.get(row.modId) !== sha256 &&
                 !previouslyManaged(row, sha256)) {
-                throw require('./punchy').required([row.filename], 'conflict')
+                throw require('./approved-downloads').required([row.filename], 'conflict')
             }
 
             remove.push({ filename: row.filename, sha256 })
@@ -305,7 +308,7 @@ function installPack(mods, state, requested, downloads) {
 
             if (fs.existsSync(destination) &&
                 !remove.some(row => row.filename === item.filename)) {
-                throw require('./punchy').required([item.filename], 'conflict')
+                throw require('./approved-downloads').required([item.filename], 'conflict')
             }
 
             install.push(item)
@@ -324,7 +327,8 @@ function installPack(mods, state, requested, downloads) {
             sha256 === '04DF2075B67AE87EAC5D2068837B5CFB465004B0A904A2692A7D2DA19D702C48'
         const bundledFaces = row.modId === 'create_skin_faces' &&
             sha256 === '78E0AE83AC3D6E17451F6C1018ADC65266AC555CD523379494B4C46B42638E5F'
-        if (retiredHeads || bundledFaces || previouslyManaged(row, sha256)) {
+        const retired = row.modId === 'punchy' ? legacy.isRetiredMod(row, sha256, proof) : previouslyManaged(row, sha256)
+        if (retiredHeads || bundledFaces || retired) {
             remove.push({
                 filename: row.filename,
                 sha256

@@ -53,37 +53,6 @@
       "requires": []
     }
   ],
-  "resourcePacks": [
-    {
-      "packId": "drigo",
-      "version": "1.1.0",
-      "filename": "Drigo 3D Lantern's x Punchy.zip",
-      "bytes": 5841542,
-      "sha256": "779AF72745F9124FB91219FC0E03866CC1E8497B5457B5772F432B8B279487DB",
-      "sha512": "b8b9db7bf5d4bbdc9223f5e93dd73d61c0eca30b2b509e656dd2b57a2b7f42505c3cb1da7cf84d2935fd5affb786f2de85254c17cad9fe6ad883109e7bfd1791",
-      "source": "https://cdn.modrinth.com/data/X4S78Ho4/versions/QOcINZ2E/Drigo%203D%20Lantern%27s%20x%20Punchy.zip",
-      "page": "https://modrinth.com/resourcepack/drigo-3d-lanterns-x-punchy",
-      "author": "Drigo",
-      "requires": [
-        "punchy"
-      ]
-    },
-    {
-      "packId": "punched_backpacks",
-      "version": "3.1",
-      "filename": "Punched Backpacks.zip",
-      "bytes": 53719,
-      "sha256": "B262126DFA415A8D58DC2D6579B847ECD0469D09B90569AED3554986A35A8651",
-      "sha512": "62cdae5f9643ba6f7c51bc8f1f3f79859e0e8f36e9dbaed210ff9b3c1bea08a28cff0b7e98eabf809c8fc98c7d1104408284b7b02c47b3d171b6086ed6d104a9",
-      "source": "https://cdn.modrinth.com/data/iiYyIJ4U/versions/dBwTk37u/Punched%20Backpacks.zip",
-      "page": "https://modrinth.com/resourcepack/punched-backpacks",
-      "author": "Mattelo01",
-      "requires": [
-        "punchy",
-        "respackopts",
-        "libjf",
-        "sophisticatedbackpacks"
-      ]
-    }
-  ]
+  "resourcePacks": []
 }
+

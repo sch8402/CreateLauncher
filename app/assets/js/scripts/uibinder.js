@@ -70,7 +70,7 @@ async function showMainUI(data){
     if (ConfigManager.getSelectedServer() === 'create-26.4') {
         const profile = require('./assets/js/launchprofiles')
         const target = profile.gameDirectory(ConfigManager.getInstanceDirectory(), 'create-26.4', true)
-        void require('./assets/js/punchy').preload(target).catch(() => {
+        void require('./assets/js/approved-downloads').preload(target).catch(() => {
             console.warn('[Create] Some downloads need another attempt on PLAY.')
         })
     }

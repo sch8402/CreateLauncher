@@ -10,6 +10,7 @@ const os                    = require('os')
 const path                  = require('path')
 
 const { machineArguments } = require('./machine-gate')
+const { frameOptions } = require('./frame-memory')
 const ConfigManager            = require('./configmanager')
 const { gameDirectory, fabricLibraries } = require('./launchprofiles')
 const { AZURE_CLIENT_ID }      = require('./ipcconstants')
@@ -535,7 +536,9 @@ class ProcessBuilder {
         }
         args.push('-Xmx' + ConfigManager.getMaxRAM(this.server.rawServer.id))
         args.push('-Xms' + ConfigManager.getMinRAM(this.server.rawServer.id))
-        args = args.concat(ConfigManager.getJVMOptions(this.server.rawServer.id))
+        const serverId = this.server.rawServer.id
+        args = args.concat(frameOptions(ConfigManager.getJVMOptions(serverId), serverId,
+            this.useFabricProfile, ConfigManager.getJavaExecutable(serverId)))
 
         if(this.useFabricProfile && this.allowServerConnect && this.server.hostname &&
             this.vanillaManifest.id === '26.3'){

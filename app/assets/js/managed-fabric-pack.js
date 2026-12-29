@@ -12,7 +12,9 @@ async function prepareManagedFabricPack(gameDir, server) {
     }
 
     // A partial download cannot change the existing working set or start a JVM.
-    const preloaded = await require('./punchy').preload(gameDir)
+    require('./retire-319').validate(gameDir)
+    const hadOptions = fs.existsSync(path.join(gameDir, 'options.txt'))
+    const preloaded = await require('./approved-downloads').preload(gameDir)
     checkGameStopped()
     const installed = await prepareBundledFabricPack(gameDir, preloaded)
 
@@ -23,7 +25,7 @@ async function prepareManagedFabricPack(gameDir, server) {
         errorOnExist: false
     })
 
-    await require('./visual-packs').preparePacks(gameDir, installed, checkGameStopped, preloaded)
+    await require('./visual-packs').preparePacks(gameDir, installed, checkGameStopped, hadOptions)
 
     const font = path.join(gameDir, 'fonts', 'galmuri11.ttf')
     const config = path.join(gameDir, 'config', 'ModernUI', 'client.toml')
