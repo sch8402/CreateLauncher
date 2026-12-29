@@ -26,6 +26,8 @@ async function prepareManagedFabricPack(gameDir, server) {
     })
 
     await require('./visual-packs').preparePacks(gameDir, installed, checkGameStopped, hadOptions)
+    checkGameStopped()
+    require('./splash-settings').ensureSplashSetting(gameDir)
 
     const font = path.join(gameDir, 'fonts', 'galmuri11.ttf')
     const config = path.join(gameDir, 'config', 'ModernUI', 'client.toml')

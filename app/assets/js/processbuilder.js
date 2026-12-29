@@ -161,9 +161,10 @@ class ProcessBuilder {
             args = args.concat(this.constructModList(modObj.fMods))
         }
 
+        let diagnosticRun
         if (this.useFabricProfile && this.server.rawServer.id === 'create-26.4') {
             try {
-                require('./crash-report').reporter().prepare(args, tempNativePath)
+                diagnosticRun = require('./crash-report').reporter().prepare(args, tempNativePath)
             } catch {
                 logger.warn('Optional crash diagnostics unavailable')
             }
@@ -199,7 +200,7 @@ class ProcessBuilder {
         }
         // Keep crash reporting independent of game startup and launcher visibility.
         try {
-            require('./crash-report').reporter().watch(child, this, ConfigManager.getMaxRAM(this.server.rawServer.id))
+            require('./crash-report').reporter().watch(child, this, ConfigManager.getMaxRAM(this.server.rawServer.id), diagnosticRun)
         } catch {
             logger.warn('Crash reporting unavailable')
         }

@@ -8,7 +8,10 @@
 #crashConsent button{flex:1;border:1px solid #ad8856;background:#f6e9ce;color:#48351f;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;padding:12px 6px}
 #crashConsent #crashAllow{background:#285e49;color:#fff8e4;border-color:#285e49}
 #crashConsent button:hover{filter:brightness(1.1)}
-#crashConsent button:focus-visible,#crashDetailsButton:focus-visible{outline:2px solid #9a581e;outline-offset:3px}
+#crashNotice:focus-visible,#crashConsent button:focus-visible,#crashDetailsButton:focus-visible{outline:2px solid #9a581e;outline-offset:3px}
 #crashDetailsButton{align-self:flex-start;font:inherit;font-size:12px;text-decoration:underline;border:none;background:none;color:inherit;padding:5px 0;cursor:pointer}
 #crashSaveMessage{font-size:12px}
 
+
+#landingContainer .guild-footer #crashNotice{order:2;padding:3px 6px;border:0;background:transparent;font:inherit;font-size:11px;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#crashConsent .crashActions{margin-bottom:0}

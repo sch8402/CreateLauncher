@@ -12,9 +12,9 @@ const pid = 2147483646
 const now = Date.now()
 const session = {dir,pid,start:now-10000}
 const file = path.join(dir,'hs_err_pid'+pid+'.log')
-const marker = path.join(dir,'crash-session-v2.json')
+const marker = path.join(dir,'crash-session-v3.json')
 const opts = path.join(dir,'options.txt')
-const user = {gameDir:dir,authUser:{displayName:'TestOnly'},launcherVersion:'3.1.14'}
+const user = {gameDir:dir,authUser:{displayName:'TestOnly'},launcherVersion:require('../../package.json').version,server:{rawServer:{id:'create-26.4'}},useFabricProfile:true}
 const log = path.join(dir,'logs','launcher-startup.log')
 const receipt = []
 const reporter = createReporter(dir,async data => {receipt.push(data);return true})
@@ -108,8 +108,8 @@ async function run(){
     assert.equal(read(),undefined)
     fs.unlinkSync(path.join(dir,'alternate-file'))
     assert(!describe({reason:'native'},'other').allowGL)
-    for (const choice of [null,false,true]) {
-        if (choice!==null) reporter.setChoice(choice)
+    for (const choice of [false,true]) {
+        user.useFabricProfile = choice === true
         const child=launch()
         fresh(header+'\n'+radar)
         child.emit('close',1)
@@ -150,6 +150,6 @@ async function run(){
     assert.deepEqual({...receipt[1],at:0},{...receipt[2],at:0})
     assert(!JSON.stringify(receipt).match(/PRIVATE|Bearer|192\.168\.|C:\\|nvoglv|ecef70|RadarIcon|VulkanRenderPass|localNative|nv_vk_|hs_err|2147483646|NVIDIA|이 PC/))
     assert.equal(fs.readFileSync(opts,'utf8'),'preferredGraphicsBackend:"vulkan"\r\nmaxFps:125\r\n')
-    console.log('Local JVM checks passed: identity, frame boundaries, consent, detached, UI, graphics unchanged and identical payload.')
+    console.log('Local JVM checks passed: identity, frame boundaries, profile restriction, detached, UI, graphics unchanged and identical payload.')
 }
 run().finally(()=>fs.rmSync(dir,{recursive:true,force:true}))

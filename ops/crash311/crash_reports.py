@@ -1,10 +1,11 @@
-"""Validate consented diagnostics from supported Create Launcher versions."""
+"""Validate bounded diagnostics from supported Create Launcher versions."""
 import json
 import re
 import sqlite3
 import time
 import threading
 from contextlib import closing
+from diagnostic_file import valid_file, make_file, overview
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -12,6 +13,7 @@ DB = ROOT / "create-api" / "crash-reports.sqlite3"
 CACHE = ROOT / "create-server" / "usercache.json"
 CATALOG = json.loads(Path(__file__).with_name("crash-mods.json").read_text("utf-8"))
 # Preserve the exact diagnostic allowlists of older clients.
+CATALOG_320 = {**CATALOG, "create_server_guide":"1.1.20"}
 CATALOG_319 = json.loads(Path(__file__).with_name("crash-mods-319.json").read_text("utf-8"))
 CATALOG_318 = json.loads(Path(__file__).with_name("crash-mods-318.json").read_text("utf-8"))
 CATALOG_317 = {k: v for k, v in CATALOG_318.items() if k not in ("create_food_compat", "create_flywheel_vulkan")}
@@ -82,7 +84,9 @@ def valid_details(d):
 
 
 def valid(data, now):
-    if not isinstance(data, dict) or set(data) not in (FIELDS, FIELDS | {"details"}):
+    if not isinstance(data, dict) or set(data) not in (FIELDS, FIELDS | {"details"}, FIELDS | {"details","diagnostic"}):
+        return False
+    if "diagnostic" in data and (data["version"]!="3.1.21" or not valid_file(data["diagnostic"])):
         return False
     if "details" in data and not valid_details(data["details"]):
         return False
@@ -98,7 +102,7 @@ def valid(data, now):
         return False
     catalog = {"3.1.11": CATALOG_311, "3.1.12": CATALOG_312, "3.1.13": CATALOG_313,
                "3.1.16": CATALOG_316, "3.1.17": CATALOG_317, "3.1.18": CATALOG_318, "3.1.19": CATALOG_319,
-               "3.1.20": CATALOG}.get(data["version"], CATALOG_315)
+               "3.1.20": CATALOG_320, "3.1.21": CATALOG}.get(data["version"], CATALOG_315)
     items = data["related"]
     return (isinstance(items, list) and len(items) <= 3 and
             all(isinstance(item, dict) and set(item) == {"id", "version"}
@@ -146,7 +150,7 @@ def receive(handler):
         return handler.reply(415, {"ok": False})
     try:
         size = int(handler.headers.get("Content-Length", "0"))
-        if size <= 0 or size > 4096 or handler.headers.get("Transfer-Encoding"):
+        if size <= 0 or size > 20480 or handler.headers.get("Transfer-Encoding"):
             return handler.reply(413, {"ok": False})
         raw = handler.rfile.read(size)
         if len(raw) != size:
@@ -158,7 +162,9 @@ def receive(handler):
         status = store(data)
     except (OSError, ValueError, sqlite3.Error, TypeError):
         status = 503
-    return handler.reply(status, {"ok": status in (200, 201)})
+    # A duplicate must never claim a second diagnostic was stored.
+    attached = status == 201 and "diagnostic" in data
+    return handler.reply(status, {"ok": status in (200, 201), "diagnostic": attached})
 
 
 def reports():
@@ -167,10 +173,14 @@ def reports():
     with closing(sqlite3.connect(DB.as_uri()+"?mode=ro", uri=True, timeout=1)) as db:
         if not db.execute("SELECT 1 FROM sqlite_master WHERE name='crashes'").fetchone():
             return []
-        rows = db.execute("""SELECT body FROM crashes ORDER BY stamp DESC LIMIT ?""", (LIMIT,))
+        rows = db.execute("""SELECT rowid,body FROM crashes ORDER BY stamp DESC LIMIT ?""", (LIMIT,))
         result = []
-        for (body,) in rows:
+        for key, body in rows:
             item = json.loads(body)
+            doc=item.pop("diagnostic",None)
+            if doc and valid_file(doc):
+                item["record"]=str(key)+"-"+str(item["at"])
+                item["finding"]=overview(doc)
             item["summary"] = REASONS[item["reason"]]
             item["phase"] = STAGES[item["stage"]]
             result.append(item)
@@ -178,13 +188,37 @@ def reports():
 
 
 def install_admin(app):
-    from flask import jsonify, session
+    from flask import jsonify, session, make_response
+
+    def private(data,status=200):
+        response=make_response(jsonify(data),status)
+        response.headers["Cache-Control"]="private, no-store"
+        response.headers["X-Content-Type-Options"]="nosniff"
+        return response
+
+    @app.get("/api/crash-reports/<int:record>-<int:stamp>/diagnostic")
+    def crash_report_file(record, stamp):
+        if not session.get("authenticated"):
+            return private({"error":"로그인이 필요합니다."},401)
+        if not DB.is_file() or max(record,stamp)>2**63-1:
+            return private({"error":"해당 진단 파일이 없습니다."},404)
+        try:
+            with closing(sqlite3.connect(DB.as_uri()+"?mode=ro", uri=True, timeout=1)) as db:
+                row=db.execute("SELECT body FROM crashes WHERE rowid=? AND stamp=?",(record,stamp)).fetchone()
+            item=json.loads(row[0]) if row else None
+            if not item or "diagnostic" not in item or not valid(item,item["at"]):
+                return private({"error":"해당 진단 파일이 없습니다."},404)
+            item["summary"]=REASONS[item["reason"]]
+            item["phase"]=STAGES[item["stage"]]
+            return private(make_file(item))
+        except (OSError, ValueError, KeyError, TypeError, sqlite3.Error):
+            return private({"error":"진단 파일을 읽지 못했습니다."},503)
 
     @app.get("/api/crash-reports")
     def crash_reports_list():
         if not session.get("authenticated"):
             return jsonify(error="로그인이 필요합니다."), 401
         try:
-            return jsonify(reports=reports())
+            return private({"reports":reports()})
         except (OSError, ValueError, KeyError, sqlite3.Error):
             return jsonify(error="크래시 기록을 읽을 수 없습니다."), 503

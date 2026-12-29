@@ -4,10 +4,12 @@ const path = require('node:path')
 const https = require('node:https')
 const { details } = require('./crash-diagnostics')
 const { readLocalNative } = require('./crash-native-local')
+const { activity, parseTrace } = require('./crash-file')
 const mods = require('./crash-mods.json')
 const endpoint = 'https://sch8402.duckdns.org/create-api/v1/offline/reports/crash'
 const week = 7 * 86400000
 const knownFrames = [
+    ['einstein.subtle_effects.', 'subtle_effects'],
     ['xaero.map.', 'xaeroworldmap'], ['xaero.common.', 'xaerominimap'],
     ['com.simibubi.create.', 'create'], ['com.vanillaraid.', 'vanillaraid'],
     ['net.p3pp3rf1y.sophisticatedbackpacks.', 'sophisticatedbackpacks'],
@@ -70,11 +72,13 @@ function findCrash(session, abnormal, evidence) {
     const folder = path.join(dir, 'crash-reports')
     let file, at = 0
     try {
+        if (!fs.lstatSync(folder).isDirectory()) throw new Error('Invalid report directory')
         for (const name of fs.readdirSync(folder)) {
             if (!/^crash-\d{4}-\d\d-\d\d_\d\d\.\d\d\.\d\d-client\.txt$/.test(name)) continue
             const candidate = path.join(folder, name)
             const stat = fs.lstatSync(candidate)
-            if (stat.isFile() && stat.mtimeMs >= start && stat.mtimeMs > at) {
+            if (stat.isFile() && stat.nlink === 1 && stat.mtimeMs >= start &&
+                stat.mtimeMs <= Date.now()+5000 && stat.mtimeMs > at) {
                 file = candidate
                 at = Math.trunc(stat.mtimeMs)
             }
@@ -86,7 +90,14 @@ function findCrash(session, abnormal, evidence) {
             evidence.source = 'Minecraft 크래시 보고서'
             const full = Buffer.byteLength(text) >= 512 * 1024
                 ? text + '\n' + readPart(file, start, true) : text
-            return enrich(session, { ...diagnose(text), at }, full)
+            const context = activity(full,session.run,start,at)
+            const info = enrich(session, { ...diagnose(text), at }, full)
+            if (context.skip) evidence.skip = true
+            else if (session.managed) {
+                const trace = parseTrace(text,context.state)
+                if (trace) info.diagnostic = trace
+            }
+            return info
         }
     }
     if (!abnormal) return null
@@ -126,8 +137,15 @@ function upload(payload, signal) {
                 if (content.length > 2048) { resolve(false); res.destroy() }
             })
             res.on('end', () => {
-                try { resolve([200,201].includes(res.statusCode) && JSON.parse(content).ok === true) }
-                catch { resolve(false) }
+                if (payload.diagnostic && [400,413].includes(res.statusCode) && !signal.aborted) {
+                    const {diagnostic, ...summary} = payload
+                    return resolve(upload(summary,signal).then(ok => ok ? 'summary' : false))
+                }
+                try {
+                    const receipt = JSON.parse(content)
+                    if (![200,201].includes(res.statusCode) || receipt.ok !== true) return resolve(false)
+                    resolve(payload.diagnostic && receipt.diagnostic !== true ? 'summary' : true)
+                } catch { resolve(false) }
             })
         })
         request.on('error', () => resolve(false))
@@ -137,34 +155,22 @@ function upload(payload, signal) {
 }
 
 function createReporter(home, send = upload) {
-    const pref = path.join(home, 'crash-consent-v2.json')
-    const marker = path.join(home, 'crash-session-v2.json')
-    let pending
+    // Ignore consent and pending-session files from earlier editions. Never upload past runs.
+    const marker = path.join(home, 'crash-session-v3.json')
     const read = file => { try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return null } }
-    function choice() {
-        const value = read(pref)
-        if (typeof value === 'boolean') return value
-        // Preserve a previous refusal. An old opt-in cannot authorize more fields.
-        return read(path.join(home, 'crash-consent-v1.json')) === false ? false : null
-    }
     const clear = () => fs.rmSync(marker, { force: true })
-    function setChoice(value) {
-        if (typeof value !== 'boolean') throw Error('Invalid consent')
-        pending?.abort()
-        fs.writeFileSync(pref, JSON.stringify(value), { mode: 0o600 })
-        clear()
-    }
-    // Diagnosis is local. Consent controls only the extra probe and the network request.
     function finish(session, abnormal, code) {
         if (!session || !Number.isSafeInteger(session.start) || Date.now()-session.start > week) return null
-        const marked = read(marker)?.start === session.start
-        const permitted = marked && choice() === true && session.name &&
+        const latest = read(marker)
+        const marked = latest?.start === session.start && latest?.pid === session.pid && latest?.run === session.run
+        const permitted = marked && session.managed === true && session.start <= Date.now() &&
+            session.version === require('../../../package.json').version && session.name &&
             /^[a-zA-Z0-9_]{1,16}$/.test(session.name) && /^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(session.version)
         if (marked) clear()
         const evidence = {}
         let info
         try { info = findCrash(session, abnormal, evidence) } catch { /* unreadable or incomplete */ }
-        // Keep the local JVM finding entirely outside the consent-controlled payload.
+        // Keep the local JVM finding entirely outside the automatic summary.
         // The detached resume path has no exit code. A fresh PID-matched fatal file is required.
         const localNative = (abnormal || code === undefined) &&
             (!info || info.reason === 'native' || info.reason === 'unknown') ? readLocalNative(session) : undefined
@@ -174,14 +180,16 @@ function createReporter(home, send = upload) {
             result.localNative = localNative
             result.source = 'Java 오류 기록 · 이 PC에서만 분석'
         }
-        if (!info || !permitted) return result
+        if (!info || !permitted || evidence.skip) return result
         const memory = Number.isInteger(session.memory) && session.memory > 0 && session.memory <= 262144
             ? session.memory : null
         const payload = { name: session.name, version: session.version, memory, ...info }
-        pending = new AbortController()
-        const signal = AbortSignal.any([pending.signal, AbortSignal.timeout(9000)])
+        const signal = AbortSignal.timeout(9000)
         try {
-            result.delivery = Promise.resolve(send(payload, signal)).then(ok => ok === true && !signal.aborted, () => false)
+            result.delivery = Promise.resolve(send(payload, signal)).then(ok => {
+                result.fileSent = ok === true && !!payload.diagnostic && !signal.aborted
+                return (ok === true || ok === 'summary') && !signal.aborted
+            }, () => false)
         } catch { result.delivery = Promise.resolve(false) }
         return result
     }
@@ -201,17 +209,21 @@ function createReporter(home, send = upload) {
     }
 
     function prepare(args, directory) {
-        if (choice() !== true || args.some(arg => String(arg).startsWith('-Dfabric.addMods='))) return
+        if (args.some(arg => String(arg).startsWith('-Dfabric.addMods='))) return
         const jar = path.join(directory, 'create-diagnostics.jar')
         fs.mkdirSync(directory, {recursive:true})
         fs.writeFileSync(jar, fs.readFileSync(path.join(__dirname, 'create-diagnostics.jar')), {flag:'wx'})
-        args.unshift('-Dfabric.addMods=' + jar)
+        const run = require('node:crypto').randomBytes(16).toString('hex')
+        args.unshift('-Dfabric.addMods=' + jar, '-Dcreate.diagnostics.run=' + run)
+        return run
     }
-    function watch(child, builder, ram) {
+    function watch(child, builder, ram, run) {
         if (!child.pid) return
         const session = {start:Date.now(), pid:child.pid, dir:builder.gameDir}
-        const enabled = choice() === true
+        const enabled = builder.useFabricProfile === true && builder.server?.rawServer?.id === 'create-26.4'
         if (enabled) {
+            session.managed = true
+            session.run = run
             const units = /^(\d+)([MG])$/i.exec(ram)
             session.name = builder.authUser.displayName.trim()
             session.version = builder.launcherVersion
@@ -227,7 +239,7 @@ function createReporter(home, send = upload) {
         })
     }
 
-    return { choice, setChoice, prepare, watch, resume }
+    return { prepare, watch, resume }
 }
 let singleton
 function reporter() {

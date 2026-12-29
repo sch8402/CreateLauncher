@@ -16,3 +16,8 @@
 #crash-table .crash-more pre{background:#0b121a;border-radius:6px;padding:12px 16px;max-height:225px;overflow:auto;color:#d3eadc}
 #crash-table button{white-space:nowrap}
 #crash-table button[aria-expanded=true]{color:#68dfa2;border-color:#68dfa2}
+#crash-table .crash-more{overflow-wrap:anywhere}
+#crash-table .crash-file{margin:6px 0 12px}
+#crash-table .crash-file button{margin:10px 0}
+#crash-table .crash-file summary{color:#9ed5ff;cursor:pointer}
+#crash-table .crash-file pre{white-space:pre-wrap;max-height:330px;overflow-wrap:anywhere;line-height:1.55}

@@ -2,10 +2,10 @@
 import json, pathlib, subprocess, sys, tempfile, zipfile
 here=pathlib.Path(__file__).resolve().parent
 with tempfile.TemporaryDirectory() as tmp:
-    subprocess.run(['javac','-proc:none','--release','25','-cp',str(pathlib.Path(sys.argv[1])/'*'),
+    subprocess.run(['javac','-proc:none','-encoding','UTF-8','--release','25','-cp',str(pathlib.Path(sys.argv[1])/'*'),
                     '-d',tmp,*map(str,sorted(here.glob('*.java')))],check=True)
     files={
-        'fabric.mod.json':json.dumps(dict(schemaVersion=1,id='create_diagnostics',version='1.0.0',
+        'fabric.mod.json':json.dumps(dict(schemaVersion=1,id='create_diagnostics',version='1.1.0',
             environment='client',name='Create Crash Diagnostics',mixins=['create_diagnostics.mixins.json'],
             depends={'minecraft':'26.4'})).encode(),
         'create_diagnostics.mixins.json':json.dumps({'required':False,'package':'create.diagnostics.mixin',

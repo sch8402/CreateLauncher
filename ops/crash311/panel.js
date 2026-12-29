@@ -54,6 +54,68 @@ function installCrashPanel() {
       };
       field('발생 장소',locationText(d.position)+(hits ? ' · 주변 '+hits+'건 (현재 보고 포함)' : ''));
       field('열린 화면',screens[d.screen]);
+      if (record.record && record.finding) {
+        const finding=record.finding;
+        field('확인된 예외',finding.exception);
+        field('오류 내용',finding.message);
+        field('오류 지점',finding.fault);
+        const box=document.createElement('section');
+        box.className='crash-file';
+        cell.appendChild(box);
+        const endpoint='api/crash-reports/'+record.record+'/diagnostic';
+        const loadFile=async()=>{
+          box.textContent='진단 파일을 불러오는 중입니다.';
+          try {
+            const file=await adminFetch(endpoint);
+            const line=(label,value)=>{
+              const div=document.createElement('div');
+              const strong=document.createElement('strong');
+              strong.textContent=label;
+              div.append(strong,document.createTextNode(value));
+              box.appendChild(div);
+            };
+            box.replaceChildren();
+            line('직전 5초',file.state);
+            line('원인 추정',file.hint);
+            const details=document.createElement('details');
+            const summary=document.createElement('summary');
+            summary.textContent='예외와 호출 경로 보기';
+            const preview=document.createElement('pre');
+            preview.textContent=file.text;
+            details.append(summary,preview);
+            const download=document.createElement('button');
+            download.type='button';
+            download.textContent='크래시 진단 파일 저장 (.txt)';
+            download.onclick=async()=>{
+              download.disabled=true;
+              try {
+                const copy=await adminFetch(endpoint);
+                const blob=new Blob(['\uFEFF',copy.text],{type:'text/plain;charset=utf-8'});
+                const url=URL.createObjectURL(blob);
+                const link=document.createElement('a');
+                link.href=url;
+                link.download=copy.name;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                setTimeout(()=>URL.revokeObjectURL(url),2000);
+                download.textContent='진단 파일 다시 저장 (.txt)';
+              } catch { download.textContent='저장 실패 · 다시 시도'; }
+              finally { download.disabled=false; }
+            };
+            box.append(download,details);
+          } catch {
+            const retry=document.createElement('button');
+            retry.type='button';
+            retry.textContent='진단 파일을 읽지 못했습니다 · 다시 시도';
+            retry.onclick=loadFile;
+            box.replaceChildren(retry);
+          }
+        };
+        loadFile();
+      } else {
+        field('진단 파일','요약만 접수된 기록입니다.');
+      }
       field('그래픽',[d.gpu||'GPU 미확인',d.backend||'API 미확인','드라이버 '+(d.driver||'미확인')].join(' · '));
       const f=d.frames;
       field('직전 30초 렌더링', f ? '완료 프레임 최장 '+f[0]+'ms · 100ms 이상 '+f[1]+'회'+
@@ -87,7 +149,7 @@ function installCrashPanel() {
     const match = name.value.trim().toLowerCase();
     const rows = reports.filter(r => r.name.toLowerCase().includes(match) &&
       (!type.value || type.value === r.reason));
-    const key = r => r.reason + '/' + r.stage;
+    const key = r => r.finding?.signature || (r.reason + '/' + r.stage);
     const counts = new Map();
     rows.forEach(r => counts.set(key(r), (counts.get(key(r)) || 0) + 1));
     const body = el('crash-rows');
@@ -106,7 +168,7 @@ function installCrashPanel() {
       cell(clock.format(new Date(r.at)));
       cell(r.name, r.details?.position ? locationText(r.details.position) : '');
       cell(r.summary, r.phase);
-      cell(counts.get(key(r)) + '건');
+      cell(counts.get(key(r)) + '건',r.finding?.signature ? '호출 경로 일치' : '유형만 일치');
       cell(r.related.map(m => m.id + ' ' + m.version).join('\n') || '미확인');
       cell(r.version, r.memory ? r.memory + ' MiB' : '미확인');
       expandDiagnostics(body,tr,r,nearby(r.details?.position,rows));

@@ -22,7 +22,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-      # These checks use only Node built-ins and tracked test fixtures.
+      # The splash-settings check uses the same locked TOML parser as the launcher.
+      - run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
       - run: npm run test:vulkan
 
   release:

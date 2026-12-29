@@ -91,7 +91,9 @@ function show(doc, outcome, retry, canLaunch) {
     status.textContent = delivery ? '관리자에게 오류 보고를 보내는 중입니다.' : '관리자에게 전송하지 않았습니다.'
     if (delivery) delivery.then(ok => {
         if (token !== modal.crashToken) return
-        status.textContent = ok ? '관리자에게 오류 보고를 전송했습니다.' : '오류 보고 전송을 확인하지 못했습니다.'
+        status.textContent = !ok ? '오류 보고 전송을 확인하지 못했습니다.'
+            : outcome.fileSent ? '관리자에게 오류 요약과 진단 파일을 전송했습니다.'
+                : '관리자에게 오류 요약만 전송했습니다.'
     })
     const gl = el('GL')
     gl.hidden = !tip.allowGL || !dir

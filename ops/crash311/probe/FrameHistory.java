@@ -15,6 +15,35 @@ public final class FrameHistory {
     private static int x,y,z;
     private static ServerData previous;
     private static boolean target;
+    private static final String run = System.getProperty("create.diagnostics.run", "");
+    private static long water, lava, flight, shaderChange, sample;
+    private static int shader = -1;
+    private static Object level;
+    private static String scope = "startup";
+
+    private static void clearActivity() {
+        water = lava = flight = shaderChange = sample = 0;
+        shader = -1;
+    }
+
+    // Only retain the last time each state was seen, never a route, names or world data.
+    private static int age(long t, long now) {
+        if (t == 0 || now < t || now - t > 5_000_000_000L) return -1;
+        return (int)((now - t) / 1_000_000L);
+    }
+
+    private static void activity(Minecraft mc) {
+        if (mc.player.isInWater()) water = start;
+        if (mc.player.isInLava()) lava = start;
+        if (mc.player.isFallFlying()) flight = start;
+        if (sample != 0 && start - sample < 100_000_000L) return;
+        sample = start;
+        try {
+            int next = net.irisshaders.iris.api.v0.IrisApi.getInstance().isShaderPackInUse() ? 1 : 0;
+            if (shader >= 0 && next != shader) shaderChange = start;
+            shader = next;
+        } catch (RuntimeException | LinkageError unobserved) { shader = -1; }
+    }
 
     public static void begin(Minecraft mc) {
         start = System.nanoTime();
@@ -22,10 +51,16 @@ public final class FrameHistory {
             ServerData server = mc.getCurrentServer();
             if (server != previous) {
                 previous = server;
+                clearActivity();
                 target = server != null && server.ip != null && server.ip.toLowerCase(Locale.ROOT)
                     .matches("(sch8402\\.(iptime|duckdns)\\.org|192\\.168\\.0\\.4)(:25565)?");
                 java.util.Arrays.fill(second, 0);
             }
+            if (level != mc.level) {
+                clearActivity();
+                level = mc.level;
+            }
+            scope = target ? "create" : server != null || mc.level != null ? "other" : "startup";
             Object view = mc.gui == null ? null : mc.gui.screen();
             if (view == null) {
                 screen = mc.level == null ? "loading" : "world";
@@ -49,6 +84,7 @@ public final class FrameHistory {
             }
             dimension = "-";
             if (target && mc.player != null && mc.level != null) {
+                activity(mc);
                 x=mc.player.getBlockX(); y=mc.player.getBlockY(); z=mc.player.getBlockZ();
                 var key=mc.level.dimension();
                 if (key == net.minecraft.world.level.Level.OVERWORLD) dimension="overworld";
@@ -60,7 +96,7 @@ public final class FrameHistory {
                     default -> "-";
                 };
             }
-        } catch (RuntimeException ignored) { dimension="-"; screen="unknown"; }
+        } catch (RuntimeException | LinkageError ignored) { dimension="-"; screen="unknown"; clearActivity(); }
     }
 
     public static void end() {
@@ -85,6 +121,9 @@ public final class FrameHistory {
             }
         }
         String place=dimension.equals("-") ? "-" : dimension+","+x+","+y+","+z;
-        return "\nCreateDiagnostics2 "+System.currentTimeMillis()+" "+screen+" "+place+" "+max+" "+count+" "+current+"\n";
+        String context = run.matches("[a-f0-9]{32}") ?
+            "\nCreateEntry1 "+run+" "+scope+" "+age(water,now)+" "+age(lava,now)+" "+
+                age(flight,now)+" "+(age(sample,now)<0 ? -1 : shader)+" "+age(shaderChange,now) : "";
+        return context+"\nCreateDiagnostics2 "+System.currentTimeMillis()+" "+screen+" "+place+" "+max+" "+count+" "+current+"\n";
     }
 }

@@ -24,7 +24,7 @@ def integrate(root):
     a, b, html = [p.read_text("utf-8") for p in [api, app, dashboard]]
     if "crash_reports" in a+b or "crash-panel" in html:
         raise ValueError("Already integrated or partial upgrade")
-    for file in ("crash_reports.py", "crash-mods.json"):
+    for file in ("crash_reports.py", "diagnostic_file.py", "crash-mods.json", "crash-mods-318.json", "crash-mods-319.json"):
         if (common / file).exists():
             raise ValueError("Existing module: " + file)
     a = replace(a, "class API(BaseHTTPRequestHandler):", '''sys.path.insert(0, str(ROOT.parent / "create-common"))
@@ -52,7 +52,7 @@ class API(BaseHTTPRequestHandler):''')
     compile(a, str(api), "exec")
     compile(b, str(app), "exec")
     common.mkdir(exist_ok=True)
-    for file in ("crash_reports.py", "crash-mods.json"):
+    for file in ("crash_reports.py", "diagnostic_file.py", "crash-mods.json", "crash-mods-318.json", "crash-mods-319.json"):
         shutil.copyfile(HERE / file, common / file)
     for file, content in [(api,a), (app,b), (dashboard,html)]:
         file.write_text(content, encoding="utf-8")

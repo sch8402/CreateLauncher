@@ -7,7 +7,7 @@ const { createReporter, diagnose } = require('../../app/assets/js/crash-report')
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'crash311-'))
 const crash = path.join(dir,'crash-reports','crash-2026-12-21_20.59.59-client.txt')
 const text = '---- Minecraft Crash Report ----\nDescription: Render Frame\njava.lang.IllegalStateException: 6s timeout reached when waiting for VK semaphore\n TOP_OF_PIPE = END_RENDER_PASS GUI before blur\n\tat knot//xaero.map.CrashHandler.test()\nC:\\Users\\PRIVATE\n192.168.0.1\n[CHAT] PRIVATE\nBearer PRIVATE'
-const user = {gameDir:dir,authUser:{displayName:'Sample_1'},launcherVersion:'3.1.11'}
+const user = {gameDir:dir,authUser:{displayName:'Sample_1'},launcherVersion:require('../../package.json').version,server:{rawServer:{id:'create-26.4'}},useFabricProfile:true}
 const reports = []
 const reporter = createReporter(dir, async data => { reports.push(data); return true })
 function launch() {
@@ -22,22 +22,16 @@ function writeReport() {
 }
 async function main() {
     fs.mkdirSync(path.dirname(crash))
-    assert.equal(reporter.choice(), null)
     const args = []
-    reporter.prepare(args,dir)
-    assert.equal(args.length,0)
-    fs.writeFileSync(path.join(dir,'crash-consent-v1.json'),'true')
-    assert.equal(reporter.choice(), null)
-    fs.writeFileSync(path.join(dir,'crash-consent-v1.json'),'false')
-    assert.equal(reporter.choice(), false)
-    let child = launch()
+    // Local-only launches never upload. Old pending reports are not resumed by the managed reporter.
+    fs.writeFileSync(path.join(dir,'crash-session-v2.json'),JSON.stringify({start:Date.now(),dir,pid:2147483646}))
+    user.useFabricProfile=false
+    let child=launch()
     writeReport()
     child.emit('close',1)
-    reporter.setChoice(false)
-    launch().emit('close',1)
     assert.equal(reports.length,0)
-    reporter.setChoice(true)
-    assert.equal(createReporter(dir).choice(),true)
+    assert.equal(reporter.resume(dir),undefined)
+    user.useFabricProfile=true
     reporter.prepare(args,dir)
     assert(args[0].startsWith('-Dfabric.addMods='))
     assert(fs.existsSync(path.join(dir,'create-diagnostics.jar')))
@@ -49,16 +43,16 @@ async function main() {
     child.emit('close',1)
     assert.equal(reports[0].details.logState,'missing')
     assert(!JSON.stringify(reports[0]).includes('PRIVATE'))
-    assert.deepEqual({...reports[0], details:undefined}, {details:undefined,name:'Sample_1',version:'3.1.11',at:Math.trunc(fs.statSync(crash).mtimeMs),memory:6144,
+    assert.equal(reports[0].diagnostic.errors[0].code,'vk_wait')
+    assert.deepEqual({...reports[0], details:undefined,diagnostic:undefined}, {details:undefined,diagnostic:undefined,name:'Sample_1',version:user.launcherVersion,at:Math.trunc(fs.statSync(crash).mtimeMs),memory:6144,
         reason:'vk_timeout_6s',stage:'gui_before_blur',related:[{id:'xaeroworldmap',version:'1.47.5'}]})
     child = launch()
-    reporter.setChoice(false)
+    fs.rmSync(path.join(dir,'crash-session-v3.json'))
     child.emit('close',1)
     assert.equal(reports.length,1)
-    reporter.setChoice(true)
     launch()
     writeReport()
-    const marker = path.join(dir,'crash-session-v2.json')
+    const marker = path.join(dir,'crash-session-v3.json')
     const saved = JSON.parse(fs.readFileSync(marker))
     await reporter.resume()
     assert.equal(reports.length,1)

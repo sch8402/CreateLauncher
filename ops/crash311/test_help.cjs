@@ -7,7 +7,7 @@ const {createReporter,diagnose}=require('../../app/assets/js/crash-report')
 const {describe,preferGL}=require('../../app/assets/js/crash-help')
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'create-help-'))
 const latest=path.join(dir,'logs','latest.log')
-const user={gameDir:dir,authUser:{displayName:'Example'},launcherVersion:'3.1.11'}
+const user={gameDir:dir,authUser:{displayName:'Example'},launcherVersion:require('../../package.json').version,server:{rawServer:{id:'create-26.4'}},useFabricProfile:true}
 const crash=path.join(dir,'crash-reports','crash-2026-12-21_21.03.41-client.txt')
 const timeout='java.lang.IllegalStateException: 6s timeout reached when waiting for VK semaphore'
 let sent=0
@@ -25,7 +25,7 @@ function fresh(file,content){
 async function run(){
     fs.mkdirSync(path.dirname(latest))
     fs.mkdirSync(path.dirname(crash))
-    r.setChoice(false)
+    user.useFabricProfile=false
     let child=start()
     fresh(latest,'[10:23:00] [main/ERROR]: microphone\njava.lang.NullPointerException: earlier\n[10:24:00] [Render thread/ERROR]: Reported exception thrown!\nCaused by: '+timeout)
     child.emit('close',1)
@@ -41,7 +41,7 @@ async function run(){
     child=start()
     child.emit('close',0)
     assert(!child.crashOutcome)
-    r.setChoice(true)
+    user.useFabricProfile=true
     for(const ok of [true,false]){
         delivery=ok
         child=start()
@@ -66,7 +66,7 @@ async function run(){
     fs.writeFileSync(options,'invalid')
     assert.throws(()=>preferGL(dir))
     assert.equal(fs.readFileSync(options,'utf8'),'invalid')
-    console.log('Crash source, no consent, reported status, fallback and graphics settings passed')
+    console.log('Crash source, local profile, reported status, fallback and graphics settings passed')
 }
 run().finally(()=>fs.rmSync(dir,{recursive:true,force:true}))
 

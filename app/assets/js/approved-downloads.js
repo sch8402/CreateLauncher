@@ -17,7 +17,7 @@ function matches(data, pin) {
 function download(pin) {
     return new Promise((resolve, reject) => {
         const req = https.get(pin.source, {
-            headers: { 'User-Agent': 'CreateLauncher/3.1.20 (https://github.com/sch8402/CreateLauncher)' }
+            headers: { 'User-Agent': 'CreateLauncher/3.1.21 (https://github.com/sch8402/CreateLauncher)' }
         }, res => {
             res.once('error', fail)
             res.once('aborted', () => fail(new Error('Interrupted transfer')))
