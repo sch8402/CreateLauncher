@@ -1009,14 +1009,29 @@ async function runGameLaunch(login, connectAddress){
             }
         }
         loggerLaunchSuite.info(`Sending selected account (${authUser.displayName}) to ProcessBuilder.`)
-        let pb = new ProcessBuilder(serv, versionData, fabricProfile, authUser, remote.app.getVersion(), authXuid, connectAddress != null && serv.rawServer.address === connectAddress.address, connectAddress?.port)
+        const version = inlineProfile?.version || remote.app.getVersion()
+        let pb = new ProcessBuilder(serv, versionData, fabricProfile, authUser, version, authXuid, connectAddress != null && serv.rawServer.address === connectAddress.address, connectAddress?.port)
         if(pb.useFabricProfile){
             try {
                 setLaunchDetails('모드와 리소스팩 확인 중…')
-                const { prepareManagedFabricPack } = require('./assets/js/managed-fabric-pack')
-                await prepareManagedFabricPack(pb.gameDir, serv.rawServer, DistroAPI.remoteAvailable === true)
+                if(!isDev && serv.rawServer.id==='create-26.4'){
+                    const check=await ipcRenderer.invoke('prepareCreateGame','play')
+                    if(!check?.ok || check.version!==version || check.gameDir!==require('node:path').resolve(pb.gameDir)){
+                        toggleLaunchArea(false)
+                        inlineFailed(check?.ok ? {reason:'changed'} : check)
+                        return
+                    }
+                } else {
+                    const { prepareManagedFabricPack } = require('./assets/js/managed-fabric-pack')
+                    await prepareManagedFabricPack(pb.gameDir, serv.rawServer)
+                }
             } catch(err) {
                 loggerLaunchSuite.error('Create Fabric pack setup failed.', err)
+                if(!isDev && serv.rawServer.id==='create-26.4'){
+                    toggleLaunchArea(false)
+                    inlineFailed({reason:'files'})
+                    return
+                }
                 showCreateFileFailure(err)
                 return
             }

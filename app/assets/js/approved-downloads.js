@@ -17,7 +17,7 @@ function matches(data, pin) {
 function download(pin) {
     return new Promise((resolve, reject) => {
         const req = https.get(pin.source, {
-            headers: { 'User-Agent': 'CreateLauncher/3.1.21 (https://github.com/sch8402/CreateLauncher)' }
+            headers: { 'User-Agent': 'CreateLauncher/3.1.22 (https://github.com/sch8402/CreateLauncher)' }
         }, res => {
             res.once('error', fail)
             res.once('aborted', () => fail(new Error('Interrupted transfer')))
@@ -115,7 +115,9 @@ async function obtain(pin, dir, cache) {
     }
 }
 
-async function fetchFiles(gameDir, specs) {
+async function fetchFiles(gameDir, specs, progress) {
+    let ready = 0
+    if (specs.length) progress?.('download', ready, specs.length)
     const cache = path.join(gameDir, '.msr-bundled-pack', 'downloads-319')
     const pending = specs.map(pin => {
         const key = path.resolve(cache, pin.sha256)
@@ -124,7 +126,10 @@ async function fetchFiles(gameDir, specs) {
             const task = obtain(pin, dir, cache).finally(() => active.delete(key))
             active.set(key, task)
         }
-        return active.get(key)
+        return active.get(key).then(bytes => {
+            progress?.('download', ++ready, specs.length)
+            return bytes
+        })
     })
     const all = await Promise.allSettled(pending)
     const missing = specs.filter((p, i) => all[i].status === 'rejected' || !matches(all[i].value, p))
@@ -132,16 +137,16 @@ async function fetchFiles(gameDir, specs) {
     return new Map(specs.map((p, i) => [p.modId, all[i].value]))
 }
 
-function preload(gameDir) {
-    return fetchFiles(gameDir, [...pins.values()])
+function preload(gameDir, context) {
+    return fetchFiles(gameDir, [...(context?.pins || pins).values()], context?.progress)
 }
 
-async function resolveMods(requested, dir, preloaded) {
+async function resolveMods(requested, dir, preloaded, approved = pins) {
     const ids = new Set(requested.map(row => row.modId))
     if (ids.size !== requested.length) throw new Error('Duplicate managed mod')
-    const remote = requested.filter(row => row.source || pins.has(row.modId))
+    const remote = requested.filter(row => row.source || approved.has(row.modId))
     for (const row of remote) {
-        const pin = pins.get(row.modId)
+        const pin = approved.get(row.modId)
         if (!pin || ['modId', 'version', 'filename', 'source', 'sha256', 'sha512', 'bytes']
             .some(key => row[key] !== pin[key]) || (pin.requires || []).some(id => !ids.has(id))) {
             throw new Error('Invalid external mod manifest: ' + row.modId)

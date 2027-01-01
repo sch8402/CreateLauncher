@@ -105,9 +105,10 @@ class CrashTests(unittest.TestCase):
         self.assertNotIn('craftguide_ko', cr.CATALOG)
         for mod in ('fwa','subtle_effects','respackopts','libjf','fzzy_config','create_lantern'):
             self.assertEqual(cr.CATALOG[mod], cr.CATALOG_319[mod])
-        for catalog, version in ((cr.CATALOG,'3.1.21'),(cr.CATALOG_320,'3.1.20'),(cr.CATALOG_319,'3.1.19')):
-            for key in ('create_server_guide','punchy','create_frames','fwa','subtle_effects'):
-                for old in [cr.CATALOG_319, cr.CATALOG_320, cr.CATALOG]:
+        for catalog, version in ((cr.CATALOG,'3.1.22'),(cr.CATALOG_321,'3.1.21'),(cr.CATALOG_320,'3.1.20'),(cr.CATALOG_319,'3.1.19')):
+            for key in ('create_server_guide','punchy','create_frames','fwa','subtle_effects','wildevents',
+                        'vanillaraid','vanillareforge','create_companion','create_korean_ui','create_sorting_ui'):
+                for old in [cr.CATALOG_319, cr.CATALOG_320, cr.CATALOG_321, cr.CATALOG]:
                     if key not in old: continue
                     sample=dict(self.data,version=version,related=[dict(id=key,version=old[key])])
                     self.assertEqual(cr.valid(sample,sample['at']),catalog.get(key)==old[key],(version,key))

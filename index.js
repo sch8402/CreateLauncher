@@ -2,7 +2,7 @@ const remoteMain = require('@electron/remote/main')
 remoteMain.initialize()
 
 // Requirements
-const { app, BrowserWindow, ipcMain, Menu, Notification, shell } = require('electron')
+const { app, BrowserWindow, ipcMain, Menu, Notification, shell, utilityProcess } = require('electron')
 const autoUpdater                       = require('electron-updater').autoUpdater
 const ejse                              = require('ejs-electron')
 const fs                                = require('fs')
@@ -25,9 +25,25 @@ if(process.platform === 'win32'){
     }
 }
 
+const gameUpdates = require('./app/assets/js/inline-controller').controller({
+    app, updater: autoUpdater, utilityProcess, window: () => win
+})
+app.on('will-quit', gameUpdates.onQuit)
+ipcMain.handle('prepareCreateGame', (event,kind) => {
+    if(event.sender!==win?.webContents || !['play','update'].includes(kind)) return {ok:false, reason:'files'}
+    if(minecraftWindowObserver) return {ok:false, reason:'running'}
+    return gameUpdates.prepare(event.sender,kind)
+})
+let updateInitialized = false
 // Setup auto updater.
 function initAutoUpdater(event, data) {
-    autoUpdater.autoInstallOnAppQuit = false
+    if (updateInitialized) return
+    updateInitialized = true
+    // electron-updater registers its silent on-quit hook after download.
+    // The final decision is made on will-quit, after the game update succeeds.
+    autoUpdater.autoInstallOnAppQuit = !isDev
+    autoUpdater.autoRunAppAfterInstall = false
+    autoUpdater.disableWebInstaller = true
 
     if(data){
         autoUpdater.allowPrerelease = true
@@ -50,7 +66,12 @@ function initAutoUpdater(event, data) {
         event.sender.send('autoUpdateNotification', 'download-progress', info)
     })
     autoUpdater.on('update-downloaded', (info) => {
-        event.sender.send('autoUpdateNotification', 'update-downloaded', info)
+        try {
+            gameUpdates.download(info)
+            if (!event.sender.isDestroyed()) event.sender.send('autoUpdateNotification','update-downloaded',{version:info.version})
+        } catch {
+            if (!event.sender.isDestroyed()) event.sender.send('autoUpdateNotification','realerror',{code:'CREATE_RELEASE'})
+        }
     })
     autoUpdater.on('update-not-available', (info) => {
         event.sender.send('autoUpdateNotification', 'update-not-available', info)
@@ -65,6 +86,7 @@ function initAutoUpdater(event, data) {
 
 // Open channel to listen for update actions.
 ipcMain.on('autoUpdateAction', (event, arg, data) => {
+    if (event.sender !== win?.webContents) return
     switch(arg){
         case 'initAutoUpdater':
             console.log('Initializing auto updater.')
@@ -72,6 +94,7 @@ ipcMain.on('autoUpdateAction', (event, arg, data) => {
             event.sender.send('autoUpdateNotification', 'ready')
             break
         case 'checkForUpdate':
+            if (gameUpdates.hasUpdate() || gameUpdates.working()) break
             autoUpdater.checkForUpdates()
                 .catch(err => {
                     event.sender.send('autoUpdateNotification', 'realerror', err)
@@ -88,21 +111,6 @@ ipcMain.on('autoUpdateAction', (event, arg, data) => {
             } else {
                 autoUpdater.allowPrerelease = data
             }
-            break
-        case 'installUpdateNow':
-            if(event.sender !== win?.webContents || isDev){
-                break
-            }
-
-            if(minecraftWindowObserver){
-                event.sender.send(
-                    'autoUpdateNotification',
-                    'install-blocked'
-                )
-                break
-            }
-
-            autoUpdater.quitAndInstall(false, true)
             break
         default:
             console.log('Unknown argument', arg)
@@ -289,6 +297,7 @@ ipcMain.on('quitForMinecraft', (event, pid) => {
         return
     }
     observation.quitting = true
+    gameUpdates.forGame()
     const quit = () => {
         autoUpdater.autoInstallOnAppQuit = false
         app.quit()
@@ -358,6 +367,8 @@ function createWindow() {
 
     win.resizable = true
 
+    win.on('close', gameUpdates.onClose)
+    win.webContents.on('render-process-gone', gameUpdates.onCrash)
     win.on('closed', () => {
         win = null
     })

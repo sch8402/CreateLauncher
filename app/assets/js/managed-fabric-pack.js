@@ -6,7 +6,7 @@ function approvedPack() {
     return null
 }
 
-async function prepareManagedFabricPack(gameDir, server) {
+async function prepareManagedFabricPack(gameDir, server, context = {}) {
     if (server.id !== 'create-26.4') {
         throw new Error('Invalid Create server profile.')
     }
@@ -14,18 +14,18 @@ async function prepareManagedFabricPack(gameDir, server) {
     // A partial download cannot change the existing working set or start a JVM.
     require('./retire-319').validate(gameDir)
     const hadOptions = fs.existsSync(path.join(gameDir, 'options.txt'))
-    const preloaded = await require('./approved-downloads').preload(gameDir)
+    const preloaded = await require('./approved-downloads').preload(gameDir, context)
     checkGameStopped()
-    const installed = await prepareBundledFabricPack(gameDir, preloaded)
+    const installed = await prepareBundledFabricPack(gameDir, preloaded, context)
 
-    const source = path.join(__dirname, '..', 'managed-config')
+    const source = context.defaults || path.join(__dirname, '..', 'managed-config')
 
     fs.copySync(source, gameDir, {
         overwrite: false,
         errorOnExist: false
     })
 
-    await require('./visual-packs').preparePacks(gameDir, installed, checkGameStopped, hadOptions)
+    await require('./visual-packs').preparePacks(gameDir, installed, checkGameStopped, hadOptions, context)
     checkGameStopped()
     require('./splash-settings').ensureSplashSetting(gameDir)
 
@@ -113,6 +113,10 @@ async function prepareManagedFabricPack(gameDir, server) {
         put(done,'318')
     }
     try {update318(gameDir)} catch(err){ console.warn('[Create] 318 settings',err) }
+    if (context.progress) {
+        const total = installed.size * 2 + 1
+        context.progress('install', total, total)
+    }
     console.log('[Create] Modpack and configuration ready.')
 }
 

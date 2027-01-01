@@ -5,7 +5,7 @@ const AdmZip = require('adm-zip')
 const { parseFabricMetadata } = require('./fabric-metadata')
 
 const legacy = require('./retire-319')
-const bundle = path.join(__dirname, '..', 'managed-mods')
+const localBundle = path.join(__dirname, '..', 'managed-mods')
 
 // Exact 3.1.15 builds and the local map preview. Back them up before replacement.
 const previousPayloads = new Map([
@@ -16,6 +16,12 @@ const previousPayloads = new Map([
 ])
 
 const legacyHashes = new Set([
+    // Exact managed 3.1.21 files. A lost receipt must not strand these versions.
+    '633984295A46DA4335A6260459FDA8A82C799C0E4C4B542FCD2BD6A23CE26226',
+    'C49257DF420417FC8A7E02D0A22B06D31C572495D33547277E558363C6674220',
+    '87BE023EE95E71FFEFE48FB3B481BE2D6DA40DBDEDDFAE3D4429BA31AA3E783F',
+    'CB7E71CE824CDDC9272212B358AA8E3B30FBC4CD2F2D882974B34C93B795FFEC',
+    'F7898B689CDA14F1E0A05A9AE5934B0FCD9B97B785350C2DD4B3DC55F8FC7238',
     'E6D47F7875D1B40DFC89B3235E14CEBA014EE6561BF32FA014BFB85D06B60DEF', // 3.1.20 create_server_guide
     '8346845DB4D2FA580D7A26FD959C29C883BD765795A5B3303F81BCE745E6C1D4', // 3.1.19 create_server_guide
     'C0FA0E42EDE10E63AF37DD1E8EFF027306CF83E7F76206415F9F7D512E8FCB67', // 3.1.18 create_companion
@@ -150,10 +156,10 @@ function restoreInstalledManifest(backup, plan) {
 
 function checkGameStopped() {
     const { execFileSync } = require('child_process')
-    const script = "Get-CimInstance Win32_Process | Where-Object { $_.Name -in @('java.exe','javaw.exe') -and $_.CommandLine -match 'KnotClient|net\\.minecraft\\.client\\.main\\.Main' } | Select-Object -ExpandProperty ProcessId"
+    const script = "$ErrorActionPreference='Stop'; Get-CimInstance Win32_Process -Filter \"Name='java.exe' OR Name='javaw.exe'\" | Where-Object { $_.CommandLine -match 'KnotClient|net\\.minecraft\\.client\\.main\\.Main' } | Select-Object -ExpandProperty ProcessId"
     const result = execFileSync('powershell.exe', [
         '-NoProfile', '-NonInteractive', '-Command', script
-    ], { encoding: 'utf8', windowsHide: true }).trim()
+    ], { encoding: 'utf8', windowsHide: true, timeout: 15000 }).trim()
 
     if (result) {
         throw new Error('Close Minecraft before updating Create MODs.')
@@ -196,7 +202,8 @@ function saveInstalledManifest(file, pack) {
     fs.renameSync(temporary, file)
 }
 
-function prepareBundledFabricPack(gameDir, preloaded) {
+function prepareBundledFabricPack(gameDir, preloaded, context = {}) {
+    const bundle = context.bundle || localBundle
     const pack = JSON.parse(fs.readFileSync(
         path.join(bundle, 'manifest.json'), 'utf8'
     ))
@@ -229,18 +236,20 @@ function prepareBundledFabricPack(gameDir, preloaded) {
     }
 
     const remote = pack.filter(item => item.source)
+    let done = 0
+    context.progress?.('install', 0, pack.length * 2 + 1)
     for (const item of pack) {
         if (!item.source) verify(path.join(bundle, item.filename), item)
+        context.progress?.('install', ++done, pack.length * 2 + 1)
     }
-    if (!remote.length) return installPack(mods, state, pack)
     const { resolveMods } = require('./approved-downloads')
-    return resolveMods(pack, mods, preloaded).then(data => {
-        installPack(mods, state, pack, data)
+    return resolveMods(pack, mods, preloaded, context.pins).then(data => {
+        installPack(mods, state, pack, data, bundle, context.progress)
         return new Set(pack.map(row => row.modId))
     })
 }
 
-function installPack(mods, state, requested, downloads) {
+function installPack(mods, state, requested, downloads, bundle, progress) {
     const pending = path.join(state, 'pending.json')
     const installedManifest = path.join(state, 'installed.json')
     const pack = requested
@@ -280,6 +289,7 @@ function installPack(mods, state, requested, downloads) {
     const remove = []
     const install = []
 
+    let processed = pack.length
     for (const item of pack) {
         const matching = existing.filter(row => row.modId === item.modId)
 
@@ -314,6 +324,7 @@ function installPack(mods, state, requested, downloads) {
 
             install.push(item)
         }
+        progress?.('install', ++processed, pack.length * 2 + 1)
     }
 
     const currentIds = new Set(requested.map(item => item.modId))
@@ -374,6 +385,7 @@ function installPack(mods, state, requested, downloads) {
         install
     }
 
+    checkGameStopped()
     fs.writeFileSync(pending, JSON.stringify(plan), { flag: 'wx' })
 
     try {

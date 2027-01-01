@@ -1498,9 +1498,7 @@ const settingsUpdateActionButton   = document.getElementById('settingsUpdateActi
 function settingsUpdateButtonStatus(text, disabled = false, handler = null){
     settingsUpdateActionButton.innerHTML = text
     settingsUpdateActionButton.disabled = disabled
-    if(handler != null){
-        settingsUpdateActionButton.onclick = handler
-    }
+    settingsUpdateActionButton.onclick = handler
 }
 
 /**
@@ -1512,8 +1510,8 @@ function populateSettingsUpdateInformation(data, checked = false){
     if(data != null){
         settingsUpdateTitle.innerHTML = isPrerelease(data.version) ? Lang.queryJS('settings.updates.newPreReleaseTitle') : Lang.queryJS('settings.updates.newReleaseTitle')
         settingsUpdateChangelogCont.style.display = null
-        settingsUpdateChangelogTitle.innerHTML = data.releaseName
-        settingsUpdateChangelogText.innerHTML = data.releaseNotes
+        settingsUpdateChangelogTitle.textContent = data.releaseName || data.version
+        settingsUpdateChangelogText.textContent = String(data.releaseNotes || '').replace(/<[^>]+>/g,' ')
         populateVersionInformation(data.version, settingsUpdateVersionValue, settingsUpdateVersionTitle, settingsUpdateVersionCheck)
         
         if(process.platform === 'darwin'){
@@ -1529,6 +1527,7 @@ function populateSettingsUpdateInformation(data, checked = false){
         populateVersionInformation(remote.app.getVersion(), settingsUpdateVersionValue, settingsUpdateVersionTitle, settingsUpdateVersionCheck)
         settingsUpdateButtonStatus(Lang.queryJS('settings.updates.checkForUpdatesButton'), false, () => {
             if(!isDev){
+                if(inlineBusy() || isLauncherUpdateBlocking() || launcherUpdateReady) return
                 ipcRenderer.send('autoUpdateAction', 'checkForUpdate')
                 settingsUpdateButtonStatus(Lang.queryJS('settings.updates.checkingForUpdatesButton'), true)
             }
@@ -1547,6 +1546,7 @@ function showSettingsUpdateCheckFailure(){
  * @param {Object} data The update data.
  */
 function prepareUpdateTab(data = null){
+    if(!isDev && (launcherUpdateReady || isLauncherUpdateBlocking())) return updateSettingsStatus()
     populateSettingsUpdateInformation(data)
 }
 
@@ -1569,6 +1569,10 @@ const settingsRepairStatus = document.getElementById('settingsRepairStatus')
 const settingsLaunchRecord = document.getElementById('settingsLaunchRecord')
 
 async function handleDistributionSetting(apply){
+    if(isLauncherUpdateBlocking() || launcherLaunchInProgress || proc) {
+        settingsDistributionStatus.textContent='게임과 업데이트가 끝난 뒤 다시 시도하세요.'
+        return
+    }
     const input = settingsDistributionURL.value.trim()
     settingsDistributionCheck.disabled = true
     settingsDistributionApply.disabled = true
@@ -1593,6 +1597,7 @@ async function handleDistributionSetting(apply){
         settingsDistributionCheck.disabled = false
         settingsDistributionApply.disabled = false
         settingsDistributionURL.disabled = false
+        renderLauncherUpdateState()
     }
 }
 

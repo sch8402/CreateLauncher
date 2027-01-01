@@ -1,6 +1,7 @@
 {
   "name": "createserverlauncher",
-  "version": "3.1.21",
+  "version": "3.1.22",
+  "createGameFormat": 1,
   "productName": "Create Launcher",
   "description": "Create Minecraft Server Launcher",
   "author": "Daniel Scalzi (https://github.com/dscalzi/), sch8402 (https://github.com/sch8402)",

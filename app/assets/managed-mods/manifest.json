@@ -25,9 +25,9 @@
     },
     {
         "modId": "create_companion",
-        "filename": "create-companion-26.4-0.1.2.jar",
-        "bytes": 28322,
-        "sha256": "633984295A46DA4335A6260459FDA8A82C799C0E4C4B542FCD2BD6A23CE26226"
+        "filename": "create-companion-26.4-0.1.3.jar",
+        "bytes": 28335,
+        "sha256": "FC07CFFA829781B355F03CDCE5C5B4183163825ADCA4375633C546EA29E4F7B9"
     },
     {
         "modId": "create_flywheel_vulkan",
@@ -52,6 +52,12 @@
         "filename": "create-join-client-26.4-0.1.2-cache.jar",
         "bytes": 31533,
         "sha256": "6CF69B631FFE7234C406AA8E0DDDA2024C3C1F2E4E57340D08F7B7B7CAB7F292"
+    },
+    {
+        "modId": "create_korean_ui",
+        "filename": "create-korean-ui-26.4.jar",
+        "bytes": 10839,
+        "sha256": "C30B1E2D3C5F828103CCE2B6276C19CCF75A7B63F1946CD4CBC0059A3EB64945"
     },
     {
         "modId": "create_lantern",
@@ -79,9 +85,9 @@
     },
     {
         "modId": "create_server_guide",
-        "filename": "create-server-guide-26.4-1.1.21.jar",
-        "bytes": 64873,
-        "sha256": "C49257DF420417FC8A7E02D0A22B06D31C572495D33547277E558363C6674220"
+        "filename": "create-server-guide-26.4-1.1.22.jar",
+        "bytes": 65854,
+        "sha256": "5672576510F1119A8BB29DA5ACD14AC8650EFEE5C1EBCF211B319BFA93CE9045"
     },
     {
         "modId": "create_skin",
@@ -94,6 +100,12 @@
         "filename": "create-skin-layers-bridge-26.4-0.1.0.jar",
         "bytes": 8492,
         "sha256": "3639DAF42E4815648E7EEEFB0BC99BBFA96734780B77E393623920D95A410A41"
+    },
+    {
+        "modId": "create_sorting_ui",
+        "filename": "create-sorting-ui-26.4.jar",
+        "bytes": 3481,
+        "sha256": "B222147A2479740B21E9AEFA73E83588FC2E4D4D6A7B9D749F31F14C35A731E9"
     },
     {
         "modId": "create_text_outline",
@@ -365,15 +377,15 @@
     },
     {
         "modId": "vanillaraid",
-        "filename": "vanillaraid-0.10.6+26.4.hard.21.balance.2.jar",
-        "bytes": 17063996,
-        "sha256": "87BE023EE95E71FFEFE48FB3B481BE2D6DA40DBDEDDFAE3D4429BA31AA3E783F"
+        "filename": "vanillaraid-0.10.6+26.4.hard.21.balance.3.jar",
+        "bytes": 17066910,
+        "sha256": "948A040056B7ED362C9FCBBF500F81F2AE1F1B76C9BB9675280F3BDDAECED0E1"
     },
     {
         "modId": "vanillareforge",
-        "filename": "vanillareforge-1.0.0-alpha.22+26.4.jar",
-        "bytes": 1389645,
-        "sha256": "CB7E71CE824CDDC9272212B358AA8E3B30FBC4CD2F2D882974B34C93B795FFEC"
+        "filename": "vanillareforge-1.0.0-alpha.24+26.4.jar",
+        "bytes": 1396560,
+        "sha256": "9B654959480DC310FFE33781154F3371B61BFC5D57C2EC1D123A4FA96C3E8DB5"
     },
     {
         "modId": "visuality",
@@ -389,9 +401,9 @@
     },
     {
         "modId": "wildevents",
-        "filename": "WildEvents-26.4-0.1.0-alpha.9.jar",
-        "bytes": 8201294,
-        "sha256": "F7898B689CDA14F1E0A05A9AE5934B0FCD9B97B785350C2DD4B3DC55F8FC7238"
+        "filename": "WildEvents-26.4-0.1.0-alpha.11.jar",
+        "bytes": 7024456,
+        "sha256": "B435084DBC2BF99E6FFB646B2206892FFC575A86742C83C3F5D5D5726C0703D4"
     },
     {
         "modId": "xaerominimap",

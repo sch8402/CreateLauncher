@@ -13,7 +13,8 @@ DB = ROOT / "create-api" / "crash-reports.sqlite3"
 CACHE = ROOT / "create-server" / "usercache.json"
 CATALOG = json.loads(Path(__file__).with_name("crash-mods.json").read_text("utf-8"))
 # Preserve the exact diagnostic allowlists of older clients.
-CATALOG_320 = {**CATALOG, "create_server_guide":"1.1.20"}
+CATALOG_321 = json.loads(Path(__file__).with_name("crash-mods-321.json").read_text("utf-8"))
+CATALOG_320 = {**CATALOG_321, "create_server_guide":"1.1.20"}
 CATALOG_319 = json.loads(Path(__file__).with_name("crash-mods-319.json").read_text("utf-8"))
 CATALOG_318 = json.loads(Path(__file__).with_name("crash-mods-318.json").read_text("utf-8"))
 CATALOG_317 = {k: v for k, v in CATALOG_318.items() if k not in ("create_food_compat", "create_flywheel_vulkan")}
@@ -86,7 +87,7 @@ def valid_details(d):
 def valid(data, now):
     if not isinstance(data, dict) or set(data) not in (FIELDS, FIELDS | {"details"}, FIELDS | {"details","diagnostic"}):
         return False
-    if "diagnostic" in data and (data["version"]!="3.1.21" or not valid_file(data["diagnostic"])):
+    if "diagnostic" in data and (data["version"] not in ("3.1.21","3.1.22") or not valid_file(data["diagnostic"])):
         return False
     if "details" in data and not valid_details(data["details"]):
         return False
@@ -102,7 +103,7 @@ def valid(data, now):
         return False
     catalog = {"3.1.11": CATALOG_311, "3.1.12": CATALOG_312, "3.1.13": CATALOG_313,
                "3.1.16": CATALOG_316, "3.1.17": CATALOG_317, "3.1.18": CATALOG_318, "3.1.19": CATALOG_319,
-               "3.1.20": CATALOG_320, "3.1.21": CATALOG}.get(data["version"], CATALOG_315)
+               "3.1.20": CATALOG_320, "3.1.21": CATALOG_321, "3.1.22": CATALOG}.get(data["version"], CATALOG_315)
     items = data["related"]
     return (isinstance(items, list) and len(items) <= 3 and
             all(isinstance(item, dict) and set(item) == {"id", "version"}

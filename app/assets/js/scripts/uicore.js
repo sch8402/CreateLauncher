@@ -40,110 +40,11 @@ webFrame.setVisualZoomLevelLimits(1, 1)
 let updateCheckListener
 let updateCheckTimeout
 let launcherUpdateReady = false
-function showLauncherInstallButton(){
-    settingsUpdateButtonStatus(Lang.queryJS('uicore.autoUpdate.installNowButton'), false, () => {
-        if(proc || launcherLaunchInProgress ||
-            gameFileWorkActive || settingsDistributionApply.disabled){
-            return
-        }
-
-        launcherUpdateState = 'installing'
-        renderLauncherUpdateState()
-        settingsUpdateButtonStatus(Lang.queryJS('uicore.autoUpdate.installingButton'), true)
-        ipcRenderer.send('autoUpdateAction', 'installUpdateNow')
-    })
-}
-
+// The game updater owns the PLAY slot and settings status. Keep exactly one
+// notification subscription, including after an update-check retry.
 function clearUpdateCheckTimeout(){
     clearTimeout(updateCheckTimeout)
     updateCheckTimeout = null
-}
-if(!isDev){
-    ipcRenderer.on('autoUpdateNotification', (event, arg, info) => {
-        switch(arg){
-            case 'checking-for-update':
-                if(launcherUpdateReady){
-                    break
-                }
-                loggerAutoUpdater.info('Checking for update..')
-                settingsUpdateButtonStatus(Lang.queryJS('uicore.autoUpdate.checkingForUpdateButton'), true)
-                settingsUpdateTitle.innerHTML = Lang.queryJS('settings.updates.checkingTitle')
-                clearUpdateCheckTimeout()
-                updateCheckTimeout = setTimeout(() => {
-                    loggerAutoUpdater.warn('Update check timed out.')
-                    if(launcherUpdateState === 'checking'){
-                        launcherUpdateState = 'error'
-                        renderLauncherUpdateState()
-                    }
-                    showSettingsUpdateCheckFailure()
-                }, 30000)
-                break
-            case 'update-available':
-                if(launcherUpdateReady){
-                    break
-                }
-                clearUpdateCheckTimeout()
-                loggerAutoUpdater.info('New update available', info.version)
-                
-                if(process.platform === 'darwin'){
-                    info.darwindownload = `https://github.com/sch8402/CreateLauncher/releases/download/v${info.version}/Create-Launcher-Setup-${info.version}${process.arch === 'arm64' ? '-arm64' : '-x64'}.dmg`
-                    showUpdateUI(info)
-                }
-                
-                populateSettingsUpdateInformation(info)
-                break
-            case 'install-blocked':
-                showLauncherInstallButton()
-                break
-            case 'download-progress':
-                break
-            case 'update-downloaded':
-                clearUpdateCheckTimeout()
-                launcherUpdateReady = true
-                loggerAutoUpdater.info('Update ' + info.version + ' ready to be installed.')
-                showLauncherInstallButton()
-                showUpdateUI(info)
-                break
-            case 'update-not-available':
-                clearUpdateCheckTimeout()
-                if(launcherUpdateReady){
-                    break
-                }
-                loggerAutoUpdater.info('No new update found.')
-                populateSettingsUpdateInformation(null, true)
-                break
-            case 'ready':
-                updateCheckListener = setInterval(() => {
-                    if(!launcherUpdateReady){
-                        ipcRenderer.send('autoUpdateAction', 'checkForUpdate')
-                    }
-                }, 1800000)
-                ipcRenderer.send('autoUpdateAction', 'checkForUpdate')
-                break
-            case 'realerror':
-                clearUpdateCheckTimeout()
-                if(launcherUpdateReady){
-                    settingsUpdateTitle.textContent = Lang.queryJS('uicore.autoUpdate.installFailedTitle')
-                    showLauncherInstallButton()
-                } else {
-                    showSettingsUpdateCheckFailure()
-                }
-                if(info != null && info.code != null){
-                    if(info.code === 'ERR_UPDATER_INVALID_RELEASE_FEED'){
-                        loggerAutoUpdater.info('No suitable releases found.')
-                    } else if(info.code === 'ERR_XML_MISSED_ELEMENT'){
-                        loggerAutoUpdater.info('No releases found.')
-                    } else {
-                        loggerAutoUpdater.error('Error during update check..', info)
-                        loggerAutoUpdater.debug('Error Code:', info.code)
-                    }
-                }
-                break
-            default:
-                loggerAutoUpdater.info('Unknown argument', arg)
-                break
-        }
-    })
 }
 
 /**
@@ -162,19 +63,7 @@ function showUpdateUI(info){
     //TODO Make this message a bit more informative `${info.version}`
     document.getElementById('image_seal_container').setAttribute('update', true)
     document.getElementById('image_seal_container').onclick = () => {
-        /*setOverlayContent('Update Available', 'A new update for the launcher is available. Would you like to install now?', 'Install', 'Later')
-        setOverlayHandler(() => {
-            if(!isDev){
-                ipcRenderer.send('autoUpdateAction', 'installUpdateNow')
-            } else {
-                console.error('Cannot install updates in development environment.')
-                toggleOverlay(false)
-            }
-        })
-        setDismissHandler(() => {
-            toggleOverlay(false)
-        })
-        toggleOverlay(true, true)*/
+
         switchView(getCurrentView(), VIEWS.settings, 500, 500, () => {
             settingsNavItemListener(document.getElementById('settingsNavUpdate'), false)
         })

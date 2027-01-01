@@ -5,7 +5,15 @@ const https = require('node:https')
 const { details } = require('./crash-diagnostics')
 const { readLocalNative } = require('./crash-native-local')
 const { activity, parseTrace } = require('./crash-file')
-const mods = require('./crash-mods.json')
+let mods = require('./crash-mods.json')
+let gameVersion = require('../../../package.json').version
+function setInstalledGame(version, versions) {
+    if (!/^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(version) ||
+        !versions || !Object.hasOwn(versions,'create_server_guide') ||
+        !Object.values(versions).every(v=>typeof v==='string')) throw Error('Invalid game release')
+    gameVersion = version
+    mods = Object.freeze({...versions})
+}
 const endpoint = 'https://sch8402.duckdns.org/create-api/v1/offline/reports/crash'
 const week = 7 * 86400000
 const knownFrames = [
@@ -164,7 +172,7 @@ function createReporter(home, send = upload) {
         const latest = read(marker)
         const marked = latest?.start === session.start && latest?.pid === session.pid && latest?.run === session.run
         const permitted = marked && session.managed === true && session.start <= Date.now() &&
-            session.version === require('../../../package.json').version && session.name &&
+            session.version === gameVersion && session.name &&
             /^[a-zA-Z0-9_]{1,16}$/.test(session.name) && /^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(session.version)
         if (marked) clear()
         const evidence = {}
@@ -246,5 +254,5 @@ function reporter() {
     if (!singleton) singleton = createReporter(require('./configmanager').getLauncherDirectory())
     return singleton
 }
-module.exports = { reporter, createReporter, diagnose }
+module.exports = { reporter, createReporter, diagnose, setInstalledGame }
 
